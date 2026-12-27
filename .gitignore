@@ -11,3 +11,4 @@
 *.blend1
 __pycache__/
 /Derleme/
+/.utmp/
