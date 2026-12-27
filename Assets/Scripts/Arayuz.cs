@@ -97,7 +97,7 @@ public class Arayuz : MonoBehaviour
     {
         bool v = hedef.HasValue && Oyun.I.Durumu == OyunDurumu.Oynuyor; float m = v ? Vector3.Distance(hedef.Value, Oyun.I.Oyuncu.transform.position) : 0; v &= m > 2.5f; if (hedefOk.gameObject.activeSelf != v) hedefOk.gameObject.SetActive(v); if (!v) return;
         var c = Oyun.I.Kam.GetComponent<Camera>(); var s = c.WorldToScreenPoint(hedef.Value + Vector3.up * 2.3f); var o = Kok.rect; RectTransformUtility.ScreenPointToLocalPointInRectangle(Kok, s, null, out var q); if (s.z < 0) { q = -q; if (q.sqrMagnitude < 1) q = Vector2.down; q = q.normalized * 2000; }
-        float x = o.width / 2 - 130, y = o.height / 2 - 150; float k = Mathf.Max(Mathf.Abs(q.x) / x, Mathf.Abs(q.y) / y); if (k > 1) q /= k; hedefOk.anchorMin = hedefOk.anchorMax = O; hedefOk.anchoredPosition = q + Vector2.up * Mathf.Sin(Time.unscaledTime * 4) * 6; int mt = Mathf.RoundToInt(m); if (mt != sonM) { sonM = mt; hedefT.text = mt + " m"; }
+        float x = o.width / 2 - 130, y = o.height / 2 - 150; float k = Mathf.Max(Mathf.Abs(q.x) / x, Mathf.Abs(q.y) / y); if (k > 1) q /= k; float ust = o.height / 2 - 350; if (q.y > ust && (q.x < 620 - o.width / 2 || q.x > o.width / 2 - 330)) q.y = ust; /* köşedeki yazıların üstüne binmez */ hedefOk.anchorMin = hedefOk.anchorMax = O; hedefOk.anchoredPosition = q + Vector2.up * Mathf.Sin(Time.unscaledTime * 4) * 6; int mt = Mathf.RoundToInt(m); if (mt != sonM) { sonM = mt; hedefT.text = mt + " m"; }
     }
 
     // ================= KONUŞMA =================
@@ -133,7 +133,7 @@ public class Arayuz : MonoBehaviour
     // ================= BİLDİRİM =================
     void BildirimKur()
     {
-        var b = UI.Kutu("Bildirim", Kok, OU, OU, new Vector2(0, -110), new Vector2(820, 146)); bildirim = b.gameObject.AddComponent<CanvasGroup>(); bildirim.alpha = 0; bildirim.blocksRaycasts = false; UI.Boya(b, Renk.Krem); bilB = UI.YazKutu(b, "", 40, Renk.Kirmizi, OU, OU, new Vector2(0, -12), new Vector2(760, 48), TextAnchor.MiddleCenter, true); bilM = UI.YazKutu(b, "", 28, Renk.Lacivert, OA, OA, new Vector2(0, 14), new Vector2(760, 70), TextAnchor.MiddleCenter);
+        var b = UI.Kutu("Bildirim", Kok, OU, OU, new Vector2(0, -110), new Vector2(770, 146)); bildirim = b.gameObject.AddComponent<CanvasGroup>(); bildirim.alpha = 0; bildirim.blocksRaycasts = false; UI.Boya(b, Renk.Krem); bilB = UI.YazKutu(b, "", 40, Renk.Kirmizi, OU, OU, new Vector2(0, -12), new Vector2(720, 48), TextAnchor.MiddleCenter, true); bilM = UI.YazKutu(b, "", 28, Renk.Lacivert, OA, OA, new Vector2(0, 14), new Vector2(720, 70), TextAnchor.MiddleCenter);
     }
     public void Bildir(string b, string m, float sure = 5) { bilB.text = b; bilM.text = m; bilBitis = Time.unscaledTime + sure; SesYonetici.I.Efekt("gorev", .7f); }
     public void Ucus(string m, Color c) => StartCoroutine(UcusAk(m, c)); int ucusN;

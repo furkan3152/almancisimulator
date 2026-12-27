@@ -17,6 +17,9 @@ public class Karakter : MonoBehaviour
         if (!pf) { Debug.LogError("Karakter yok: " + id); pf = Resources.Load<GameObject>("Karakter/amca2"); }
         var g = Instantiate(pf, p, q, ust); g.name = id; var k = g.GetComponent<Karakter>(); if (!k) k = g.AddComponent<Karakter>(); k.Kim = id; return k;
     }
+    // Hareketler göbekliye göre çizildi; ince kişinin kolu boşta ve yürürken gövdeye yaklaşır.
+    readonly Transform[] kol = new Transform[2]; float kolAg;
+    static float KolKis(string k) => k is "emre" or "cenk" or "sercan" or "melisa" or "ozan" or "genc_e" or "genc_k" or "tayfun" or "dilara" or "gumruk" or "krueger" or "kadir" or "cocuk_e" or "cocuk_k" or "turist_k" ? 9 : k is "orhan" or "orhan_is" or "orhan_takim" or "saban" or "bulent" or "turist_e" or "nevzat" or "dayi2" or "polis" or "simitci" or "nurten" or "rifat" ? 5 : 2;
     void Awake()
     {
         anim = GetComponentInChildren<Animator>(); goruntu = GetComponentInChildren<Renderer>();
@@ -26,6 +29,7 @@ public class Karakter : MonoBehaviour
             case "KapakSol": kapSol = t; kap0 = t.localRotation; break; case "KapakSag": kapSag = t; kap1 = t.localRotation; break;
             case "KasSol": kasSol = t; kas0 = t.localRotation; break; case "KasSag": kasSag = t; kas1 = t.localRotation; break;
             case "ElR": ElSag = t; break; case "Kalca": kalca = t; kalca0 = t.localPosition; hamKalca = AnimKalca; break;
+            case "UstKolL": kol[0] = t; break; case "UstKolR": kol[1] = t; break;
         }
         kirpma = Random.Range(1f, 4f);
     }
@@ -46,11 +50,13 @@ public class Karakter : MonoBehaviour
         float dt = Time.deltaTime;
         if (kalca && AnimKalca != Vector3.zero) { if (kalca.localPosition != sonYazilan) hamKalca = kalca.localPosition; float o = kalca0.magnitude / AnimKalca.magnitude; var oranli = kalca0 + (hamKalca - AnimKalca) * o; kalca.localPosition = sonYazilan = Simdiki is "otur" or "otur_cay" or "zar_at" or "direksiyon" ? Vector3.Lerp(oranli, hamKalca, .8f) : oranli; } // koltuk yüksekliği boya göre değişmez
         agiz = Mathf.Lerp(agiz, agizHedef, 1 - Mathf.Exp(-22 * dt));
-        if (cene) cene.localRotation = cene0 * Quaternion.Euler(-agiz * 20, 0, 0);
+        if (cene) cene.localRotation = cene0 * Quaternion.Euler(-agiz * 13, 0, 0);
         kasT = Mathf.Lerp(kasT, agizHedef > .3f ? 1 : 0, dt * 4);
         if (kasSol) kasSol.localRotation = kas0 * Quaternion.Euler(kasT * 8, 0, 0); if (kasSag) kasSag.localRotation = kas1 * Quaternion.Euler(kasT * 8, 0, 0);
         kirpma -= dt; float k = kirpma < .14f ? Mathf.Sin(Mathf.Clamp01(kirpma / .14f) * Mathf.PI) : 0; if (kirpma < 0) kirpma = Random.Range(1.8f, 5f);
         if (kapSol) kapSol.localRotation = kap0 * Quaternion.Euler(k * KapakAci, 0, 0); if (kapSag) kapSag.localRotation = kap1 * Quaternion.Euler(k * KapakAci, 0, 0);
+        kolAg = Mathf.MoveTowards(kolAg, Simdiki is "idle" or "yuru" ? 1 : 0, dt * 4);
+        if (kolAg > 0) foreach (var u in kol) if (u) u.rotation = Quaternion.AngleAxis(KolKis(Kim) * kolAg * (Vector3.Dot(transform.right, u.position - transform.position) > 0 ? -1 : 1), transform.forward) * u.rotation;
         bakAg = Mathf.MoveTowards(bakAg, bak ? 1 : 0, dt * 2.5f);
         if (kafa && bak && bakAg > 0)
         {
