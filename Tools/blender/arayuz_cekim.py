@@ -36,7 +36,8 @@ def kafa(y):
     a=[o for o in y if o.type=='ARMATURE'][0]; return a.matrix_world@a.data.bones['Kafa'].head_local
 def portre():
     c=kur((256,256))
-    for k in ('halime','saban','nurten','emre','mujgan','cocuk_e'):
+    sec=sys.argv[sys.argv.index('--')+2:]   # portre [id...]: verilmezse hepsi
+    for k in sec or ('halime','saban','nurten','emre','mujgan','cocuk_e','orhan','rustem','elif','kadir','tayfun'):
         y=al(f'{MODEL}/Karakter/{k}.fbx'); b=kafa(y)+Vector((0,0,.12)); cek(c,b+Vector((.45,-2.0,.08)),b+Vector((0,0,-.015)),f'{CIK}yuz_{k}.png',165); sil(y)
 def hediye():
     c=kur((256,256))

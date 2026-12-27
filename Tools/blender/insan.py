@@ -158,6 +158,9 @@ class Insan:
     # 3) duruşu ve gizleme maskelerini sabitle, ağırlıkları topla
     def dondur(s):
         yeni={}; b=s.par['govde']; ms=[m for m in b.modifiers if m.type=='MASK' and 'elper' not in m.name and 'elper' not in m.vertex_group and m.vertex_group!='body']
+        if s.t.get('ten_kalsin'):   # kesilen giysinin açıkta bıraktığı ten maskeyle silinmesin (verilen kemiklere bağlı köşeler)
+            kb={g.index:s.esle(g.name) for g in b.vertex_groups if g.name in s.ata}; ac=[v.index for v in b.data.vertices if sum(g.weight for g in v.groups if kb.get(g.group,'').startswith(tuple(s.t['ten_kalsin'])))>.25]
+            for m in ms: b.vertex_groups[m.vertex_group].remove(ac)
         for k,o in list(s.par.items())+[('tam',b)]:
             for m in ms: m.show_viewport=k!='tam'
             bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
@@ -181,12 +184,41 @@ class Insan:
             q=json.loads(o['g'])
             if 'kes_alt' in q: s.kes(o,V3(0,0,q['kes_alt']*s.boy),V3(0,0,-1))
             if 'kes_ust' in q: s.kes(o,V3(0,0,q['kes_ust']*s.boy),V3(0,0,1))
+            if 'sil_kutu' in q:   # doku dikdörtgenindeki parçayı (ör. kravat) çıkarır
+                k0=q['sil_kutu']; bm=bmesh.new(); bm.from_mesh(o.data); ul=bm.loops.layers.uv[0]; bmesh.ops.delete(bm,geom=[f for f in bm.faces if all(k0[0]<l[ul].uv.x<k0[1] and k0[2]<l[ul].uv.y<k0[3] for l in f.loops)],context='FACES'); bm.to_mesh(o.data); bm.free()
+            if 'kol_kes' in q: s.kol_kes(o,q['kol_kes'])
+            if 'sivri' in q: s.sivri(o,q['sivri'])
             if 'sis' in q:
                 for v in o.data.vertices: v.co+=v.normal*q['sis']
+            if 'topuz_arkasi' in q:   # duvak topuzun önünden değil arkasından başlasın
+                H=[v.co for v in yeni['sac'].data.vertices]; zt=max(c.z for c in H); yb=max(c.y for c in H if c.z>zt-.045); s.kes(o,V3(0,yb-.012,zt-q['topuz_arkasi']),V3(0,-1,1).normalized())
+            if 'yaka_otur' in q:   # yaka kenarı boyna otursun, arasından boşluk görünmesin
+                A=BVHTree.FromPolygons([v.co.copy() for v in s.tam.data.vertices],[list(f.vertices) for f in s.tam.data.polygons]); bm=bmesh.new(); bm.from_mesh(o.data); b=s.J['Boyun']; kn={v for v in bm.verts if v.is_boundary and v.co.z>b.z-.09 and abs(v.co.x)<.12}; ik={e.other_vert(v) for v in kn for e in v.link_edges}-kn
+                for K,h,k in((kn,.0025,1.),(ik,.005,.7)):
+                    for v in K:
+                        p,n,_,_=A.find_nearest(v.co)
+                        if p: v.co=v.co.lerp(p+n*h,k)
+                bm.to_mesh(o.data); bm.free()
         for g in s.t.get('giysi',[]):
             if g.get('bol'): s.adala(g.get('k',g['ad']))
         s.ittir()
         s.agac=s.bvh()
+    def kol_kes(s,o,f):
+        """Kısa gelen ceket kolu: kol boyunun f oranından sonrasını keser."""
+        bm=bmesh.new(); bm.from_mesh(o.data)
+        for y,i in(('L',1),('R',-1)):
+            a=s.J['UstKol'+y]; L=(s.J['El'+y]-a).length; kol=lambda c:c.x*i>a.x*i and (c-a-KD[y]*(c-a).dot(KD[y])).length<.16 and (c-a).dot(KD[y])>L*.5; F=[q for q in bm.faces if kol(q.calc_center_median())]; g=set(F)|{e for q in F for e in q.edges}|{v for q in F for v in q.verts}
+            bmesh.ops.bisect_plane(bm,geom=list(g),plane_co=a+KD[y]*L*f,plane_no=KD[y],clear_outer=True)
+        bm.to_mesh(o.data); bm.free()
+    def sivri(s,o,boy):
+        """Sivri burunlu ayakkabı: burnu öne uzatır, ucu ayak eksenine doğru daraltır."""
+        for i in(1,-1):
+            V=[v for v in o.data.vertices if v.co.x*i>0]
+            if not V: continue
+            y0,y1=min(v.co.y for v in V),max(v.co.y for v in V); on=[v.co for v in V if v.co.y<y0+(y1-y0)*.22]; u=min(on,key=lambda c:c.y).x; m=(min(c.x for c in on)+max(c.x for c in on))/2; m=m*.6+u*.4
+            for v in V:
+                k=max(0,min(1,(y0+(y1-y0)*.42-v.co.y)/((y1-y0)*.42)))
+                if v.co.z<.12: v.co.x=m+(v.co.x-m)*(1-.62*k**1.6); v.co.y-=boy*k**1.5; v.co.z+=.006*k**2*(v.co.z<.05)-.35*max(0,v.co.z-.03)*k**2
     def adala(s,k):
         """Takım halindeki giysiyi yüksekliğine göre üst, alt ve ayakkabı parçalarına böler."""
         o=s.par.pop(k); me=o.data; P=list(range(len(me.vertices)))
@@ -289,14 +321,35 @@ class Insan:
             if k=='govde': a=s.ten_boya(o,a)
             elif k=='sac': c=hx(t.get('sac_renk','#1d1612')); L=lum(a); m=a[...,3]>.4; L=np.clip(L/max(1e-3,L[m].mean()),.35,1.9); L=1+(L-1)*(.45 if c.mean()>.35 else 1.); a[...,:3]=np.clip(c*L[...,None]*1.05,0,1)
             elif k=='kas': a[...,:3]=hx(t.get('kas_renk',t.get('sac_renk','#1d1612')))
-            elif k=='kirpik': a[...,:3]=.03
-            elif k=='goz': L=lum(a)[...,None]; a[...,:3]=np.clip((a[...,:3]*.5+L*.5*np.array([1.12,.98,.86]))*hx(t.get('goz_ton','#e8ddd4')),0,1)
+            elif k=='kirpik':
+                a[...,:3]=.03
+                if t.get('canli'): bm=bmesh.new(); bm.from_mesh(o.data); z0=s.J['KapakSol'].z-.0015; bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.calc_center_median().z<z0],context='FACES'); bm.to_mesh(o.data); bm.free()
+            elif k=='goz': L=lum(a)[...,None]; a[...,:3]=np.clip((a[...,:3]*.5+L*.5*np.array([1.12,.98,.86]))*hx(t.get('goz_ton','#e8ddd4')),0,1); a=s.goz_canli(o,a) if t.get('canli') else a
             elif k!='dis':
                 g=next((x for x in t.get('giysi',[]) if x.get('k',x.get('ad'))==k),{})
                 if 'renk' in g:
                     P,N,M=konum(o); f=g['renk'] if callable(g['renk']) else duz(g['renk']); L=lum(a); L=np.clip(L/max(.02,np.median(L[M]) if M.any() else .5),.55,2.); L=1+(L-1)*g.get('doku',.75); a[...,:3]=np.clip(f(P,N)*L[...,None],0,1)
+                if 'takim' in g: a[...,:3]=s.takim_boya(o,a,**g['takim'])
                 if g.get('opak',True): a[...,3]=1
             s.im[k]=yaz(s.id+'_'+k,a)
+    def goz_canli(s,o,a):
+        """Parlak göz akı, koyu ama okunan iris ve iki gözde aynı yerde ışık noktası."""
+        P,N,M=konum(o); L=lum(a); ak=yum(.30,.55,L)[...,None]; iris=hx(s.t.get('iris','#4a2c18')); a[...,:3]=ak*np.clip(np.array([.97,.94,.90])*(.55+.5*L[...,None]/max(.3,np.percentile(L[M],80))),0,1)+(1-ak)*np.clip(iris*(.35+2.6*L[...,None]),0,1)
+        for i in(1,-1):
+            V=[v.co for v in o.data.vertices if v.co.x*i>0]; y=min(c.y for c in V); on=[c for c in V if c.y<y+.002]; cx,cz=(sum(c.x for c in on)/len(on),sum(c.z for c in on)/len(on)); w=(P[...,0]*i>0)&(P[...,1]<y+.006)
+            a[w&(np.hypot(P[...,0]-cx+.0022,P[...,2]-cz-.0020)<.00125),:3]=1.
+        return a
+    def takim_boya(s,o,a,ceket='#2a2f45',gomlek='#f2f0ea',kravat='#6b1f2a',kutu=(.84,.96,.72,.99),gkutu=None,kirisik=0.,acik=None):
+        """Takım elbise: ceket, gömlek ve kravat dokudaki yerlerine göre ayrı renk alır. kutu: kravatın doku dikdörtgeni."""
+        P,N,M=konum(o); n=a.shape[0]; v,u=np.mgrid[0:n,0:n]/n; L=lum(a); kr=(u>kutu[0])&(u<kutu[1])&(v>kutu[2])&(v<kutu[3]); go=((L>.5) if not gkutu else (u>gkutu[0])&(u<gkutu[1])&(v>gkutu[2])&(v<gkutu[3]))&~kr; ce=~kr&~go
+        r=np.zeros((n,n,3),np.float32); w=lambda m:np.clip(L/max(.02,np.median(L[m&M]) if (m&M).any() else .5),.5,1.8)[...,None]
+        r[ce]=(hx(ceket)*(1+(w(ce)-1)*.6)*(.90+.20*gurultu(P*np.array([1,1,.12]),900,6)[...,None]))[ce]; r[go]=(hx(gomlek)*(1+(w(go)-1)*(.35 if not gkutu else .10)))[go]; r[kr]=(hx(kravat)*(1+(w(kr)-1)*.8))[kr]
+        if acik:   # yakası açık gömlek: V içinde ten
+            x,z=np.abs(P[...,0]),P[...,2]; za=s.J['Boyun'].z-acik; g=(z-za)*.36; on=go&(P[...,1]<s.J['Boyun'].y); ten=hx('#b87a50')*(.92+.12*gurultu(P,60,3))[...,None]; m=on&(x<g)&(u<.785)&(v>.59)&(v<.82); r[m]=ten[m]; r[on&(x>=g)&(x<g+.004)&(z>za)&(v>.59)&(u<.785)]*=.62; r[on&(z<za)&(x<.0012)]*=.6; r[on&(z<za-.02)&(np.hypot(x,(za-z)%.075-.035)<.005)]=hx('#f3ead8')
+        if kirisik:   # ilikli düğmeden dışa açılan gergin kumaş çizgileri, koltuk altı ve dirsek kırışığı
+            x,z=P[...,0],P[...,2]; zd=s.boy*.625; q=np.arctan2(z-zd,np.abs(x)+1e-4); R=np.hypot(x,z-zd); c=np.clip(np.sin(q*17+gurultu(P,22,7)*5),0,1)**2*np.exp(-((R-.085)/.060)**2)*(P[...,1]<s.J['Gogus'].y)*np.exp(-(q/.42)**2)*(gurultu(P,38,5)*.7+.5)
+            e=sum(np.clip(np.sin((P@np.array(KD[y]))*120+gurultu(P,30,8)*7),0,1)**2*np.exp(-(((P-np.array(s.J['OnKol'+y]))@np.array(KD[y]))/.05)**2)*(np.linalg.norm(P-np.array(s.J['OnKol'+y]),axis=-1)<.13)*gurultu(P,45,6) for y in'LR'); r=r*(1-np.clip((c+e)*kirisik,0,.5)*ce)[...,None]
+        return np.clip(r,0,1)
     def ten_boya(s,o,a):
         t=s.t; P,N,M=konum(o,2048); H=s.J['Kafa']; x,y,z=P[...,0],P[...,1],P[...,2]; bz=s.boy; a[...,:3]=np.clip(a[...,:3]*hx(t.get('ton','#ffffff'))*t.get('parlak',1.),0,1)
         gr=gurultu(P,900,1)*.6+gurultu(P,420,2)*.4; ag=s.agiz_z(); bu=ag+.030; yuz=(y<H.y+.01)
@@ -386,8 +439,15 @@ class Insan:
             q=2*math.pi*i/n; d=V3(math.sin(q),-math.cos(q),0); z=zf(q); p,no=s.isin(V3(c[0],c[1],z)+d*r0,-d,r0,ag); p=p or V3(c[0],c[1],z)+d*.07; P.append(p+d*off); Nn.append(d)
         for _ in range(2): P=[(P[i-1]+P[i]*2+P[(i+1)%n])/4 for i in range(n)]
         return P,Nn
-    def e_zincir(s,renk='#e0ad3a',kal=.0032,inis=.055,ad='zincir'):
-        b=s.J['Boyun']; f=lambda q:b.z+.012-(inis)*(.5+.5*math.cos(q))**1.5; P,N=s.halka(f,72,kal*.7,(0,b.y+.005),ag=s.bvh('govde'),r0=.35); R=[kal*(1.35 if i%2 else .75) for i in range(72)]; a=np.ones((8,72,4),np.float32); a[...,:3]=hx(renk); a[:,::2,:3]*=.8; a[4:,:,:3]=np.clip(a[4:,:,:3]*1.5+.06,0,1); s.boru(ad,P,R,a,True,6,nor=N)
+    def e_zincir(s,renk='#e0ad3a',kal=.0032,inis=.055,ad='zincir',ustte=0.):
+        b=s.J['Boyun']
+        if ustte:   # gömleğin üstüne sarkan zincir: yalnız önde görünen yay, uçları yakanın altına girer
+            A=s.bvh('govde','ust'); P=[]; N=[]
+            for k in np.linspace(-1,1,45):
+                c,no=s.isin(V3(ustte*k,-1,b.z-.004-inis*(1-abs(k)**2.3)),V3(0,1,0),2,A); P.append(c+V3(0,-kal*.8,0)); N.append(V3(0,-1,0))
+            for _ in range(3): P=[P[0]]+[(P[i-1]+P[i]*2+P[i+1])/4 for i in range(1,44)]+[P[-1]]
+            a=np.ones((8,90,4),np.float32); a[...,:3]=hx(renk); a[:,::2,:3]*=.72; a[4:,:,:3]=np.clip(a[4:,:,:3]*1.4+.05,0,1); return s.boru(ad,P,[kal*(1.3 if i%2 else .75) for i in range(45)],a,False,6,nor=N)
+        f=lambda q:b.z+.012-(inis)*(.5+.5*math.cos(q))**1.5; P,N=s.halka(f,72,kal*.7,(0,b.y+.005),ag=s.bvh('govde'),r0=.35); R=[kal*(1.35 if i%2 else .75) for i in range(72)]; a=np.ones((8,72,4),np.float32); a[...,:3]=hx(renk); a[:,::2,:3]*=.8; a[4:,:,:3]=np.clip(a[4:,:,:3]*1.5+.06,0,1); s.boru(ad,P,R,a,True,6,nor=N)
     def e_bel_cantasi(s,renk='#23252b',serit='#c23a2e',aci=28,z=.565):
         zz=z*s.boy; Gy=s.bvh(*[k for k in('alt','ust','yelek','ceket') if k in s.par]); P,N=s.halka(lambda q:zz-.012*math.cos(q),40,.006,ag=Gy,r0=.32); s.boru('kayis',P,[(.0035,.016)]*40,renk,True,4,nor=[Z]*40)
         q=rad(aci); d=V3(math.sin(q),-math.cos(q),0); p,_=s.isin(V3(0,0,zz)+d*.7,-d,.7); y=Z.cross(d).normalized(); g,h,k=.105,.062,.036; V,F,UV=[],[],[]; m=9; r=5
@@ -465,8 +525,32 @@ class Insan:
         def kos(c): return c.y>H.y-.040-(.02 if c.z<e.z+.01 else 0) and e.z-.055-(.03 if c.y>H.y+.04 else 0)<c.z<e.z+tepe-(.012 if c.y<H.y else -.012) and not(abs(c.x)>.066 and c.z<e.z+.012 and c.y<H.y+.035)
         def f(P,N): g=gurultu(P*np.array([1,.35,1]),620,3); return c0*(.55+.8*g)[...,None]
         s.giyim('kelsac',kos,kal,f,yumus=1,doku=512,kalin=True)
-    def e_kusak(s,renk='#c01f2e',z=.62,en=.020,ad='kusak'):
-        P,_=s.halka(lambda q:z*s.boy,36,.011,ag=s.bvh('alt','ust','elbise'),r0=.32); s.boru(ad,P,[(.0025,en)]*36,renk,True,4,nor=[Z]*36)
+    def e_gerisac(s,renk=None,kal=.010,alin=.056,acik=.016,ense=.075):
+        """Briyantinle geriye taranmış saç: şakakları açık, tarak izli tek kütle."""
+        e=s.J['KapakSol']; H=s.J['Kafa']; c0=hx(renk or s.t.get('sac_renk','#14100e'))
+        def kos(c):
+            X=abs(c.x); on=e.z+alin+acik*math.exp(-((X-.040)/.016)**2)-max(0,X-.058)*1.5; fav=e.z+.012 if H.y-.030<c.y<H.y+.004 else 9
+            return c.z>on-(c.y-(H.y-.075))*.10 and c.y<H.y-.02 or c.y>=H.y-.02 and c.z>e.z+.034-.13*max(0,min(1,(c.y-H.y-.028)/.03)) and c.z>e.z-ense or X>.06 and fav<c.z<e.z+.06
+        def f(P,N): g=gurultu(np.stack([np.arctan2(P[...,0],P[...,2]-e.z+.02)*.09,P[...,1]*.05,P[...,2]*.0],-1),760,3)*.65+gurultu(np.stack([np.arctan2(P[...,0],P[...,2]-e.z+.02)*.09,P[...,1]*.08,P[...,2]*0],-1),260,5)*.35; h=np.exp(-((P[...,1]-(H.y-.035))/.026)**2)*(N[...,2]>.2)+.5*np.exp(-((P[...,2]-(e.z+.045))/.014)**2)*(np.abs(N[...,0])>.6); return c0*(.30+1.5*g)[...,None]+(h*g**2*.55+.05*g**3)[...,None]*np.array([.80,.88,1.])
+        o=s.giyim('gerisac',kos,kal,f,yumus=2,doku=1024); bm=bmesh.new(); bm.from_mesh(o.data); G=s.bvh('govde')   # kenar deriye otursun, içe doğru kabarsın
+        kn={v for v in bm.verts if v.is_boundary}; ik={e.other_vert(v) for v in kn for e in v.link_edges}-kn
+        for K,h in((kn,.0012),(ik,kal*.6)):
+            for v in K:
+                p,n,_,_=G.find_nearest(v.co)
+                if p: v.co=p+n*h
+        bm.to_mesh(o.data); bm.free(); s.kalin.remove('gerisac')
+    def e_yakacicek(s,renk='#f4efe6',y=.108,ast=.170,buyuk=1.25,kurdele='#b3303a'):
+        """Damadın yaka çiçeği: gül, iki yaprak, kısa kurdele."""
+        z=s.J['Boyun'].z-ast; A=s.bvh('ust'); p,no=s.isin(V3(y,-1,z),V3(0,1,0),2,A); no=no if no.y<0 else -no; u=Z.cross(no).normalized(); w=no.cross(u); V,F,UV=[],[],[]; n=10
+        def ek(vs,fs,uv): b=len(V); V.extend(vs); F.extend([tuple(b+i for i in f) for f in fs]); UV.extend(uv)
+        P=lambda a,b,c:p+(u*a+w*b)*buyuk+no*c; d=lambda k:(.25+.23*math.cos(k),.5+.44*math.sin(k)); a=[2*math.pi*j/n for j in range(n)]
+        ek([P(.019*math.cos(q),.019*math.sin(q),.003) for q in a]+[P(.017*math.cos(q),.017*math.sin(q),.012) for q in a]+[P(.008*math.cos(q),.008*math.sin(q),.017) for q in a]+[P(0,0,.014)],[(j,(j+1)%n,n+(j+1)%n,n+j) for j in range(n)]+[(n+j,n+(j+1)%n,2*n+(j+1)%n,2*n+j) for j in range(n)]+[(2*n+j,2*n+(j+1)%n,3*n) for j in range(n)],
+           [[d(q),d(q+.63),(.25+.20*math.cos(q+.63),.5+.38*math.sin(q+.63)),(.25+.20*math.cos(q),.5+.38*math.sin(q))] for q in a]+[[(.25+.20*math.cos(q),.5+.38*math.sin(q)),(.25+.20*math.cos(q+.63),.5+.38*math.sin(q+.63)),(.25+.09*math.cos(q+.63),.5+.17*math.sin(q+.63)),(.25+.09*math.cos(q),.5+.17*math.sin(q))] for q in a]+[[(.25+.09*math.cos(q),.5+.17*math.sin(q)),(.25+.09*math.cos(q+.63),.5+.17*math.sin(q+.63)),(.25,.5)] for q in a])
+        for q,b,r0 in((2.5,.040,0),(.5,.036,0),(3.9,.038,0),(4.75,.044,1)):
+            c,e=math.cos(q),math.sin(q); g=.010 if not r0 else .005; x0=.52 if not r0 else .77; ek([P(c*.010-e*g*.4,e*.010+c*g*.4,.004),P(c*.010+e*g*.4,e*.010-c*g*.4,.004),P(c*b*.65+e*g,e*b*.65-c*g,.008),P(c*b*.65-e*g,e*b*.65+c*g,.008),P(c*b,e*b,.004)],[(0,1,2,3),(3,2,4)],[[(x0,.1),(x0+.2,.1),(x0+.2,.6),(x0,.6)],[(x0,.6),(x0+.2,.6),(x0+.1,.95)]])
+        N=128; yy,xx=np.mgrid[0:N,0:N]/N; T=np.ones((N,N,4),np.float32); q=np.arctan2((yy-.5)*.55,xx-.25); R=np.hypot((yy-.5)*.55,xx-.25); T[...,:3]=hx(renk)*(.50+.50*np.abs(np.sin(R*34+q*1.5+np.sin(q*2.5)*.9))**.7)[...,None]*np.array([1,.96,.90]); m=(xx>.5)&(xx<.75); T[m,:3]=(hx('#4c6b38')*(.8+.4*np.abs(np.sin((yy*22+np.abs(xx-.62)*60))))[...,None])[m]; T[xx>=.75,:3]=hx(kurdele); s.yeni('yakacicek',V,F,UV,s.yakin_w(p),T); s.kalin=getattr(s,'kalin',[])
+    def e_kusak(s,renk='#c01f2e',z=.62,en=.020,ad='kusak',pay=.011):
+        P,_=s.halka(lambda q:z*s.boy,36,pay,ag=s.bvh('alt','ust','elbise'),r0=.32); s.boru(ad,P,[(.0025,en)]*36,renk,True,4,nor=[Z]*36)
     def e_bilezik(s,y='R',say=4,renk='#ffcf4a'):
         b=s.J['OnKol'+y]; e=s.J['El'+y]; t=(e-b).normalized(); u=t.cross(ON).normalized(); w=t.cross(u); G=s.bvh('govde','ust')
         for i in range(say):
@@ -484,30 +568,35 @@ class Insan:
             return c.y<H.y+.002 and ag-.085<c.z<min(ust,ag+fav) and not(c.z<ag-.045 and c.y>H.y-.055)
         def f(P,N): g=gurultu(P*np.array([1,1,.22]),520,3); return hx(renk)*(.62+.6*g)[...,None]
         s.giyim('sakal',kos,kal,f,yumus=2,doku=512)
-    def e_uzunsac(s,renk='#15110f',uc=None,boy=.30,hacim=.012,acik=50,ayrik=True,alin=.052,on=.055,dalga=0.):
+    def e_uzunsac(s,renk='#15110f',uc=None,boy=.30,hacim=.012,acik=50,ayrik=True,alin=.052,on=.055,dalga=0.,kivrim=0.,ara=4.,sira=17):
         """Ortadan ayrık uzun saç: kafa ve omuz üstünden dökülen iki perde; uçlar alfa ile seyrelir."""
-        s.agiz_z(); H=s.J['Kafa']; e=s.J['KapakSol']; A=s.bvh(*[k for k in s.par if k not in('goz','dis','kas','kirpik','sac')]); c0=V3(0,H.y+.010,e.z+.010); za=e.z+alin; na,nr=17,17; V=[];W=[];F=[];UV=[]; zu=s.J['Boyun'].z-boy
+        s.agiz_z(); H=s.J['Kafa']; e=s.J['KapakSol']; A=s.bvh(*[k for k in s.par if k not in('goz','dis','kas','kirpik','sac')]); c0=V3(0,H.y+.010,e.z+.010); za=e.z+alin; na,nr=17,sira; V=[];W=[];F=[];UV=[]; zu=s.J['Boyun'].z-boy
         for i in(1,-1):
             b=len(V); T=[]
             for r in range(nr):
                 f=r/(nr-1)
                 for j in range(na):
                     u=j/(na-1)
-                    if f<.36: a=f/.36*rad(78); q=(rad(4)+(math.pi-rad(4))*u); d=V3(math.sin(q)*i,-math.cos(q),0); dd=(d*math.sin(a)+Z*math.cos(a)).normalized(); c=c0
+                    am=rad(78) if sira==17 else rad(80-30*(1-u)**4)   # yeni saçta alın çizgisi ortada yükselir
+                    if f<.36: a=f/.36*am; q=(rad(ara)+(math.pi-rad(ara))*u); d=V3(math.sin(q)*i,-math.cos(q),0); dd=(d*math.sin(a)+Z*math.cos(a)).normalized(); c=c0
                     else:
-                        g=(f-.36)/.64; z=za-.012+(zu-za)*g; ac=rad(acik)*float(yum(za+.012,za-.055,z))*(1-.30*float(yum(s.J['Boyun'].z+.04,s.J['Boyun'].z-.10,z))); q=max(rad(4),ac)+(math.pi-max(rad(4),ac))*u; d=V3(math.sin(q)*i,-math.cos(q),0); c=V3(0,H.y+.012+(s.J['Boyun'].y+.012-H.y)*min(1,g*1.6),z); dd=d
+                        g=(f-.36)/.64; zb_=za-.012 if sira==17 else c0.z+.100*math.cos(am)-.002; z=zb_+(zu-zb_-(0 if sira!=17 else .012))*g; ac=rad(acik)*float(yum(za+.012,za-.055,z))*(1-.30*float(yum(s.J['Boyun'].z+.04,s.J['Boyun'].z-.10,z))); q=max(rad(4),ac)+(math.pi-max(rad(4),ac))*u; kd=float(yum(.30,.62,g)); q+=dalga*13*math.sin(g*19+i*.6)*kd*(1-u)**.5; d=V3(math.sin(q)*i,-math.cos(q),0); c=V3(0,H.y+.012+(s.J['Boyun'].y+.012-H.y)*min(1,g*1.6),z); dd=d
                     p,_=s.isin(c+dd*.34,-dd,.34,A); L=(p-c).length if p else .06
                     if f>.36: L=min(L,.135+.03*(1-u)); L=max(L,.088-.018*u)
-                    T.append((c,dd,L+hacim*(1+.5*(f>.36))+(dalga*math.sin(f*22+u*5)*f)))
+                    T.append((c,dd,L+hacim*(1+.5*((f>.36) if sira==17 else float(yum(.22,.58,f))))+(dalga*math.sin(f*22+u*5)*f if sira==17 else 0)))
             R=np.array([x[2] for x in T]).reshape(nr,na)
-            for _ in range(3): Q=np.pad(R,1,'edge'); K=(Q[:-2,1:-1]+Q[2:,1:-1]+Q[1:-1,:-2]+Q[1:-1,2:])/4; R=np.maximum(R*.5+K*.5,R-.004)
+            DL=np.zeros_like(R)
+            if sira!=17: DL=np.array([[dalga*math.sin(r/(nr-1)*30+j/(na-1)*9)*float(yum(.46,.70,r/(nr-1))) for j in range(na)] for r in range(nr)])   # dalga yumuşatmadan sonra eklenir
+            for _ in range(3 if sira==17 else 9): Q=np.pad(R,1,'edge'); K=(Q[:-2,1:-1]+Q[2:,1:-1]+Q[1:-1,:-2]+Q[1:-1,2:])/4; R=np.maximum(R*.5+K*.5,R-.004)
+            R=R+DL
             for (c,dd,_),L in zip(T,R.ravel()):
                 p=c+dd*float(L); V.append(p); k=float(yum(s.J['Boyun'].z-.03,H.z-.01,p.z)); w={a:x*(1-k) for a,x in s.yakin_w(p).items() if a in('Gogus','Boyun','Bel','OmuzL','OmuzR')}; w['Kafa']=k+.12; W.append(w)
             for r in range(nr-1):
                 for j in range(na-1):
                     q=(b+r*na+j,b+(r+1)*na+j,b+(r+1)*na+j+1,b+r*na+j+1); F.append(q if i>0 else q[::-1]); g=[(((j+a)/(na-1))*.5+(0 if i>0 else .5),1-(r+x)/(nr-1)) for a,x in((0,0),(0,1),(1,1),(1,0))]; UV.append(g if i>0 else g[::-1])
-        N=512; rs=np.random.RandomState(5); yy,xx=np.mgrid[0:N,0:N]/N; ii=((xx+.012*np.sin(yy*9+xx*20))*N).astype(int)%N; g=rs.rand(N)[ii]*.55+np.repeat(rs.rand(N//4),4)[ii]*.45; pr=np.exp(-((yy-.80)/.05)**2)*.55+np.exp(-((yy-.45)/.08)**2)*.18; c=hx(renk)*np.ones((N,N,3)); 
+        N=512; rs=np.random.RandomState(5); yy,xx=np.mgrid[0:N,0:N]/N; ii=((xx+.012*np.sin(yy*9+xx*20)+kivrim*np.sin(yy*30+np.sin(xx*25)*1.5)*(yy<.75))*N).astype(int)%N; g=rs.rand(N)[ii]*.55+np.repeat(rs.rand(N//4),4)[ii]*.45; pr=np.exp(-((yy-.80)/.05)**2)*.55+np.exp(-((yy-.45)/.08)**2)*.18; c=hx(renk)*np.ones((N,N,3)); g=g if not kivrim else .12+.76*(rs.rand(N)[ii]*.45+np.convolve(np.tile(rs.rand(N),3),np.ones(5)/5,'same')[N:2*N][ii]*.55)
         if uc: m=yum(.55,.15,yy)[...,None]; c=c*(1-m)+hx(uc)*m
+        if kivrim: ff=1-yy; c=c*(1+(.34*np.sin(ff*30+(xx*2%1)*9+.6*np.sin(xx*60))*yum(.44,.66,ff)))[...,None]
         a=np.ones((N,N,4),np.float32); a[...,:3]=np.clip(c*(.65+.7*g)[...,None]+(pr*g**2*.55)[...,None]*np.array([.75,.85,1.]),0,1); a[...,3]=np.where((yy<.13)&(rs.rand(N)[ii]*.13>yy),0,1); s.im.pop('sac',None); (lambda q:q and bpy.data.objects.remove(q))(s.par.pop('sac',None)); s.yeni('uzunsac',V,F,UV,W,a,sac=True)
     def e_kupe(s,renk='#e9c15a',R=.026,kal=.0016):
         """Halka küpe."""
@@ -530,24 +619,30 @@ class Insan:
         for r in range(2): F+=[(r*12+j,r*12+(j+1)%12,(r+1)*12+(j+1)%12,(r+1)*12+j) for j in range(12)]; UV+=[[(.05,.05)]*4]*12
         for j in range(12): F.append((24+j,24+(j+1)%12,36)); f=lambda k:(.5+.42*math.cos(2*math.pi*k/12),.5+.42*math.sin(2*math.pi*k/12)); UV.append([f(j),f(j+1),(.5,.5)])
         yy,xx=np.mgrid[0:64,0:64]/64-.5; R=np.hypot(xx,yy); A=np.ones((64,64,4),np.float32); A[...,:3]=hx(kayis); A[R<.36,:3]=hx(kadran); A[(R<.34)&(R>.29)&(np.abs((np.arctan2(yy,xx)/(math.pi/6)+.5)%1-.5)<.12),:3]=.9; A[(np.abs(xx)<.02)&(yy>0)&(yy<.24),:3]=.9; A[(np.abs(yy)<.02)&(xx>0)&(xx<.17),:3]=.9; s.yeni('kadran',V,F,UV,{'El'+y:.5,'OnKol'+y:.5},A)
-    def e_gozluk(s,cam='#15171c',cerceve='#15110e',alin=False,opak=True,kose=2.6,g=.029,h=.023,saydam=False):
+    def e_gozluk(s,cam='#15171c',cerceve='#15110e',alin=False,yaka=0.,opak=True,kose=2.6,g=.029,h=.023,saydam=False):
         """Kendi gözlüğümüz: gözde ya da alında durur."""
         e=s.J['KapakSol']; G=s.bvh('govde'); zc=e.z-.004; yb=min(s.isin(V3(x,-1,zc),V3(0,1,0),2,G)[0].y for x in(0,.02,.03)); V,F,UV=[],[],[]; L=[]; n=16; bas=None
-        def ek(vs,fs,uv): b=len(V); V.extend(vs); F.extend([tuple(b+i for i in f) for f in fs]); UV.extend([[uv]*len(f) for f in fs])
+        def ek(vs,fs,uv): b=len(V); V.extend(vs); F.extend([tuple(b+i for i in f) for f in fs]); UV.extend([[(uv[0]+(.16 if uv[0]>.5 else .045)*math.cos(2*math.pi*(k+.5)/len(f)),uv[1]+.36*math.sin(2*math.pi*(k+.5)/len(f))) for k in range(len(f))] for f in fs])   # noktasal UV pişirmede kara çıkar
         for i in(1,-1):
             c=V3(e.x*i*1.06,yb-.004,zc); o1=[];o2=[]
             for j in range(n): q=2*math.pi*j/n; cc,ss=math.cos(q),math.sin(q); sx=math.copysign(abs(cc)**(2/kose),cc); sz=math.copysign(abs(ss)**(2/kose),ss); p=c+V3(sx*g,abs(sx*g+e.x*.2)*.0,sz*h*(1 if ss>0 else 1.08)); p.y+=max(0,abs(p.x)-.03)*.35; o1.append(p); o2.append(c+(p-c)*1.13+V3(0,-.0015,0))
-            if not saydam: ek(o1+[c],[(j,(j+1)%n,n) for j in range(n)],(.25,.5))
+            if not saydam:
+                ek(o1+[c],[(j,(j+1)%n,n) for j in range(n)],(.06,.5))
+                for q in UV[-n:][2:5]: q[:]=[(.25+(a-.06)*.8,.75+(b_-.5)*.4) for a,b_ in q]   # camda ışık vuran dilim
             b=o1+o2+[p+V3(0,.004,0) for p in o2]; ek(b,[(j,n+j,n+(j+1)%n,(j+1)%n) for j in range(n)]+[(n+j,2*n+j,2*n+(j+1)%n,n+(j+1)%n) for j in range(n)],(.75,.5))
             x0=c+V3(g*1.12*i,.010,h*.35); x1=V3(max(.074,e.x*2.45)*i,s.J['Kafa'].y+.005,x0.z+.004); 
             for a,b_ in((x0,x1),(x1,x1+V3(-.004*i,.035,-.022))): d=.0028; ek([a+V3(0,0,d),a-V3(0,0,d),b_-V3(0,0,d),b_+V3(0,0,d),a+V3(.003*i,0,d),a+V3(.003*i,0,-d),b_+V3(.003*i,0,-d),b_+V3(.003*i,0,d)],[(0,1,2,3),(4,7,6,5),(0,3,7,4),(1,5,6,2)],(.75,.5))
         a=V3(-e.x*.25,yb-.006,zc+.006); b_=V3(e.x*.25,yb-.006,zc+.006); ek([a+V3(-.004,0,.003),a+V3(-.004,0,-.003),b_+V3(.004,0,-.003),b_+V3(.004,0,.003)],[(0,1,2,3)],(.75,.5))
         if alin:   # saçın/alının üstüne kaldır
-            piv=V3(0,s.J['Kafa'].y+.01,zc); R=Matrix.Rotation(rad(-52),3,'X'); V[:]=[piv+R@(v-piv) for v in V]; A=s.bvh('govde','sac') if 'sac' in s.par else G; on=min(V,key=lambda v:v.y); d=V3(0,-.66,.75).normalized(); it=0
+            cm=[i for i,v in enumerate(V) if v.y<yb+.010]; piv=V3(0,s.J['Kafa'].y+.01,zc); R=Matrix.Rotation(rad(-52),3,'X'); V[:]=[piv+R@(v-piv) for v in V]; A=s.bvh(*[k for k in('govde','sac','gerisac') if k in s.par]); on=min(V,key=lambda v:v.y); d=V3(0,-.66,.75).normalized(); it=0
             for x in(-.04,-.02,0,.02,.04):
                 m=max((v for v in V if abs(v.x-x)<.02),key=lambda v:-(v@d)); p,_=s.isin(V3(m.x,m.y,m.z)+d*.3,-d,.5,A); it=max(it,(p-m)@d+.002 if p else -1)
+            if s.t.get('canli'): it=max([(h[0]-V[i])@d+.0015 for i in cm for h in[A.ray_cast(V[i]+d*.12,-d,.3)] if h[0]] or [it])   # camın tamamı saçın üstünde kalsın
             V[:]=[v+d*(it if it>-.05 else 0) for v in V]
-        A=np.ones((8,16,4),np.float32); A[:,:8,:3]=hx(cam); A[4:,2:6,:3]=np.clip(hx(cam)*1.6+.10,0,1); A[:,8:,:3]=hx(cerceve); o=s.yeni('gozluk',V,F,UV,{'Kafa':1.},A)
+        W={'Kafa':1.}
+        if yaka:   # katlanıp gömlek yakasına asılmış
+            V=[v if v.y<yb+.012 else V3(v.x*.80,yb+.007+.002*(v.z>zc),zc+(v.z-zc)*.6) for v in V]; z=s.J['Boyun'].z-yaka; Gg=s.bvh('ust','govde'); p,no=s.isin(V3(0,-1,z),V3(0,1,0),2,Gg); a_,_=s.isin(V3(0,-1,z-.05),V3(0,1,0),2,Gg); R=Matrix.Rotation(math.atan2(p.y-a_.y,.05),3,'X'); c=V3(0,yb,zc); V=[R@(v-c)*.92 for v in V]; it=max((lambda h:(p.y-h.y if h else 0)+v.y)(s.isin(V3(v.x,-1,p.z+v.z),V3(0,1,0),2,Gg)[0]) for v in V); V=[p+v-V3(0,it+.001,0) for v in V]; W=s.yakin_w(p)
+        A=np.ones((8,16,4),np.float32); A[:,:8,:3]=hx(cam); A[4:,2:6,:3]=np.clip(hx(cam)*1.5+.07,0,1); A[:,8:,:3]=hx(cerceve); o=s.yeni('gozluk',V,F,UV,W,A)
         if not opak: o['sil_cam']=True
     def e_terlik(s,taban='#20232b',bant='#20232b',cizgi='#f2f2ee',kal=.022):
         """Havuz terliği (çorapla giyilen cinsten)."""
@@ -615,7 +710,7 @@ class Insan:
     def birlestir(s):
         t=s.t; tab=getattr(s,'taban',0); but=t.get('ucgen',5200); par=s.par; N=t.get('doku',1024)
         s.gizle(); pay=dict(govde=.52,sac=.13,goz=.02,dis=.03,kas=.02,kirpik=.06)|t.get('pay',{}); ek=[k for k in par if k not in pay]; T={k:s.uc(par[k]) for k in par}
-        kal=but-sum(min(T[k],but*pay[k]) for k in par if k in pay); kucuk=sum(T[k] for k in ek if T[k]<=300); AG=dict(basortu=1.8,uzunsac=4.5,zincir=2.5,yelek=1.2)|t.get('agirlik',{}); buyuk=sum(T[k]**.75*AG.get(k,1) for k in ek if T[k]>300) or 1; kal=max(kal-kucuk,but*.2)
+        kal=but-sum(min(T[k],but*pay[k]) for k in par if k in pay); kucuk=sum(T[k] for k in ek if T[k]<=300); AG=dict(basortu=1.8,gerisac=5.,uzunsac=4.5,zincir=2.5,yelek=1.2)|t.get('agirlik',{}); buyuk=sum(T[k]**.75*AG.get(k,1) for k in ek if T[k]>300) or 1; kal=max(kal-kucuk,but*.2)
         for k,o in par.items():
             h=but*pay[k] if k in pay else (T[k] if T[k]<=300 else kal*T[k]**.75*AG.get(k,1)/buyuk)
             if T[k]<=h*1.03: continue
@@ -626,6 +721,7 @@ class Insan:
                     c=v.co; w=.10
                     if c.z>zb and abs(c.x)<.14:
                         d=min(math.hypot(abs(c.x)-e.x,c.z-e.z)/.022,math.hypot(c.x*.7,c.z-ag)/.020,math.hypot(c.x*1.2,c.z-ag-.035)/.022); w=max(.42,1.25-d*.35) if c.y<H.y-.02 else .22
+                        if s.t.get('canli') and abs(c.x)>.062 and H.y-.022<c.y<H.y+.045 and ag+.005<c.z<e.z+.030: w=max(w,.62)
                     elif abs(c.x)>.15 and any((c-s.J['El'+y])@KD[y]>-.01 for y in'LR'): w=.30
                     gr.add([v.index],float(min(w,.93)),'REPLACE')
                 m.vertex_group='_koru'; m.invert_vertex_group=True; m.vertex_group_factor=1.
@@ -638,6 +734,16 @@ class Insan:
                 if k:
                     d=(v.co-c).normalized(); h=G.ray_cast(c+d*.3,-d,.3)[0]
                     if h and (v.co-c).length>(h-c).length+.001: v.co=v.co.lerp(h+d*.001,k)
+        if 'gerisac' in par:   # kafa derisi saç kütlesini delmesin
+            A=s.bvh('gerisac'); H=s.J['Kafa']
+            me=par['govde'].data; me.update(); ort=[v.co.z>H.z and A.ray_cast(v.co-v.normal*.012,v.normal,.05)[0] is not None for v in me.vertices]; ic=list(ort)
+            for e in me.edges:
+                a,b=e.vertices
+                if not ort[a]: ic[b]=False
+                if not ort[b]: ic[a]=False
+            NR=[v.normal.copy() for v in me.vertices]
+            for v,n,k in zip(me.vertices,NR,ic):
+                if k: v.co-=n*.010
         for ic,dis in(('ayakkabi','alt'),('ayakkabi','ust'),('ust','yelek'),('alt','yelek'),('alt','ust')):
             if ic in par and dis in par: s.ustte(ic,dis)
         if 'yelek' in par: s.yirtik('yelek'); s.altini_at('ust','yelek')
@@ -647,7 +753,7 @@ class Insan:
         # malzemeler ve atlas
         for k,o in par.items():
             k0=k; m=bpy.data.materials.new('B_'+k); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); x=nt.nodes.new('ShaderNodeTexImage'); x.image=s.im[k0]; u=nt.nodes.new('ShaderNodeUVMap'); u.uv_map='UV'; e=nt.nodes.new('ShaderNodeEmission'); c=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(u.outputs[0],x.inputs[0]); nt.links.new(x.outputs[0],e.inputs[0]); nt.links.new(e.outputs[0],c.inputs[0]); o.data.materials.append(m); o.data.uv_layers[0].name='UV'
-            sac=k in('sac','kas','kirpik') or bool(o.get('sac')); pt=o.data.attributes.new('parlak','FLOAT','FACE'); pt.data.foreach_set('value',[float(k in('zincir','kadran','saat','gozluk','goz') or k.startswith('kupe'))]*len(o.data.polygons)); at=o.data.attributes.new('sac','INT','FACE'); at.data.foreach_set('value',[int(sac)]*len(o.data.polygons)); KO=dict(goz=1.9,dis=.22,sac=.9,kas=1.3,biyik=1.7)|t.get('olcek',{}); zb=s.J['Boyun'].z+.01; kt=o.data.attributes.new('olcek','FLOAT','FACE'); kt.data.foreach_set('value',[((2.1 if q.center.y<s.J['Kafa'].y+.01 else 1.) if q.center.z>zb and abs(q.center.x)<.14 else (1. if abs(q.center.x)>.3 else .7)) if k=='govde' else KO.get(k,1.) for q in o.data.polygons])
+            sac=k in('sac','kas','kirpik') or bool(o.get('sac')); pt=o.data.attributes.new('parlak','FLOAT','FACE'); pt.data.foreach_set('value',[float(k in('zincir','kadran','saat','gozluk','goz') or k.startswith('kupe'))]*len(o.data.polygons)); at=o.data.attributes.new('sac','INT','FACE'); at.data.foreach_set('value',[int(sac)]*len(o.data.polygons)); KO=dict(goz=1.9,dis=.22,sac=.9,kas=1.3,biyik=1.7,gerisac=1.3)|t.get('olcek',{}); zb=s.J['Boyun'].z+.01; kt=o.data.attributes.new('olcek','FLOAT','FACE'); kt.data.foreach_set('value',[((2.1 if q.center.y<s.J['Kafa'].y+.01 else 1.) if q.center.z>zb and abs(q.center.x)<.14 else (1. if abs(q.center.x)>.3 else .7)) if k=='govde' else KO.get(k,1.) for q in o.data.polygons])
         bpy.ops.object.select_all(action='DESELECT')
         for o in par.values(): o.select_set(True)
         bpy.context.view_layer.objects.active=par['govde']; bpy.ops.object.join(); o=s.o=bpy.context.object; o.name=o.data.name='Govde'
@@ -664,13 +770,13 @@ class Insan:
             if k not in s.par: continue
             u=[x for x in sira[n+1:]+(['ayakkabi','corap_'] if k=='govde' else []) if x in s.par]
             if not u: continue
-            ot=s.bvh(*u); o=s.par[k]; me=o.data; ac=[ot.ray_cast(v.co-v.normal*.002,v.normal,.05)[0] is not None for v in me.vertices]; zb=s.J['Boyun'].z+.02
+            ot=s.bvh(*u); o=s.par[k]; me=o.data; ac=[ot.ray_cast(v.co-v.normal*.002,v.normal,.05)[0] is not None for v in me.vertices]; zb=s.J['Boyun'].z+(-s.t.get('boyun_pay',.022) if s.t.get('canli') else .02)
             komsu=[a for a in ac]
             for e in me.edges:   # açık kenardan bir sıra pay bırak
                 a,b=e.vertices
                 if not ac[a]: komsu[b]=False
                 if not ac[b]: komsu[a]=False
-            bm=bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[f for f in bm.faces if all(komsu[v.index] and v.co.z<zb for v in f.verts)],context='FACES'); bm.to_mesh(me); bm.free()
+            bm=bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[f for f in bm.faces if all(komsu[v.index] and (v.co.z<zb or 'boyun_pay' in s.t and abs(v.co.x)>.078) for v in f.verts)],context='FACES'); bm.to_mesh(me); bm.free()
     def atlas(s,o,N):
         me=o.data; me.uv_layers.new(name='Atlas'); me.uv_layers['Atlas'].active=True; S=bpy.context.scene
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.object.mode_set(mode='OBJECT')
@@ -686,7 +792,10 @@ class Insan:
         alf=pis('EMIT',1)[...,0]
         for m in me.materials: nt=m.node_tree; e=next(n for n in nt.nodes if n.type=='EMISSION'); q=nt.nodes.new('ShaderNodeAttribute'); q.attribute_name='parlak'; nt.links.new(q.outputs[2],e.inputs[0])
         prl=pis('EMIT',1)[...,:1]
-        S.world=S.world or bpy.data.worlds.new('W'); S.world.light_settings.distance=.16; ao=pis('AO',24,N//2)[...,0]; ao=np.repeat(np.repeat(ao,2,0),2,1); b=np.pad(ao,2,'edge'); ao=sum(b[i:i+N,j:j+N] for i in range(5) for j in range(5))/25; ao=(.42+.58*np.clip(ao*1.12,0,1))[...,None]; ao=ao+(1-ao)*prl*.85
+        S.world=S.world or bpy.data.worlds.new('W'); S.world.light_settings.distance=.16; ao=pis('AO',24,N//2)[...,0]
+        if s.t.get('canli'):   # saçın tene düşen kara lekesi hafiflesin: gövde saçsız sahnede yeniden ölçülür
+            yh=[p.index for p in me.polygons if not me.attributes['sac'].data[p.index].value and not me.materials[p.material_index].name.startswith('B_gerisac')]; k=set(yh); tum=o.data; o.data=tum.copy(); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.index not in k],context='FACES'); bm.to_mesh(o.data); bm.free(); a2=pis('AO',24,N//2); o.data=tum; m2=a2[...,3]>.5; ao=np.where(m2,ao*.25+a2[...,0]*.75,ao)
+        ao=np.repeat(np.repeat(ao,2,0),2,1); b=np.pad(ao,2,'edge'); ao=sum(b[i:i+N,j:j+N] for i in range(5) for j in range(5))/25; ao=(.42+.58*np.clip(ao*1.12,0,1))[...,None]; ao=ao+(1-ao)*prl*.85
         a=np.ones((N,N,4),np.float32); sic=np.array([1.0,.93,.88]); a[...,:3]=np.clip(ren[...,:3]*(ao+(1-ao)*(1-ao)*.25*sic),0,1); a[...,3]=alf; s.doku=yaz(s.id,a)
         sa=np.empty(len(me.polygons),np.int32); me.attributes['sac'].data.foreach_get('value',sa); me.uv_layers.remove(me.uv_layers['UV']); [me.attributes.remove(me.attributes[k]) for k in('sac','olcek','parlak')]; me.materials.clear()
         for ad in('Insan','InsanSac'):

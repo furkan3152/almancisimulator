@@ -19,7 +19,7 @@ public class Karakter : MonoBehaviour
     }
     // Hareketler göbekliye göre çizildi; ince kişinin kolu boşta ve yürürken gövdeye yaklaşır.
     readonly Transform[] kol = new Transform[2]; float kolAg;
-    static float KolKis(string k) => k is "emre" or "elif" or "cenk" or "sercan" or "melisa" or "ozan" or "genc_e" or "genc_k" or "tayfun" or "dilara" or "gumruk" or "krueger" or "kadir" or "cocuk_e" or "cocuk_k" or "turist_k" ? 9 : k is "orhan" or "orhan_is" or "orhan_takim" or "saban" or "bulent" or "turist_e" or "nevzat" or "dayi2" or "polis" or "simitci" or "nurten" or "rifat" ? 5 : 2;
+    static float KolKis(string k) => k is "emre" or "emre_takim" or "kadir_takim" or "elif" or "cenk" or "sercan" or "melisa" or "ozan" or "genc_e" or "genc_k" or "tayfun" or "dilara" or "gumruk" or "krueger" or "kadir" or "cocuk_e" or "cocuk_k" or "turist_k" ? 9 : k is "orhan" or "rustem" or "orhan_is" or "orhan_takim" or "saban" or "bulent" or "turist_e" or "nevzat" or "dayi2" or "polis" or "simitci" or "nurten" or "rifat" ? 5 : 2;
     void Awake()
     {
         anim = GetComponentInChildren<Animator>(); goruntu = GetComponentInChildren<Renderer>();
@@ -46,6 +46,12 @@ public class Karakter : MonoBehaviour
     public void Agiz(float v) => agizHedef = v;
     public void Bak(Transform t) => bak = t;
 
+    // Tek seferlik hareket bitince son karede donmasın: bekleme hareketine yumuşak geçer.
+    void Update()
+    {
+        if (!anim || Simdiki == "" || anim.IsInTransition(0)) return; var d = anim.GetCurrentAnimatorStateInfo(0); if (d.loop || d.normalizedTime < .97f || d.shortNameHash != Animator.StringToHash(Simdiki)) return;
+        Oynat(Oturuyor || Simdiki == "zar_at" ? agizHedef > 0 ? "otur_konus" : "otur" : agizHedef > 0 ? "konus1" : "dinle", .35f);
+    }
     void LateUpdate()
     {
         if (Time.deltaTime <= 0 || !goruntu || !goruntu.isVisible) return;

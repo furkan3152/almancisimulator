@@ -1,6 +1,7 @@
 """İç mekân dokuları (sistem python3 + PIL/numpy). python3 Tools/blender/mekan_doku.py
 Çıktı: Assets/Textures/ic/{ic_esya,ic_kes,ic_isik}.png hazır; oda dokuları (ic_kahvehane, ic_hala, ic_bakkal, ic_dugun, ic_sinir) ham hâlde
-/root/almanci_kaynak/ic/ham_*.png olur, mekanlar.py bunlara ışık/AO pişirip Assets/Textures/ic/ altına yazar. UV adresleri: /root/almanci_kaynak/ic/uv.json"""
+/root/almanci_kaynak/ic/ham_*.png olur, mekanlar.py bunlara ışık/AO pişirip Assets/Textures/ic/ altına yazar. UV adresleri: /root/almanci_kaynak/ic/uv.json
+ic_kadir de aynı yolla çıkar. Tek başına: mekan_doku.py kadir | mekan_doku.py soz (esy_soz.png, kız isteme eşyaları)."""
 import os, json, math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -277,7 +278,35 @@ def isik_atlas():
     A.koy('panel',np.clip(np.ones((120,120,3))*c(255,248,228)*(1-.12*((np.mgrid[0:120,0:120]/60.-1)**2).max(0))[...,None],0,1),(.6,.6))
     z=Ciz(330,90,(20,18,26)); z.yaz('TR VATANDAŞLARI',165,30,30,(120,255,150),LS,en=300); z.yaz('AÇIK  ↓',165,66,30,(120,255,150),LS); A.koy('serit_acik',z.son(),(2.4,.65)); z=Ciz(330,90,(20,18,26)); z.yaz('DİĞER ÜLKELER',165,30,30,(255,180,70),LS,en=300); z.yaz('↓',165,66,34,(255,180,70),LS); A.koy('serit_diger',z.son(),(2.4,.65))
     A.yaz(f'{CIK}/ic_isik.png')
+def soz_atlas():
+    """Kız isteme eşyaları (fincan, tepsi, yüzük, buket, defter): esy_soz.png + Tools/blender/esy_soz.json; esyalar.py okur."""
+    import mekan_oda as O
+    A=Atlas('esy_soz',512,2); koy=A.koy; A.koy=lambda ad,a,fiz,don=0:koy(ad,a,fiz,0); par=lambda n:.5+.5*np.exp(-((np.mgrid[0:n,0:n][0]/n-.3)/.12)**2)
+    w,h=170,64; z=Ciz(w,h,np.ones((h,w,3))*c(246,243,234)*(.86+.16*np.sin(np.arange(w)/w*4*pi)**2)[None,:,None],4); z.kut(0,2,w,4,(204,158,72)); z.kut(0,h-7,w,3,(204,158,72)); z.kut(0,18,w,25,(44,78,136)); [z.kut(0,q,w,1.4,(204,158,72)) for q in(16.5,43)]
+    for i in range(8): X=w/8*(i+.5); [z.dai(X+6*cos(a),30.5+6*sin(a),3.6,(240,236,222)) for a in[k*pi/3 for k in range(6)]]; z.dai(X,30.5,3.4,(196,48,52)); z.dai(X,30.5,1.3,(240,206,110)); X+=w/16; z.cok([(X,23),(X+4,30.5),(X,38),(X-4,30.5)],(92,150,160))
+    A.koy('fincan',z.son(),(.2,.075),0)
+    def tb(z,x,y,r):
+        z.dai(x,y,r,(204,158,72)); z.dai(x,y,r*.96,(246,243,234)); z.dai(x,y,r*.86,(44,78,136)); z.dai(x,y,r*.6,(204,158,72)); z.dai(x,y,r*.57,(238,234,222)); [z.dai(x+.72*r*cos(a)+q*sin(a)*r*.07,y+.72*r*sin(a)-q*cos(a)*r*.07,r*.055,(240,236,222)) for a in[k*pi/6 for k in range(12)] for q in(-1,1)]; [z.dai(x+.72*r*cos(a),y+.72*r*sin(a),r*.05,(196,48,52)) for a in[k*pi/6 for k in range(12)]]; z.dai(x,y,r*.36,(214,208,192)); z.dai(x,y+r*.02,r*.33,(246,244,236))
+    global N; N0=N; N=110; A.koy('f_tabak',daire(tb,(238,234,222)),(.12,.12)); N=70
+    def kk(z,x,y,r):
+        z.dai(x,y,r,(74,42,24)); g=random.Random(3); z.dai(x,y,r*.92,(92,54,30)); [z.dai(x+q*cos(a),y+q*sin(a),r*g.uniform(.03,.1),g.choice([(104,64,38),(98,58,33),(82,46,25),(122,80,50)])) for a,q in[(g.random()*6.3,g.random()**.5*r*.84) for _ in range(120)]]
+    A.koy('kahve',daire(kk,(74,42,24)),(.06,.06)); N=N0
+    m=O.maske(200,200,lambda d,W,H:[d.ellipse((W*(.5-r),H*(.5-r),W*(.5+r),H*(.5+r)),outline=230,width=int(W*.012)) for r in(.49,.44,.24)]+[O.kivrim(d,W*(.5+.335*cos(a)),H*(.5+.335*sin(a)),W*.055,a,1,W*.014) for a in[k*pi/8 for k in range(16)]]+[O.damla(d,W/2+W*.05*cos(a),H/2+W*.05*sin(a),W*.17,a,.17,230) for a in[k*pi/5 for k in range(10)]]); y,x=np.mgrid[0:200,0:200]/200.; a=O.rolyef(np.maximum(m,.3)*.7+.3,c(224,227,232),1.6,1.1,.75,2)*1.12*(.86+.3*np.exp(-((x+y-.8)/.16)**2))[...,None]; A.koy('gumus_tepsi',np.clip(a,0,1),(.42,.42))
+    A.koy('gumus',np.clip(np.ones((60,60,3))*c(206,209,216)*(par(60)*1.2)[...,None],0,1),(.1,.1)); A.koy('altin',np.clip(np.ones((60,60,3))*c(226,172,66)*(par(60)*1.3)[...,None],0,1),(.06,.06)); A.koy('porselen',np.ones((40,40,3))*c(244,241,232),(.1,.1)); A.koy('siyah',np.ones((30,30,3))*c(36,34,38),(.1,.1))
+    a=np.ones((60,60,3))*c(134,164,176); y,x=np.mgrid[0:60,0:60]/60.; a=kar(a,c(250,252,252),np.clip(np.exp(-((x%.5-.12)/.05)**2)+.8*(y<.18),0,1)); a=kar(a,c(96,128,144),esik(y,.8,1)*.6); A.koy('su',a,(.08,.08))
+    a=np.asarray(pil(pile(c(206,24,36),2,3,.4,'crepe_satin')).resize((70,70)),float)/255; A.koy('kurdele',a,(.12,.12)); A.koy('kadife',np.asarray(pil(ph('velour_velvet',160,renk=c(150,20,34),guc=1.3)).resize((100,100)),float)/255*(.85+.3*gur(100,100,40,2))[...,None],(.3,.3)); A.koy('bez',np.asarray(pil(pile(c(246,240,228),4,6,.2,'crepe_satin')).resize((80,80)),float)/255,(.2,.2))
+    for ad,q,q2,t in(('gul_k',(176,18,34),(232,70,80),1),('gul_b',(236,226,212),(255,250,240),2),('gul_p',(224,132,150),(250,196,200),3)): y,x=np.mgrid[0:60,0:60]/60.; b=np.asarray(c(*q))*(1-(1-y)[...,None])+np.asarray(c(*q2))*(1-y)[...,None]; b*=(.62+.42*(1-y)+.1*np.sin(x*22+3*np.sin(y*4)))[...,None]; A.koy(ad,np.clip(b,0,1),(.05,.05))
+    y,x=np.mgrid[0:70,0:70]/70.; a=np.ones((70,70,3))*c(62,104,52)*(.75+.5*gur(70,70,24,4))[...,None]; A.koy('yaprak',kar(a,c(138,172,96),np.maximum(np.exp(-((x-.5)/.03)**2),.5*(np.abs((y+np.abs(x-.5)*.8)*7%1-.5)<.06))*.7),(.1,.1))
+    z=Ciz(150,110,ph('rough_linen',150,110,renk=c(232,220,196),guc=.7),3); [z.dai(x,y,2.1,(196,150,84)) for x in range(6,150,14) for y in range(6,110,14)]; z.kut(0,0,150,9,(196,150,84)); [z.dai(x,9,4.2,(196,150,84)) for x in range(4,150,8)]; A.koy('ambalaj',z.son(),(.6,.4),0)
+    z=Ciz(130,178,ph('brown_leather',130,178,renk=c(128,22,34),guc=1.1),4); z.kut(6,6,118,166,None,4,(206,160,84),1.6); z.kut(10,10,110,158,None,3,(206,160,84),.7); z.kut(20,30,90,62,(246,238,216),3,(206,160,84),1.4); z.yaz('DÜĞÜN',65,46,20,(60,30,40),SE,en=80); z.yaz('DEFTERİ',65,65,16,(60,30,40),SE,en=80); z.yaz('Tayfun',65,82,12,(30,50,130),IT); z.yaz('kim ne taktı',65,150,13,(226,186,110),IT); [z.dai(65+q*11,118,9,None,cz=(226,182,86),cw=2.6) for q in(-1,1)]; A.koy('defter_on',O.tane(z.son(),.012,1),(.15,.205),0)
+    z=Ciz(130,178,(120,20,32),3); A.koy('defter_arka',ph('brown_leather',90,120,renk=c(118,20,32),guc=1.1),(.15,.205),0); z=Ciz(90,34,(240,232,212),3); [z.cgi([(0,i*2.6),(90,i*2.6)],(198,186,160),.6) for i in range(14)]; A.koy('sayfa',z.son(),(.2,.03),0)
+    z=Ciz(90,60,(252,244,150),3); z.yaz('Kadir: 1 çeyrek',45,16,11,(30,50,130),IT,en=84); z.yaz('(sahte?)',45,32,10,(180,30,30),IT); z.yaz('Rüstem: söz',45,48,11,(30,50,130),IT,en=84); A.koy('pusula',z.son(),(.075,.05),0)
+    A.yaz(os.path.join(KOK,'Assets/Textures/esy/esy_soz.png')); U=UV.pop('esy_soz'); b=U.pop('_boy'); e=.5
+    json.dump({'sz_'+k:dict(d='esy_soz',u0=round((q['x']+e)/b,6),v0=round(1-(q['y']+q['h']-e)/b,6),u1=round((q['x']+q['w']-e)/b,6),v1=round(1-(q['y']+e)/b,6),m=q['fiz'][0],o=round(q['fiz'][1]/q['fiz'][0],4)) for k,q in U.items() if not q['r'] or q['w']==q['h']},open(os.path.join(KOK,'Tools/blender/esy_soz.json'),'w'),indent=0)
 if __name__=='__main__':
     import sys; sys.modules['mekan_doku']=sys.modules['__main__']
     from mekan_oda import odalar
-    esya_atlas(); kes_atlas(); isik_atlas(); odalar(); json.dump(UV,open(f'{IS}/uv.json','w'),ensure_ascii=False)
+    if 'kadir' in sys.argv[1:]: import mekan_oda; UV.update(json.load(open(f'{IS}/uv.json'))); mekan_oda.oda_kadir()          # yalnız bu oda; ötekiler olduğu gibi kalır
+    elif 'soz' in sys.argv[1:]: UV.update(json.load(open(f'{IS}/uv.json'))); soz_atlas()
+    else: soz_atlas(); esya_atlas(); kes_atlas(); isik_atlas(); odalar()
+    json.dump(UV,open(f'{IS}/uv.json','w'),ensure_ascii=False)

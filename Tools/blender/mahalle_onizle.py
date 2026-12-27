@@ -72,6 +72,6 @@ def calistir(M,ar):
     from mahalle_yerles import Yer
     P=mp.yukle(); Z=Yer(P); G=bakislar(P); sc=bpy.context.scene; c=bpy.data.cameras.new('k'); k=bpy.data.objects.new('k',c); sc.collection.objects.link(k); sc.camera=k; c.clip_end=3000; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=14; sc.cycles.use_denoising=True; sc.cycles.max_bounces=4; sc.cycles.transparent_max_bounces=16; r.threads_mode='FIXED'; r.threads=2; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.1; r.resolution_x,r.resolution_y=900,560; r.image_settings.file_format='JPEG'; r.image_settings.quality=90
     for a in ar or list(G):
-        if ',' in a: v=[float(x) for x in a.split(',')]; g=(np.array(v[:2]),v[2],np.array(v[3:5]),v[5],v[6] if len(v)>6 else 24); a='ozel'
+        if ',' in a: ad,_,a=a.rpartition('='); v=[float(x) for x in a.split(',')]; g=(np.array(v[:2]),v[2],np.array(v[3:5]),v[5],v[6] if len(v)>6 else 24); a=ad or 'ozel'
         else: g=G[a]
         e,h,b,hb,f=g; ye=Z.y(*e) if h<100 else 0; yb=Z.y(*b); p=b3(e[0],ye+h,e[1]); q=b3(b[0],yb+hb if h<100 else hb,b[1]); k.location=p; k.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.lens=f; r.filepath=ONZ+'seh_'+a+'.jpg'; bpy.ops.render.render(write_still=True); print('RENDER',a,flush=True)

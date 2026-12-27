@@ -1,5 +1,5 @@
 """Mahalle üretici (Fener–Balat planından). Kullanım (Blender):  bl.sh -b --factory-startup -P Tools/blender/mahalle.py -- <adım...>
- adımlar: plan | zemin | bina | yerlestir | ek (kablo+yol çizgisi) | ufuk | hepsi | render [ad...]
+ adımlar: plan | zemin | bina | yerlestir | ek (kablo+yol çizgisi) | sus (korkuluk, bayrak, sarmaşık) | ufuk | hepsi | render [ad...]
  'plan' ve 'yerlestir' Blender'sız da çalışır: python3 Tools/blender/mahalle.py -- yerlestir   (ozel.json gelince yalnız bu + ek yeter)
  Dokular: mahalle_doku.py. shapely ve scipy gerekir (Blender python için: pip install --no-deps --target $SEH_PYEK shapely scipy)."""
 import os, sys, math, random, json, time
@@ -56,15 +56,36 @@ def fbx(o):
     bpy.ops.export_scene.fbx(filepath=SEH+o.ad+'.fbx',use_selection=True,apply_scale_options='FBX_SCALE_ALL',axis_forward='-Z',axis_up='Y',bake_space_transform=True,use_mesh_modifiers=True,add_leaf_bones=False,bake_anim=False,path_mode='STRIP',mesh_smooth_type='OFF',colors_type='SRGB'); bpy.data.objects.remove(ob); return o.ucgen()
 def sil(on):
     for f in os.listdir(SEH):
-        if f.startswith(on) and f.split('.')[0] : os.remove(SEH+f)
+        if f.startswith(on) and f.endswith('.fbx'): os.remove(SEH+f)
 
 # ================================================================= zemin
-OLC=dict(asfalt=8.,parke=4.4,kaldirim=4.,cim=6.,avlu=8.); MAT=dict(asfalt='seh_asfalt',parke='seh_parke',kaldirim='seh_kaldirim',cim='seh_cim',avlu='seh_avlu'); BORD=.13
+OLC=dict(asfalt=8.,parke=4.4,kaldirim=4.,cim=6.,avlu=8.,kum=7.,kumic=7.); MAT=dict(kum='seh_avlu',kumic='seh_avlu',asfalt='seh_asfalt',parke='seh_parke',kaldirim='seh_kaldirim',cim='seh_cim',avlu='seh_avlu'); BORD=.13
+def doseme(P):
+    """kullanım izleri: oyun alanı kumu, aşınmış masa altı ve patika (kum), spor aleti altı ve meydanda taş kuşak (kaldirim)"""
+    J=json.load(open(KOK+'/Assets/Resources/Data/yerlesim.json')); L=J['esya']; r=random.Random(9); kum=[]; tas=[]; cim=P['Z']['cim']; sert=P['Z']['kaldirim']
+    def leke(x,z,a,b=None): f=r.uniform(0,6.3); return Polygon([(x+(a*math.cos(t))*(1+.16*math.sin(3*t+f)+.09*math.sin(5*t+2*f)),z+((b or a)*math.sin(t))*(1+.16*math.sin(3*t+f)+.09*math.sin(5*t+2*f))) for t in np.linspace(0,2*math.pi,15)[:-1]])
+    oy=unary_union([Point(e['x'],e['z']).buffer(3.6) for e in L if e['m'] in('salincak','kaydirak')]).buffer(2.5).buffer(-2.5); oy=[g.convex_hull.simplify(.4).intersection(cim.buffer(-.6)) for g in(oy.geoms if hasattr(oy,'geoms') else [oy])]
+    for e in L:
+        if not cim.contains(Point(e['x'],e['z'])): continue
+        if e['m']=='piknik_masa': kum.append(leke(e['x'],e['z'],1.75))
+        elif e['m']=='kamelya': kum.append(leke(e['x'],e['z'],3.0))
+        elif e['m'].startswith('agac') and r.random()<.6: kum.append(leke(e['x'],e['z'],r.uniform(.9,1.5)))
+        elif e['m']=='bank': n=(math.sin(math.radians(e['ry'])),math.cos(math.radians(e['ry']))); kum.append(leke(e['x']+n[0]*.4,e['z']+n[1]*.4,1.05,.8))
+    sp=unary_union([Point(e['x'],e['z']).buffer(1.7,cap_style=3) for e in L if e['m']=='spor_aleti']); tas+=[g.minimum_rotated_rectangle for g in(sp.buffer(.6).geoms if hasattr(sp.buffer(.6),'geoms') else [sp.buffer(.6)]) if not g.is_empty]
+    for g in oy+[Point(e['x'],e['z']).buffer(2) for e in L if e['m']=='kamelya']:      # en yakın taş yola ayak izi patika
+        a=g.centroid; d=a.distance(sert)
+        if g.is_empty or not 4<d<34: continue
+        from shapely.ops import nearest_points
+        b=nearest_points(a,sert)[1]; v=np.array([b.x-a.x,b.y-a.y]); n=np.array([-v[1],v[0]])/d; q=r.uniform(-1.6,1.6); kum.append(LineString([np.array([a.x,a.y])+v*t+n*q*math.sin(t*math.pi)*math.cos(t*4) for t in np.linspace(0,1.03,9)]).buffer(.55,cap_style=2))
+    N={q['ad']:q for q in J['noktalar']}; m=mp.V(77,19); ic=P['meydan'].buffer(-1.2).difference(P['asf'].buffer(2.6)); eks=[mp.V(77+a*30,19+b*30) for a,b in((-1,0),(1,0),(0,-1),(0,1))]; mr=Point(m); k=[mr.buffer(4.6,16).difference(mr.buffer(4.1,16)),mr.buffer(9.6,24).difference(mr.buffer(9.1,24))]
+    for i in range(8): a=2*math.pi*i/8+math.atan2(eks[1][1]-m[1],eks[1][0]-m[0]); u=(math.cos(a),math.sin(a)); k.append(LineString([(m[0]+u[0]*4.4,m[1]+u[1]*4.4),(m[0]+u[0]*(9.3 if i%2 else 34),m[1]+u[1]*(9.3 if i%2 else 34))]).buffer(.26,cap_style=2))
+    c=next((e for e in L if e['m']=='cesme'),None); k+=[Point(c['x'],c['z']).buffer(3.1,10).difference(Point(c['x'],c['z']).buffer(2.7,10))] if c else []
+    oy=[g for g in oy if not g.is_empty]; return dict(kum=unary_union(kum+oy),oyun=oy,tas=unary_union(tas),kusak=unary_union(k).intersection(ic))
 def zemin():
     import bpy, shapely
     from mathutils.geometry import delaunay_2d_cdt
     from mathutils import Vector
-    P=mp.yukle(); H=P['H']; Z=P['Z']; ad=[k for k in Z]; G=[Z[k] for k in ad]; bosalt()
+    P=mp.yukle(); H=P['H']; Z=dict(P['Z']); d=doseme(P); ci=Z['cim'].buffer(-.25); tas=d['tas'].intersection(ci); kum=d['kum'].difference(tas).intersection(ci).buffer(-.05).buffer(.05); ku=d['kusak'].intersection(Z['parke']); Z['cim']=Z['cim'].difference(kum).difference(tas); Z['parke']=Z['parke'].difference(ku); Z['kaldirim']=unary_union([Z['kaldirim'],tas,ku]); oy=unary_union(d['oyun']); Z['kumic']=kum.buffer(-.38).union(oy.intersection(kum)); Z['kum']=kum.difference(Z['kumic']); ad=[k for k in Z]; G=[Z[k] for k in ad]; bosalt()
     par=[];cl=[]
     for k,g in zip(ad,G):
         for q in (g.geoms if hasattr(g,'geoms') else [g]):
@@ -100,6 +121,11 @@ def zemin():
         return y0[i]+BORD
     lo=np.minimum(1,.66+.34*np.minimum(1,dB/1.1))*(.90+.12*rn); ca,sa=math.cos(.861),math.sin(.861)
     def uv(k,i): x,z=v2[i]; o=OLC[k]; return ((x*ca-z*sa)/o,(x*sa+z*ca)/o)
+    gur=lambda x,z:.5+.25*math.sin(x*.083+1.7*math.sin(z*.061))+.25*math.sin(z*.117+1.3*math.sin(x*.049+2)); kr,yk=np.array([1.,.93,.66]),np.array([.60,.84,.46])      # çim: güneş yanığı ve gür yeşil öbekler
+    kn_=(shapely.distance(shapely.points(v2),kum.boundary)<.06)&(shapely.distance(shapely.points(v2),oy)>.2)      # leke kenarı çime karışır
+    def ton_(k,j):
+        if kn_[j]: return np.array([.74,.86,.52]) if k in('kum','kumic') else np.array([.93,.88,.62])
+        return np.array([.80,.92,.62]) if k=='avlu' else np.array([1.,.94,.80]) if k in('kum','kumic') else kr+(yk-kr)*min(1,max(0,gur(*v2[j])*1.3-.12+.25*(rn[j]-.5))) if k=='cim' else np.ones(3)
     PRC={}
     def parca(x,z,k): h=(int((x+240)//96),int((z+240)//96),'a' if k in('asfalt','parke','kaldirim') else 'b'); return PRC.setdefault(h,Orgu('zemin_%s_%d%d'%(h[2],h[0],h[1])))
     kom={}
@@ -109,7 +135,7 @@ def zemin():
         k=ad[s]
         for a,b in((0,1),(1,2),(2,0)): kom.setdefault(tuple(sorted((int(f[a]),int(f[b])))),[]).append(i)
         if k=='merdiven': continue
-        o=parca(*M[i],k); o.yuz([(v2[j][0],yuk(k,j),v2[j][1]) for j in f],[uv(k,j) for j in f],[(np.array([.80,.92,.62]) if k=='avlu' else np.ones(3))*lo[j] for j in f],MAT[k],(0,1,0))
+        o=parca(*M[i],k); o.yuz([(v2[j][0],yuk(k,j),v2[j][1]) for j in f],[uv(k,j) for j in f],[ton_(k,j)*lo[j] for j in f],MAT[k],(0,1,0))
     kn=0
     for (a,b),t in kom.items():                                              # farklı yükseklikteki komşu sınıflar arasına bordür yüzü
         if len(t)!=2 or sn[t[0]]==sn[t[1]]: continue
@@ -351,6 +377,32 @@ class Bina:
             if k_['bit']<.3 and L>3 and b['ic'] and k>0: Q=[(q0,q1,s.Y[k]+.9,min(y1-.3,s.Y[k]+.9+PEN[pn]['h'])) for q0,q1 in s.diz(.3,L-.3,pn,3.2)]
             Q=[q for q in Q if s.r.random()<.75 and q[2]>yy+.1]; s.sira(o,F,0,L,yy,y1,Q,bt,rn,y0,y1-y0)
             for q in Q: s.pencere(o,F,*q,pn,ren=rn,der=0,denizlik=False,isik=False)
+    def sagir(s,o,i,TB,gorunur,kalan,sar):
+        """sokaktan görünen ama penceresi olmayan yüze ucuz cephe: 2 üçgenlik pencere/kapı/kepenk/yazı; kendi zarı var, öteki seçimleri kaydırmaz"""
+        b=s.b; C=b['C']; a=C[i]; c=C[(i+1)%len(C)]; k_=b['K'][i]; L=k_['L']; t=(c-a)/L; F=(a,t,np.array([t[1],-t[0]])); N3=(F[2][0],0,F[2][1]); s.gy=min(s.zem(a),s.zem(c)); q=random.Random(b['no']*131+i*17+5); n0=o.ucgen()
+        if L<2.2 or kalan<4: return
+        kom=lambda u,y:next((TB[j] for j in s.kt.query(Point(a+t*u+F[2]*.55),predicate='within') if j!=s.sno and TB[j]>y),None) is None; var=k_['bit']<.3 and L>3 and b['ic']; pn='pima1' if s.t in('btb','apart','ekkat') else 'giyotin_kahve' if b['ic'] else s.pen; d=.035
+        if s.t=='rum' and not b['ic']: pn='rum'
+        def tak(ad,u0,u1,y0,y1,ren=None,alt=None,dd=d): s.aq(o,[s.pt(F,u0,y0,dd),s.pt(F,u1,y0,dd),s.pt(F,u1,y1,dd),s.pt(F,u0,y1,dd)],ad,(np.ones(3) if ren is None else ren)*s.ao(y0),N3,alt=alt)
+        if not var:                                                        # üst katlar
+            for k in range(1,s.n):
+                w=s.Y[k]+.9; h=min(PEN[pn]['h'],s.Y[k+1]-.3-w)
+                for q0,q1 in s.diz(.3,L-.3,pn,2.3):
+                    if q.random()<.80 and kom(q0-.1,w-.3) and kom(q1+.1,w-.3) and gorunur(a+t*(q0+q1)/2+F[2]*6) and o.ucgen()-n0<kalan-6: tak(pn+'_'+q.choice('tk'),q0,q1,w,w+h)
+        g=lambda u:s.zem(a+t*u+F[2]*.3)                                    # zemin kat
+        if gorunur(a+t*L/2+F[2]*2.2) and kom(L/2,s.Y[0]+.5):
+            u=.45; dz=[]; yazi=0; kapi=not any(k['on'] for k in b['K'])
+            while u<L-.8:
+                z=q.random(); kat=s.Y[1]; e=kat-g(u)
+                if e<1.7: u+=1.5; continue
+                if (z<.20 or kapi) and e>2.75 and L-u>1.5: w=1.05; y=max(g(u),g(u+w))+.10; tak('kapi_'+q.choice(s.T['kapi']),u,u+w,y,y+2.3); s.kutu(o,F,u-.12,u+w+.12,min(g(u),g(u+w))-.3,y,0,.3,'mermer',None,'oy'); kapi=False; dz.append((u,u+w))
+                elif z<.34 and e>2.7 and L-u>3.2: w=2.6; y=max(g(u),g(u+w))+.06; tak('kepenk_'+q.choice(['gri','mavi','yesil','pas']),u,u+w,y,y+2.35); dz.append((u,u+w))
+                elif z<.50 and L-u>2.6 and not yazi: yazi=1; w=q.uniform(1.9,2.4); y=max(g(u),g(u+w))+1.15; tak('ilan_%d'%q.choice([0,1,2,3,4]),u,u+w,y,y+w*.31)
+                elif z<.74 and L-u>2.4: w=min(L-u-.2,q.uniform(2.6,4.8)); m=a+t*(u+w/2); sar.append(dict(x=float(m[0]),y=min(g(u),g(u+w))-.05,z=float(m[1]),ry=math.degrees(math.atan2(N3[0],N3[2]))%360,g=w,h=min(s.ust-g(u)-.2,q.uniform(3.,5.4))))
+                elif e>2.5: w=.8; y=max(g(u),g(u+w))+1.25; w=min(PEN[pn]['w'],1.1); h=min(1.3,kat-.25-y); (tak(pn+'_'+q.choice('tk'),u,u+w,y,y+h),dz.append((u,u+w))) if h>.7 else None
+                else: w=.6
+                u+=w+q.uniform(.7,1.9)
+                if o.ucgen()-n0>kalan-16: break
     def cati(s,o):
         b,r=s.b,s.r; C=b['C']; n=len(C); K=b['K']; sac=s.T['sac']; y=s.ust; s.gy=-99
         def genis(ds):
@@ -421,7 +473,7 @@ def bina_uret():
             a=b['C'][s.anai]; c=b['C'][(s.anai+1)%len(b['C'])]; m=(a+c)/2; u=min(float(np.hypot(*(p-m).T).min())-w for p,w in car); mz=np.linalg.norm(m-merkez); s.dukkan=r.random()<(.66 if u<2.5 and mz<130 else .35 if u<2.5 else .22 if mz<110 else .05)
             if s.dukkan: s.dtur=DUK[sayac%12]; s.dad=TABAD[s.dtur][(sayac//12)%4]; sayac+=1
         L.append(s)
-    TB=[s.ust+(.9 if s.cat=='teras' else .0) for s in L]; G={}; DG={}; HG={}; us=[]
+    TB=[s.ust+(.9 if s.cat=='teras' else .0) for s in L]; G={}; DG={}; HG={}; us=[]; sar=[]; ns=0; KT=shapely.STRtree([b['p'] for b in B]); gk=shapely.prepared.prep(unary_union([P['kor'],P['meydan'],P['asf'],P['Z']['cim'],P['Z']['kaldirim'],P['Z']['parke'],P['Z']['merdiven']]).buffer(1.5)); gor=lambda p:gk.contains(Point(p))
     for s in L:
         b=s.b; c=b['C'].mean(0)
         if b['ic']: k=(int((c[0]+192)//48),int((c[1]+192)//48)); o=G.setdefault(k,Orgu('bina_b%d%d'%k,(k[0]*48-168,0,k[1]*48-168))); k=(int((c[0]+192)//96),int((c[1]+192)//96)); d=DG.setdefault(k,Orgu('bina_d%d%d'%k,(k[0]*96-144,0,k[1]*96-144)))
@@ -438,7 +490,7 @@ def bina_uret():
                 else: s.yan(o,i,TB)
             s.cati(o); u=o.ucgen()+d.ucgen()-n0
             if u<=1200: break
-        us.append(u)
+        sg0=o.ucgen(); s.sno=len(us); s.kt=KT; [s.sagir(o,i,TB,gor,1200-u-(o.ucgen()-sg0),sar) for i in range(len(b['C'])) if b['K'][i]['L']>.05 and not b['K'][i]['on']]; us.append(u+o.ucgen()-sg0); ns+=o.ucgen()-sg0
     # bahçe duvarları: sokakla avlu arasındaki açıklıklar
     dz=P['Z']['avlu'].buffer(0).boundary.intersection(P['kor'].union(P['meydan']).buffer(3.1)).intersection(box(-186,-186,186,186)); dz=dz.difference(unary_union([b['p'].buffer(.25) for b in B]+[o['pol'].buffer(1.) for o in P['ozel'].values()]+[y for y in [P['Z']['merdiven'].buffer(.6)]])).simplify(.3); nd_=0; DV=[]
     yn_=lambda o:np.array([math.sin(math.radians(o['ry'])),math.cos(math.radians(o['ry']))]); dz=dz.difference(unary_union([LineString([(o['x'],o['z']),np.array([o['x'],o['z']])+yn_(o)*26]).buffer(2.6) for o in P['ozel'].values()]))   # özel yapıların önü açık
@@ -457,7 +509,7 @@ def bina_uret():
     for q in list(G.values())+list(DG.values())+list(HG.values()):
         if not q.f: continue
         u=fbx(q); tt+=u; BL.append(dict(m=q.ad,x=float(q.o[0]),y=0.,z=float(q.o[2]),ry=0.,uc=u))
-    us=np.array(us); ic=np.array([s.b['ic'] for s in L]); json.dump(dict(duvar=DV,binalar=BL,kanca=kan,tabela=tab,tepe=[dict(no=s.b['no'],ust=s.ust,y0=s.y0,t=s.t) for s in L]),open(HAR+'mahalle_kanca.json','w'))
+    us=np.array(us); ic=np.array([s.b['ic'] for s in L]); log('sağır yüz üçgeni',ns,'sarmaşık',len(sar)); json.dump(dict(sarmasik=sar,duvar=DV,binalar=BL,kanca=kan,tabela=tab,tepe=[dict(no=s.b['no'],ust=s.ust,y0=s.y0,t=s.t) for s in L]),open(HAR+'mahalle_kanca.json','w'))
     import collections; log('blok',len(BL),'üçgen',tt,'iç bina ort/en çok',us[ic].mean().round(),us[ic].max(),'1200 üstü',int((us>1200).sum()),'halka ort',us[~ic].mean().round(),collections.Counter(s.t for s in L if s.b['ic']),'dükkân',sayac)
 def halka_on(s,o,i):
     """bölge dışı fon binaları: derinliksiz ama dokulu cephe"""
@@ -469,7 +521,7 @@ Bina.halka_on=halka_on
 
 if __name__=='__main__':
     ar=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]; ar=ar or ['hepsi']
-    if ar[0]=='hepsi': ar=['plan','zemin','bina','yerlestir','ek','ufuk']
+    if ar[0]=='hepsi': ar=['plan','zemin','bina','yerlestir','ek','sus','ufuk']
     ren=None
     if 'render' in ar: i=ar.index('render'); ren=ar[i+1:]; ar=ar[:i]
     for a in ar:
@@ -478,5 +530,6 @@ if __name__=='__main__':
         elif a=='bina': bina_uret()
         elif a=='yerlestir': import mahalle_yerles as my; my.yerlestir()
         elif a in('ek','ufuk'): import mahalle_ek as me; getattr(me,a)(sys.modules['__main__'])
+        elif a=='sus': import mahalle_sus as ms; ms.sus(sys.modules['__main__'])
         else: print('bilinmeyen adım',a)
     if ren is not None: import mahalle_onizle as mo; mo.calistir(sys.modules['__main__'],ren)

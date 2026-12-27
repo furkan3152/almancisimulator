@@ -254,4 +254,149 @@ def oda_sinir():
     for i in range(3): z=levha(100,100,(20,120,66) if i<2 else (178,26,34),i); z.yaz(str(i+1),50,52,76,(250,250,244)); A.koy(f'no{i+1}',z.son(),(.55,.55))
     z=Ciz(200,100,(240,236,226)); [z.kut(i*40,0,20,100,(200,30,34)) for i in range(5)]; A.koy('tente',leke(z.son(),c(120,100,80),1,60,.6,.35),(1.6,.8)); ham(A)
 def daire_tab(t): z=Ciz(110,110,(200,24,32),3); z.dai(55,55,54,(200,24,32)); z.dai(55,55,41,(250,248,242)); z.yaz(t,55,57,48,(20,20,24),LS); return z.son()
-def odalar(): oda_kahvehane(); oda_hala(); oda_bakkal(); oda_dugun(); oda_sinir()
+# ------------------------------------------------ KADİR'İN MİSAFİR ODASI
+def rolyef(m,renk,guc=2.6,bul=2.2,koyu=.42,t=0):
+    """Maske (0..1) -> kabartma: üst soldan ışık, dipte koyu cila birikintisi. renk: tek renk ya da dizi."""
+    h,w=m.shape; g=lambda a,b:np.asarray(Image.fromarray((np.clip(np.pad(a,20,'wrap'),0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(b)),float)[20:-20,20:-20]/255
+    H=g(m,bul)*.7+g(m,bul*.45)*.3; dy,dx=np.gradient(H); k=np.clip(1+guc*(dy*1.1+dx*.7)*bul*2.2,.35,1.9); k*=(koyu+(1-koyu)*esik(H,.0,.55))*(.93+.12*gur(h,w,26,t)); return np.clip(np.asarray(renk)*k[...,None],0,1)
+def maske(w,h,ciz,k=3): i=Image.new('L',(w*k,h*k),0); ciz(ImageDraw.Draw(i),w*k,h*k); return np.asarray(i.resize((w,h),Image.LANCZOS),float)/255
+def kivrim(d,x,y,r,a0,yon,w,tur=1.35,n=30,b=255):
+    """Rokoko salyangoz: dıştan içe daralan sarmal."""
+    P=[(x+r*(1-.8*t)*cos(a0+yon*2*pi*tur*t),y+r*(1-.8*t)*sin(a0+yon*2*pi*tur*t)) for t in [i/n for i in range(n+1)]]
+    for i,(p,q) in enumerate(zip(P,P[1:])): e=w*(1-.55*i/n); d.line([p,q],b,max(1,int(e))); d.ellipse((q[0]-e/2,q[1]-e/2,q[0]+e/2,q[1]+e/2),fill=b)
+    e=w*.8; d.ellipse((P[-1][0]-e,P[-1][1]-e,P[-1][0]+e,P[-1][1]+e),fill=b); return P[0]
+def akant(d,x,y,b,a,en=.3,n=5,r=255):
+    """Dilimli akant yaprağı."""
+    P=[];Q=[]
+    for i in range(n*6+1): t=i/(n*6); g=en*b*sin(pi*min(1,t*.93+.05))**.8*(.72+.28*abs(cos(pi*n*t))); X,Y=x+b*t*cos(a),y+b*t*sin(a); P.append((X-g*sin(a),Y+g*cos(a))); Q.append((X+g*sin(a),Y-g*cos(a)))
+    d.polygon(P+Q[::-1],r); d.line([(x,y),(x+b*.9*cos(a),y+b*.9*sin(a))],int(r*.45),max(1,int(b*.035)))
+def damla(d,x,y,b,a,en,r):
+    """Damla biçimli taç yaprağı."""
+    P=[(x+b*t*cos(a)-e*sin(a),y+b*t*sin(a)+e*cos(a)) for t,e in [(j/12,en*b*sin(pi*(j/12)**1.5)*s) for s in(1,) for j in range(13)]+[(j/12,-en*b*sin(pi*(j/12)**1.5)) for j in range(12,-1,-1)]]; d.polygon(P,r); d.line([(x+b*.15*cos(a),y+b*.15*sin(a)),(x+b*.75*cos(a),y+b*.75*sin(a))],tuple(int(v*.72) for v in r) if isinstance(r,tuple) else int(r*.6),max(1,int(b*.03)))
+def saray_hali(w,h,t=0):
+    """Saray halısı: krem zemin, lacivert su, yaldızlı kıvrım dallar, oval göbek."""
+    k=2; i=Image.new('RGB',(w*k,h*k),(38,58,92)); d=ImageDraw.Draw(i); W,H=w*k,h*k; b=H*.15; krem=(232,222,198); al=(190,152,86); ma=(70,104,140); ko=(34,50,82); gu=(176,104,104)
+    kut=lambda e,r:d.rectangle((e,e,W-1-e,H-1-e),fill=r); kut(H*.012,al); kut(H*.02,ko); kut(b-H*.022,al); kut(b-H*.012,krem); kut(b,ma); kut(b+H*.012,krem); g=random.Random(t)
+    def gul(x,y,r,q=gu): [d.ellipse((x+.55*r*cos(a)-r*.5,y+.55*r*sin(a)-r*.5,x+.55*r*cos(a)+r*.5,y+.55*r*sin(a)+r*.5),fill=tuple(int(v*(1.12 if n%2 else .92)) for v in q)) for n,a in enumerate([j*pi/3 for j in range(6)])]; d.ellipse((x-r*.35,y-r*.35,x+r*.35,y+r*.35),fill=(240,212,140))
+    for yat in(1,0):                                                                    # kenar suyu: dalgalı dal + gül
+        L=(W if yat else H)-b; n=round(L/(H*.21)); u=L/n
+        for kar_ in(0,1):
+            for j in range(n):
+                p=b/2+(j+.5)*u; q=(b/2 if not kar_ else (H if yat else W)-b/2); s=1 if j%2 else -1; P=lambda a,c_:(p+a,q+c_) if yat else (q+c_,p+a)
+                pts=[P((v-.5)*u,s*b*.2*cos((v-.5)*pi)) for v in [e/12 for e in range(13)]]; d.line(pts,al,int(H*.007)); x,y=P(0,-s*b*.07); gul(x,y,b*.17,krem if j%2 else gu)
+                for e in(-1,1): x,y=P(e*u*.27,s*b*.02); damla(d,x,y,b*.27,(0 if yat else pi/2)+(0 if e>0 else pi)-e*s*.7*(1 if yat else -1),.24,(116,148,132))
+    cx,cy=W/2,H/2
+    for sx in(-1,1):
+        for sy in(-1,1):                                                                # köşebent
+            X,Y=cx+sx*(W/2-b*1.1),cy+sy*(H/2-b*1.1); d.polygon([(X,Y)]+[(X-sx*H*(.27+.025*cos(10*q))*cos(q)*1.2,Y-sy*H*(.27+.025*cos(10*q))*sin(q)) for q in [e*pi/2/40 for e in range(41)]],fill=al); d.polygon([(X,Y)]+[(X-sx*H*(.255+.025*cos(10*q))*cos(q)*1.2,Y-sy*H*(.255+.025*cos(10*q))*sin(q)) for q in [e*pi/2/40 for e in range(41)]],fill=ma); a=math.atan2(-sy,-sx)
+            for e in(-.5,0,.5): damla(d,X-sx*H*.03,Y-sy*H*.03,H*.2,a+e,.13,krem)
+            gul(X-sx*H*.06,Y-sy*H*.06,H*.035,(214,160,90)); [kivrim(d,X-sx*H*(.44 if e else .13),Y-sy*H*(.1 if e else .36),H*.06,(0 if sx<0 else pi),sx*sy*(1 if e else -1),H*.011,1.3,b=al) for e in(0,1)]
+            for e in range(5): q=(.35+e*.27); gul(cx+sx*W*.29*cos(q),cy+sy*H*.31*sin(q),H*(.014+.005*(e%2)),gu if e%2 else ma)
+    for e,r in((1,al),(.965,ko),(.92,al),(.89,ma),(.62,al),(.59,krem),(.3,al),(.275,ko)): d.polygon([(cx+W*.21*e*(1+.05*cos(14*a))*cos(a),cy+H*.25*e*(1+.05*cos(14*a))*sin(a)) for a in [j*pi/90 for j in range(180)]],fill=r)
+    for j in range(14): a=j*pi/7; damla(d,cx+W*.128*cos(a),cy+H*.152*sin(a),H*.075,math.atan2(H*.25*sin(a),W*.21*cos(a)),.3,krem if j%2 else (206,168,98))
+    for j in range(8): a=j*pi/4; gul(cx+W*.092*cos(a),cy+H*.11*sin(a),H*.021)
+    gul(cx,cy,H*.045,(206,168,98)); a=dizi(i.resize((w,h),Image.LANCZOS)); y,x=np.mgrid[0:h,0:w]; a=a*(.9+.12*((x+2*y)%3>0))[...,None]*(.86+.24*gur(h,w,110,t))[...,None]*(.95+.08*np.random.default_rng(t).random((h,1)))[...,None]; return np.clip(kar(a,np.ones_like(a)*c(170,160,140),.1),0,1)
+def oyma_serit(w,h):
+    """Yatayda dönen yaldız oyma kuşağı."""
+    def f(d,W,H):
+        d.rectangle((0,0,W,H*.09),fill=230); d.rectangle((0,H*.91,W,H),fill=230); n=2; u=W/n
+        for i in range(-1,n+1):
+            X=(i+.5)*u; akant(d,X,H*.86,H*.7,-pi/2,.3,4); [akant(d,X+s*H*.05,H*.8,H*.62,-pi/2+s*.75,.2,3,225) for s in(-1,1)]; [kivrim(d,X+s*u*.27,H*.5,H*.3,(0 if s<0 else pi),s,H*.085) for s in(-1,1)]; [akant(d,X+s*u*.42,H*.62,H*.42,-pi/2+s*.5,.22,3,220) for s in(-1,1)]; [d.ellipse((X+u*.5+q*H*.15-H*.055,H*.24-H*.055,X+u*.5+q*H*.15+H*.055,H*.24+H*.055),fill=255) for q in(-1,0,1)]
+    m=maske(w,h,f); return rolyef(np.maximum(m,.12),c(226,178,84),3.,2.4,.3,2)
+def yaldiz(n,t=1):
+    """Varak yaldız: altından kırmızı astar, oyukta koyu cila."""
+    a=np.ones((n,n,3))*c(216,168,78)*(.78+.42*gur(n,n,34,t))[...,None]; a=kar(a,c(250,222,142),esik(gur(n,n,40,t+2),.5,.85)*.5); a=kar(a,c(146,78,40),esik(gur(n,n,9,t+5,3),.84,.95)*.25); return leke(a,c(120,80,34),t+7,60,.55,.32)
+def damask(w,h,u,z,ac,t=0,golge=.0):
+    """Sivri kemerli şam deseni; u: motif eni (piksel)."""
+    k=2; i=Image.new('L',(w*k,h*k),0); d=ImageDraw.Draw(i); U=u*k; V_=U*1.5
+    for r in range(-1,int(h*k/V_*2)+2):
+        for q in range(-1,int(w*k/U)+2):
+            X=(q+(.5 if r%2 else 0))*U; Y=r*V_/2
+            for s in(-1,1): P=[(X+s*U*.5*sin(pi*v)**1.15*(1 if v<.5 else 1),Y-V_*.5+V_*v) for v in [j/22 for j in range(23)]]; d.line(P,150,int(U*.018)); [d.ellipse((p[0]-U*.016,p[1]-U*.016,p[0]+U*.016,p[1]+U*.016),fill=190) for p in P[2:-2:2]]
+            for q_ in(0,-1,1,-2,2,-3,3): damla(d,X+q_*U*.012,Y+V_*.06,V_*(.33-.035*abs(q_)),-pi/2+q_*.42,.15,255 if q_%2==0 else 195)
+            for s in(-1,1): kivrim(d,X+s*U*.17,Y+V_*.13,U*.12,(pi if s>0 else 0),-s,U*.035,1.1); damla(d,X+s*U*.04,Y+V_*.1,V_*.2,pi/2-s*.45,.16,210)
+            damla(d,X,Y+V_*.1,V_*.24,pi/2,.13,250); d.ellipse((X-U*.055,Y+V_*.045,X+U*.055,Y+V_*.045+U*.11),fill=110); [d.ellipse((X+a*U-U*.02,Y+b*V_-U*.02,X+a*U+U*.02,Y+b*V_+U*.02),fill=230) for a,b in((0,-.33),(-.17,-.27),(.17,-.27),(0,.38))]
+    m=np.asarray(i.resize((w,h),Image.LANCZOS),float)/255; a=np.asarray(z)*np.ones((h,w,3)); return kar(a,np.asarray(ac)*np.ones((h,w,3)),m*.85)
+def bogaz(w,h):
+    """Pencereden: tepeden Boğaz, asma köprü, karşı yaka, vapur, önde kiremit damlar."""
+    y=np.linspace(0,1,h)[:,None,None]; a=np.where(y<.5,c(118,164,206)+(c(226,226,214)-c(118,164,206))*esik(y,0,.46),c(120,164,182)+(c(44,96,130)-c(120,164,182))*esik(y,.5,.9))*np.ones((h,w,3)); b=gur(h,w,int(h*.5),4,5); b[:]=np.asarray(Image.fromarray((b*255).astype('uint8')).resize((w*3,h),Image.BICUBIC),float)[:,:w]/255; a=np.where(y<.5,kar(a,c(250,246,236),esik(b,.5,.8)*.75*esik(1-y[...,0]*2,0,.4)),a); z=Ciz(w,h,a,3); g=random.Random(7); S=lambda f:[(x*w,f(x)*h) for x in [i/60 for i in range(61)]]+[(w,h*.56),(0,h*.56)]
+    z.cok(S(lambda x:.40+.03*sin(x*5+1)+.012*sin(x*17)),(158,180,192)); z.cok(S(lambda x:.435+.035*sin(x*4+3.2)+.01*sin(x*21)),(120,150,146))
+    def yaka(x0,x1,ust,alt,n,olc,yes):                                                 # ağaçlı yamaç + yalılar
+        for _ in range(int(n*1.6)): X=g.uniform(x0,x1); u=ust(X); Y=u+(alt-u)*g.random(); r=olc*g.uniform(.5,1.1); z.dai(X*w,Y*h,r*w,tuple(int(v*g.uniform(.8,1.15)) for v in yes),r*w*.7)
+        L=sorted((ust(X)+(alt-ust(X))*g.uniform(.12,1),X) for X in [g.uniform(x0,x1) for _ in range(n)])
+        for Y,X in L:
+            b_,q=olc*g.uniform(.7,1.3)*w,olc*g.uniform(.7,1.5)*w; r=g.choice([(232,222,204),(214,178,150),(196,120,96),(226,206,160),(200,206,206),(178,96,76),(236,232,224)]); z.kut(X*w,Y*h-q,b_,q,r); z.kut(X*w+b_*.68,Y*h-q,b_*.32,q,tuple(int(v*.78) for v in r)); z.cok([(X*w-1,Y*h-q),(X*w+b_*.5,Y*h-q-olc*w*.42),(X*w+b_+1,Y*h-q)],(164,84,60)); [z.kut(X*w+b_*(.12+.28*i),Y*h-q*(.8-.42*j),b_*.13,q*.18,(74,86,96)) for i in range(2) for j in range(2)]
+    yaka(0,.34,lambda x:.42+.12*x,.535,60,.017,(86,122,84)); yaka(.62,1.,lambda x:.47-.10*(x-.62),.53,64,.016,(84,120,82))
+    r=(120,132,142); yd=.415; T=(.24,.74); kt=.13                                                    # köprü
+    z.cgi([(0,h*(yd+.012)),(w*.5,h*(yd-.006)),(w,h*(yd+.012))],(96,108,120),3.4); z.cgi([(0,h*(yd+.004)),(w*.5,h*(yd-.014)),(w,h*(yd+.004))],(176,184,188),1.2)
+    kab=lambda x:(kt+(yd-.03-kt)*(1-((x-.49)/.25)**2)) if T[0]<=x<=T[1] else (kt+(yd-kt)*min(1,(T[0]-x if x<T[0] else x-T[1])/.27)); z.cgi([(x*w,kab(x)*h) for x in [i/120 for i in range(121)]],r,1.7); [z.cgi([(x*w,kab(x)*h),(x*w,yd*h)],(150,160,168),.55) for x in [i/62 for i in range(63)]]
+    for x in T: [z.kut(x*w+s*w*.011-1.6,kt*h-3,3.2,h*(.535-kt),(112,124,134)) for s in(-1,1)]; [z.kut(x*w-w*.011,q*h,w*.022,2.6,(112,124,134)) for q in(kt,.24,.33,.44)]
+    for _ in range(620): Y=g.uniform(.545,.86); e=(Y-.5)*w*.07; X=g.random()*w; z.cgi([(X-e,Y*h),(X+e,Y*h)],g.choice([(150,190,204),(86,136,162),(196,216,218),(70,120,150)]),.8)
+    def vapur(X,Y,s): z.cok([(X-44*s,Y-7*s),(X+46*s,Y-9*s),(X+38*s,Y+3*s),(X-40*s,Y+3*s)],(40,44,52)); z.kut(X-38*s,Y-16*s,74*s,8*s,(244,240,228)); z.kut(X-28*s,Y-23*s,52*s,7*s,(244,240,228)); z.kut(X-6*s,Y-28*s,16*s,5*s,(244,240,228)); [z.kut(X-35*s+i*7.4*s,Y-14*s,4.6*s,3.6*s,(70,90,104)) for i in range(10)]; z.kut(X-18*s,Y-34*s,7*s,12*s,(226,168,50)); z.kut(X-18*s,Y-34*s,7*s,3*s,(30,30,34)); z.cgi([(X-46*s,Y+4*s),(X-84*s,Y+7*s)],(226,236,236),1.4); [z.dai(X-(18+i*7)*s,Y-(38+i*3)*s,(3+i*1.1)*s,(206,212,214)) for i in range(4)]
+    vapur(w*.52,h*.68,.9); vapur(w*.2,h*.58,.36); z.cok([(w*.83,h*.6),(w*.85,h*.6),(w*.842,h*.545)],(248,246,240))
+    x=-10                                                                                              # ön damlar
+    while x<w:
+        b_=g.uniform(.12,.2)*w; q=h*g.uniform(.82,.9); k=g.uniform(.86,1.1); r=tuple(int(v*k) for v in g.choice([(176,104,80),(158,96,76),(188,122,92),(150,104,88)])); z.cok([(x,q+h*.08),(x+b_*.5,q),(x+b_,q+h*.08),(x+b_,h),(x,h)],r); [z.cgi([(x+b_*.5+(i-6)*b_*.035,q+h*.004+abs(i-6)*h*.0055),(x+b_*.5+(i-6)*b_*.085,h)],tuple(int(v*.74) for v in r),.9) for i in range(13)]; z.kut(x+b_*.68,q-h*.045,b_*.09,h*.1,(150,84,62)); z.kut(x+b_*.665,q-h*.052,b_*.12,h*.014,(110,60,46)); g.random()<.6 and (z.cgi([(x+b_*.3,q+h*.03),(x+b_*.3,q-h*.06)],(60,62,66),1.2) or [z.cgi([(x+b_*.3-8+2*i,q-h*(.055-.013*i)),(x+b_*.3+8-2*i,q-h*(.055-.013*i))],(60,62,66),.9) for i in range(3)]); x+=b_*.93
+    [z.cgi([(X*w-6*s,Y*h-3*s),(X*w-2.5*s,Y*h-4.6*s),(X*w,Y*h),(X*w+2.5*s,Y*h-4.6*s),(X*w+6*s,Y*h-3*s)],(250,250,248),1.5) for X,Y,s in((.62,.3,1.5),(.36,.26,1.1),(.44,.62,1.4),(.9,.22,.9))]
+    return np.clip(z.son(.35)*1.1+.09,0,1)
+def yuz_al(ad,w,h,ust=.24,sol=.16,en=.68,ayna=0):
+    """Karakter önizlemesinden vesikalık; arka plan maskesiyle döner."""
+    i=Image.open(f'/root/almanci_kaynak/oniz/{ad}_2yuz.png').convert('RGB'); W,H=i.size; q=W*en; i=i.crop((int(W*sol),int(H*ust),int(W*sol+q),int(H*ust+q*h/w))).resize((w,h),Image.LANCZOS); i=i.transpose(Image.FLIP_LEFT_RIGHT) if ayna else i; a=dizi(i); m=esik(np.abs(a-c(184,192,204)).max(2),.05,.12); m=np.asarray(pil(np.repeat(m[...,None],3,2)).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(.8)).convert('L'),float)/255; return a,m
+def stud(w,h,r=(96,112,128),t=0): y,x=np.mgrid[0:h,0:w]; return np.clip(np.asarray(c(*r))*(1.35-.9*np.hypot(x/w-.5,y/h-.4))[...,None]*(.9+.2*gur(h,w,40,t))[...,None],0,1)
+def aile_foto(w,h):
+    """Fotoğrafçıda çekilmiş aile: baba, kız, babaanne."""
+    a=stud(w,h,(88,108,132),2)
+    for ad,x,y,b,ay in(('teyze2',.50,.08,.52,1),('kadir',.0,.0,.54,0),('cocuk_k',.29,.36,.44,0)):
+        W=int(w*b); H=int(W*1.25); f,m=yuz_al(ad,W,H,.18 if ad!='cocuk_k' else .26,.0,1.,ay); X,Y=int(x*w),int(y*h); y1=min(h,Y+H); x0=max(0,X); x1=min(w,X+W); s=np.s_[Y:y1,x0:x1]; a[s]=kar(a[s],f[:y1-Y,x0-X:x1-X],m[:y1-Y,x0-X:x1-X])
+    return soluk(a,.3,3)
+def dukkan_foto(w,h):
+    """Dükkânın açılış günü."""
+    z=Ciz(w,h,(186,176,156),3); z.kut(0,h*.78,w,h*.22,(120,112,104)); z.kut(w*.08,h*.2,w*.84,h*.6,(92,64,44)); z.kut(w*.08,h*.12,w*.84,h*.15,(150,34,34)); z.yaz('KADİR BAKKALİYESİ',w/2,h*.195,h*.085,(250,236,200),en=w*.76); [z.kut(w*(.12+.43*i),h*.32,w*.33,h*.4,(70,84,90)) for i in(0,1)]; g=random.Random(2)
+    for i in(0,1):
+        for j in range(3): [z.kut(w*(.135+.43*i)+k*w*.034,h*(.37+.12*j),w*.026,h*.07,g.choice([(196,60,50),(230,190,80),(60,110,150),(236,230,214),(80,130,80)])) for k in range(9)]
+    for i in range(8): z.cok([(w*(.08+.105*i),h*.27),(w*(.185+.105*i),h*.27),(w*(.18+.105*i),h*.335),(w*(.085+.105*i),h*.335)],(236,230,214) if i%2 else (160,40,40))
+    a=z.son(.4); W=int(w*.42); H=int(W*1.3); f,m=yuz_al('kadir',W,H,.18,.0,1.); X,Y=int(w*.3),h-int(H*.86); a[Y:h,X:X+W]=kar(a[Y:h,X:X+W],f[:h-Y],m[:h-Y]); return soluk(sepya(a,.55),.5,6)
+def belge(w,h):
+    z=levha(w,h,(246,240,220),3); z.kut(5,5,w-10,h-10,None,0,(166,124,54),2); z.kut(9,9,w-18,h-18,None,0,(166,124,54),.8); z.yaz('DİPLOMA',w/2,h*.2,h*.15,(120,30,36),SE); z.yaz('Elif',w/2,h*.45,h*.17,(34,44,92),IT); z.yaz('Muhasebe bölümünü birincilikle bitirmiştir.',w/2,h*.62,h*.065,(70,60,54),IT,en=w*.8); z.dai(w*.5,h*.8,h*.085,(176,30,36)); z.dai(w*.5,h*.8,h*.055,(206,60,56)); z.cgi([(w*.14,h*.84),(w*.34,h*.84)],(90,80,70),.8); z.cgi([(w*.66,h*.84),(w*.86,h*.84)],(90,80,70),.8); z.yaz('Müdür',w*.24,h*.79,h*.07,(34,44,92),IT); return soluk(z.son(),.12,2)
+def gunes_saat(w):
+    """Güneş biçimli yaldız duvar saati (kare hücre, köşeler duvar kâğıdı değil: geometri disktir)."""
+    m=maske(w,w,lambda d,W,H:[akant(d,W/2+W*.3*cos(a),H/2+W*.3*sin(a),W*(.2 if i%2 else .185),a,.3,2,255 if i%2 else 215) for i,a in enumerate([k*pi/12 for k in range(24)])] and d.ellipse((W*.17,H*.17,W*.83,H*.83),fill=235)); a=rolyef(np.maximum(m,.1),c(232,186,88),3,2.,.3,4); z=Ciz(w,w,a,3); r=w/2; z.dai(r,r,r*.56,(120,78,34)); z.dai(r,r,r*.53,(248,244,230)); z.dai(r,r,r*.36,None,cz=(196,150,70),cw=1)
+    for i,s in enumerate(('XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI')): q=i*pi/6; z.yaz(s,r+r*.44*sin(q),r-r*.44*cos(q),r*.105,(40,34,40),SE)
+    for q,l,k in((pi/6*7.3,.25,3.4),(pi/6*3.6,.38,2.2)): z.cgi([(r-r*.06*sin(q),r+r*.06*cos(q)),(r+r*l*sin(q),r-r*l*cos(q))],(30,30,44),k)
+    z.dai(r,r,r*.04,(170,120,50)); return z.son()
+def koli_baski(w,h,ad,alt,r,t=0,bant=True):
+    a=ph('plywood',w,h,renk=c(190,146,96),guc=.5)*(.88+.2*gur(h,w,50,t))[...,None]; z=Ciz(w,h,np.clip(a,0,1),3); z.yaz(ad,w/2,h*.34,h*.24,r,en=w*.86); z.yaz(alt,w/2,h*.62,h*.13,r,en=w*.8); [z.cok([(w*(.1+q),h*.94),(w*(.16+q),h*.94),(w*(.16+q),h*.84),(w*(.185+q),h*.84),(w*(.13+q),h*.74),(w*(.075+q),h*.84),(w*(.1+q),h*.84)],r) for q in(0,.13)]; z.yaz('KIRILIR',w*.8,h*.86,h*.09,r,en=w*.3)
+    if bant: z.kut(0,0,w,h*.1,(206,176,120)); z.cgi([(0,h*.1),(w,h*.1)],(150,116,72),.7)
+    return leke(z.son(),c(110,78,48),t+3,40,.62,.4)
+def oda_kadir():
+    A=Atlas('ic_kadir',2048,3); D=148; X,Y,H=3.5,3.1,2.75; src=np.asarray(Image.open(f'{CIK}/ic_esya.png').convert('RGB'),float)/255; E=UV['ic_esya']
+    def zemin(w,h):                                                                                    # açık meşe laminat
+        a=ph('laminate_floor_02',w,h,kir=2.1*D/w); l=a.mean(2,keepdims=True); a=np.clip((l/l.mean())**1.25*c(186,152,112)*.7+a/a.mean()*c(176,140,102)*.3,0,1); a=leke(a,c(120,88,58),3,120,.55,.3); return kaymaz(a,D,6.2,5.,3.6,4.,.25,(214,190,156))
+    def duvar(w,h,D,i):
+        k=int(.92*D); f=int(.2*D); n=max(1,round(w/(.44*D))); u=w/n; b=damask(w,h-k,u,c(150,176,194),c(196,212,218)); b=b*(.94+.09*gur(h-k,w,150,i))[...,None]; x=np.arange(w); b*=(.985+.03*np.sin(x*2.1))[None,:,None]; b=leke(b,c(120,140,150),i+3,120,.6,.25)
+        p=np.ones((k,w,3))*c(236,228,208)*(.95+.07*gur(k,w,90,i+4))[...,None]; q=max(2,round(w/(.95*D))); e=w/q
+        def cz(d,W,Hh):
+            s=3; d.rectangle((0,0,W,Hh),fill=128); d.rectangle((0,0,W,int(.05*D)*s),fill=235)
+            for j in range(q): d.rectangle(((j*e+.09*D)*s,.17*D*s,((j+1)*e-.09*D)*s,(.92-.2)*D*s),fill=235); d.rectangle(((j*e+.12*D)*s,.2*D*s,((j+1)*e-.12*D)*s,(.92-.23)*D*s),fill=110)
+        p=np.clip(rolyef(maske(w,k,cz),p,1.5,1.5,.8,i)*1.1,0,1); z=Ciz(w,k,p,2); z.cgi([(0,.062*D),(w,.062*D)],(204,158,74),2.2)
+        for j in range(q): z.kut(j*e+.135*D,.215*D,e-.27*D,(.92-.46)*D+.03*D,None,0,(204,158,74),1.6)
+        a=np.vstack([b,z.son()]); m=np.ones((f,w,3))*c(238,232,214)
+        o=np.tile(ser,(1,int(math.ceil(w/ser.shape[1])),1))[:,:w]; o=np.asarray(pil(o).resize((w,int(.13*D))),float)/255; a[:f]=m; a[int(.05*D):int(.05*D)+o.shape[0]]=o; a[f:f+3]*=.7; return tane(np.clip(a,0,1),.01,i)
+    ser=oyma_serit(300,52); kabuk(A,D,X,Y,H,zemin,duvar,.42)
+    A.koy('fon',bogaz(560,324),(2.6,1.5)); A.koy('hali_1',saray_hali(620,410,6),(4.4,2.9))
+    a=damask(236,236,118,c(92,126,154),c(134,164,186)); v=ph('velour_velvet',236,renk=c(255,255,255),guc=1.3); A.koy('kadife_mavi',np.clip(a*(.55+.5*v)*(.88+.22*gur(236,236,70,3))[...,None],0,1),(.75,.75))
+    y,x=np.mgrid[0:236,0:236]/236*4; u_=(x+y)%1-.5; v_=(x-y)%1-.5; m=np.minimum(.5-abs(u_),.5-abs(v_)); b=.5+.72*esik(m,0,.26)+.16*(v_-u_)*(m>.02); a=ph('velour_velvet',236,renk=c(104,138,164),guc=.9)*b[...,None]; d_=np.hypot(abs(u_)-.5,abs(v_)-.5); a=kar(a,c(226,180,92),(d_<.062)*1.); a=kar(a,c(255,240,190),(np.hypot(abs(u_)-.5,abs(v_)-.5)<.02)*.8); A.koy('kapitone_mavi',np.clip(a,0,1),(.5,.5))
+    A.koy('yaldiz',yaldiz(200),(.5,.5)); A.koy('oyma',oyma_serit(330,96),(.66,.19)); A.koy('perde_mavi',np.asarray(pil(pile(c(96,126,152),7,3,.55)).resize((170,170)),float)/255,(1.3,1.3)); A.koy('saten_krem',np.asarray(pil(pile(c(238,226,196),4,5,.34,'crepe_satin')).resize((150,150)),float)/255,(.8,.8)); A.koy('lake',np.asarray(pil(boya(c(240,232,212),5,0,(150,120,80),.3)).resize((170,170)),float)/255,(1.,1.))
+    a=np.ones((110,110,3))*c(150,172,186); yy,xx=np.mgrid[0:110,0:110]/110; a=kar(a,c(236,244,246),np.clip(np.exp(-((xx+yy-.6)/.09)**2)*.7+np.exp(-((xx+yy-1.3)/.16)**2)*.5,0,1)); A.koy('ayna',a,(1.,1.)); g=np.random.default_rng(3); a=np.kron(g.random((9,9,1))*.65+.35,np.ones((8,8,1)))*c(244,246,250); A.koy('kristal',np.clip(a+.18*(xx[:72,:72]+yy[:72,:72])[...,None],0,1),(.12,.12))
+    z=Ciz(110,110,(150,60,40),3); r=random.Random(5); [z.dai(X,Y,6.5,q,4.8) or z.cok([(X-6,Y),(X-11,Y-4),(X-11,Y+4)],q) or z.cok([(X+6,Y),(X+11,Y-4),(X+11,Y+4)],q) or z.dai(X-2,Y-1.6,1.6,(255,250,236)) for X,Y,q in [(r.random()*110,r.random()*110,r.choice([(206,34,46),(232,180,60),(60,120,180),(70,150,90),(236,230,214),(214,110,160)])) for _ in range(150)]]; A.koy('seker',z.son(),(.16,.16))
+    A.koy('kolonya',paket(70,90,'GÜLDALI','LİMON KOLONYASI',(230,196,60),(250,246,220),'gul',1),(.07,.09)); al=(178,132,58)
+    A.koy('aile',cerceve(aile_foto(230,164),al,13,(232,226,206),2),(.98,.73)); A.koy('dukkan',cerceve(dukkan_foto(186,128),(92,58,34),9),(.7,.52)); A.koy('belge',cerceve(belge(150,106),al,8,(60,40,30),2),(.52,.39)); A.koy('saat',gunes_saat(176),(.62,.62))
+    f,m=yuz_al('cocuk_k',96,120,.22); A.koy('kiz',cerceve(soluk(kar(stud(96,120,(150,130,140),1),f,m),.35,2),al,8),(.4,.48)); f,m=yuz_al('kadir',96,120,.23,.1,.8); A.koy('damat',cerceve(soluk(sepya(kar(stud(96,120,(140,140,140),1),f,m)),.5,2),(92,58,34),8),(.4,.48))
+    z=levha(170,84,(250,214,70),2); z.yaz('EL SÜRMEYİN',85,26,24,(170,24,28),IT,en=150); z.yaz('DÜKKÂN MALI',85,56,21,(28,30,40),IT,en=146); A.koy('elsurme',leke(z.son(),c(170,130,40),2,40,.6,.3),(.4,.2))
+    A.koy('koli1',koli_baski(150,104,'KARADERE ÇAY','48 PAKET',(150,30,34),1),(.5,.35)); A.koy('koli2',koli_baski(150,104,'MİSAFİR TAKIMI','AÇMAYIN · 12 KİŞİLİK',(36,60,120),2),(.5,.35)); A.koy('koli3',koli_baski(150,104,'KÖPÜK DEDE','DETERJAN · 6 KUTU',(24,96,150),4),(.5,.35))
+    for i in(0,2,3,4,8,9,14,17): A.koy(f'u{i}',paket(74,94,*URUN[i],t=i),(.14,.18))
+    for i,u in enumerate((('MİSKET','GAZOZ',(40,140,80),(230,240,200),'kopuk'),('KARAKIZ','KOLALI GAZOZ',(120,20,26),(40,16,16),'kopuk'),('TURUNÇ','GAZOZ',(232,120,20),(255,226,120),'top'))): A.koy(f's{i}',paket(74,94,*u,t=i+1),(.2,.09))
+    for k,n in dict(cila=120,koyu=110,beyaz_boya=130,krom=80,pirinc=100,mermer=130,porselen=110,tabak=110,cam_koyu=80,karton=110,toprak=60,kiremit=70,siyah=60,keten=90,kirmizi=90,sari=70,acik=90,nazar=70,demir=70,kabuk=60,lacivert=70,cuval=90,cay=60,kitap=120,s_meyve=50,krem_boya=70,deri=90).items():
+        e=E[k]; a=src[e['y']:e['y']+e['h'],e['x']:e['x']+e['w']]; a=np.rot90(a,-1) if e['r'] else a; A.koy(k,np.asarray(pil(a).resize((n,n),Image.LANCZOS),float)/255,e['fiz'])
+    ham(A)
+def odalar(): oda_kahvehane(); oda_hala(); oda_bakkal(); oda_dugun(); oda_sinir(); oda_kadir()

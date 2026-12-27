@@ -67,6 +67,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: esy_soz
+    second: {fileID: 2100000, guid: 334cfda23323ebbeb94af921914aa55f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: esy_yaprak_kes
     second: {fileID: 2100000, guid: afcd2eb3a53690124ab39bb812ab9ba3, type: 2}
   - first:
@@ -94,6 +99,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: ic_isik
     second: {fileID: 2100000, guid: dcfcc4a2e4e745a1880d2afb0386ec9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_kadir
+    second: {fileID: 2100000, guid: 31bec78fdffb197fea222f1073cab9c2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -512,6 +522,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: seh_kopru_isik
+    second: {fileID: 2100000, guid: 99af4684da7fe8f0f9fa58b837d717fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: seh_parke
     second: {fileID: 2100000, guid: fbbd1b235d61bc548bc255aa797e235d, type: 2}
   - first:
@@ -522,8 +537,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: seh_ufuk_kes
+    second: {fileID: 2100000, guid: 8150e5bf11f9b73e390708f8ea2f3a82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: seh_vitrin_isik
     second: {fileID: 2100000, guid: 6476e1f3860e1a048a2285f54b8d4748, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_yesil_kes
+    second: {fileID: 2100000, guid: b9639f451d9cfb644a7b58961528cf15, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

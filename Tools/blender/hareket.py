@@ -1,4 +1,4 @@
-"""Ortak hareket kitaplığı: CMU mocap'ten yeniden hedeflenen + elle yazılan 22 klip → Assets/Models/Karakter/animasyon.fbx
+"""Ortak hareket kitaplığı: CMU mocap'ten yeniden hedeflenen + elle yazılan 41 klip → Assets/Models/Karakter/animasyon.fbx
 Çalıştırma: blender -b -P Tools/blender/hareket.py [-- klip ...] ; önizleme: -- [klip ...] --onizle kisi.blend klasör [--aci 72]
 Klipler ortak iskelette 'dünya dönüşü farkı' olarak üretilir (insan.py: herkesin kemik yönü aynı, boyu farklı). Yalnız dönüş + Kalca konumu yazılır.
 Mocap: mocap.cs.cmu.edu (CMU Graphics Lab; NSF EIA-0196217 desteğiyle), B. Hahne'nin BVH çevirisi, github.com/una-dinosauria/cmu-mocap. Eksik dosyalar kendiliğinden iner (MOCAP klasörü)."""
@@ -201,12 +201,14 @@ def uzan(s,y,T,dirsek,el,w,yay=0.):
     """Kolu bulunduğu yerden hedefe elin izlediği yol üzerinden götür (dönüş karışımı kolu savurmasın). yay: yol ortasında yükselme."""
     n=len(s); w=np.broadcast_to(np.asarray(w,float),(n,)); P=s.fk(); A=P['El'+y]; T=np.broadcast_to(T,A.shape); u=w[:,None]; d0=bir(P['OnKol'+y]-(P['UstKol'+y]+A)/2+1e-4*V(0,1,0)); hed=A*(1-u)+T*u+V(0,-.6,.8)*(yay*np.sin(np.pi*u)); e=qs(s.D[:,I['El'+y]],np.broadcast_to(el,(n,4)),w); r=kol_ik(s.kop(),y,hed,bir(d0*(1-u)+bir(np.broadcast_to(dirsek,A.shape))*u),e); s.D=karis(s,r,adim(0,.22,w),KOL(y)).D; return s
 _nf=None
+BASPAY={'Kafa':.45,'Boyun':.45}   # kayıttaki etrafa bakınmanın kalan payı: herkes aynı anda aynı yöne bakmasın, asıl bakışı klip ve kod versin
+SALLAN=.042   # ağırlık aktarırken kalçanın yana en çok gidişi (m); kayıtta 18 cm'e çıkıp devrilme gibi duruyordu
 def nefes(n,siddet=1.,tur=None,faz=0):
     """Mocap ayakta durma kaydından gövde salınımı + solunum: {kemik: yerel fark}, kalça kayması."""
     global _nf
     if _nf is None: _nf=dongu('77_02',14,230,140,175,g=20,duz=1.5)
     s=ornek(_nf,n,True); L=np.roll(s.L(),faz,0); r={}
-    for k in GOVDE+['Kalca']: q=L[:,I[k]]; o=bir((q*np.sign((q*q[:1]).sum(-1,keepdims=True))).mean(0)); r[k]=qs(V(1,0,0,0),qc(qt(o),q),siddet*np.ones(n))
+    for k in GOVDE+['Kalca']: q=L[:,I[k]]; o=bir((q*np.sign((q*q[:1]).sum(-1,keepdims=True))).mean(0)); r[k]=qs(V(1,0,0,0),qc(qt(o),q),siddet*BASPAY.get(k,1)*np.ones(n))
     tur=tur or max(1,round(n/105)); f=2*np.pi*(np.arange(n)/n*tur); so=(np.sin(f)+.25*np.sin(2*f))*.5
     r['Gogus']=qc(qeu(-1.3*so),r['Gogus']); r['Kafa']=qc(qeu(.9*so),r['Kafa'])
     for y,i in(('L',1),('R',-1)): r['Omuz'+y]=qc(qeu(0,-1.6*i*so,0),r['Omuz'+y])
@@ -215,9 +217,9 @@ def nefesle(s,siddet=1.,kem=GOVDE,faz=0):
     r,h=nefes(len(s),siddet,faz=faz); L=s.L()
     for k in kem: L[:,I[k]]=qc(L[:,I[k]],r[k])
     return Hr.yerel(L,s.h+h*V(.6,.6,.3)*(1 if 'Kalca' in kem else 0))
-def dur(s,ayak=None,z=-.016,kx=1.,ky=1.,oy=0.):
-    """Ayakları ortak duruşa çivile; kalça mocap'teki ağırlık aktarımını sürdürsün."""
-    P=s.fk(); f=(P['AyakL']+P['AyakR'])/2; h=(s.h-f); h=h-h.mean(0); a=ayak or DUR; m=(a['L'][0]+a['R'][0])/2; s.h=np.stack([m[0]+h[:,0]*kx,m[1]+.012+oy+h[:,1]*ky,J['Kalca'][2]+z+h[:,2]],-1); return bas(s,a)
+def dur(s,ayak=None,z=-.016,kx=1.,ky=1.,oy=0.,sal=.085):
+    """Ayakları ortak duruşa çivile; kalça mocap'teki ağırlık aktarımını sürdürsün. sal: yana en çok gidiş (m), yumuşak sınır."""
+    P=s.fk(); f=(P['AyakL']+P['AyakR'])/2; h=(s.h-f); h=h-h.mean(0); h[:,0]=sal/kx*np.tanh(h[:,0]*kx/sal); h[:,0]-=h[:,0].mean(); a=ayak or DUR; m=(a['L'][0]+a['R'][0])/2; s.h=np.stack([m[0]+h[:,0]*kx,m[1]+.012+oy+h[:,1]*ky,J['Kalca'][2]+z+h[:,2]],-1); return bas(s,a)
 def bas(s,a,yer=None):
     """Ayak hedeflerine bacak IK; ulaşılmıyorsa kalçayı yumuşakça indir. a[y]=(ayak bileği konumu/izi, yön derece | dönüş)."""
     n=len(s); acik=np.zeros(n)
@@ -300,20 +302,36 @@ def tasi():
     for y,i in(('L',1),('R',-1)): s.ekle('Omuz'+y,qeu(0,0,0)); kol_ik(s,y,V(i*.205,-.325,.945),V(i*.75,.75,-.35),el_yonu(y,V(-i*.22,-1,.05),V(0,-.05,1)))   # koli kodla (0,.98,.5)'e sabitleniyor: eller altından tutar
     NOT['tasi']['not']='koli sabit'; return s
 # ───────────── ayakta ─────────────
-def temel(n,siddet=1.,faz=0):
-    """Mocap bekleme duruşu, n karelik döngü."""
-    nefes(30); s=ornek(_nf,n,True); s.D=np.roll(s.D,faz,0); s.h=np.roll(s.h,faz,0); s=kafa_duz(s,-3)
+def temel(n,siddet=1.,faz=0,sal=None):
+    """Mocap bekleme duruşu, n karelik döngü. Kalça salınımı SALLAN ile yumuşakça sınırlı, gövde/baş oynaması kısılmış."""
+    nefes(30); s=ornek(_nf,n,True); L=s.L()
+    for k in GOVDE: q=surekli(L[:,I[k]]); o=bir(q.mean(0)); L[:,I[k]]=qs(o,q,BASPAY.get(k,.75)*np.ones(n))
+    s=Hr.yerel(L,s.h); s.D=np.roll(s.D,faz,0); s.h=np.roll(s.h,faz,0); s=kafa_duz(s,-3)
     f=2*np.pi*np.arange(n)/n*max(1,round(n/105)); so=(np.sin(f)+.25*np.sin(2*f))*.5; s.ekle('Gogus',qeu(-1.3*so)); s.ekle('Kafa',qeu(.9*so))
     for y,i in(('L',1),('R',-1)): s.ekle('Omuz'+y,qeu(0,-1.8*i*so,0))
-    s.D[:,I['Kalca']]=qs(V(1,0,0,0),s.D[:,I['Kalca']],.7*np.ones(n)); return dur(s,kx=1.6,ky=.8)
+    s.D[:,I['Kalca']]=qs(V(1,0,0,0),s.D[:,I['Kalca']],.7*np.ones(n)); return dur(s,kx=1.,ky=.8,sal=sal or SALLAN)
 def idle():
     s=temel(160)
     for y in'LR': ayir(s,y,8)
     return son(s)
-def konus1(): s=dur(kafa_duz(dongu('80_14',235,433,110,170))); [(ayir(s,y,8 if y=='L' else 3),el_canli(s,y)) for y in'LR']; return son(s)
-def konus2(): s=dur(kafa_duz(dongu('19_08',30,300,110,170))); [(ayir(s,y,3),el_canli(s,y)) for y in'LR']; return son(s)
-def konus_heyecan(): s=dur(kafa_duz(dongu('80_48',80,262,90,150,duz=1.3))); [(ayir(s,y,4),el_canli(s,y,20,.5)) for y in'LR']; return son(s)
-def gul(): s=dur(kafa_duz(dongu('80_44',36,215,80,150,duz=1.7),-4,.8)); [(ayir(s,y,3),el_canli(s,y,12,.35)) for y in'LR']; return son(s)
+def konus1():
+    """Gündelik konuşma: açık avuçla iki vurgu, iki elle toparlama, el göğse, omuzla "yani"."""
+    n=172; s=ayakta(n,True,.8,Kalca={0:(0,0,0),20:(3,0,3),52:(2,2,-2),84:(1,-2,2),112:(-3,0,0),150:(0,0,0)},Bel={0:(0,0,0),22:(3,0,2),54:(3,0,-2),84:(0,-2,0),112:(-3,0,0),150:(0,0,0)},Gogus={0:(0,0,0),20:(2,0,5),28:(4,0,6),38:(4,0,5),56:(3,0,-3),86:(-2,-1,3),112:(-4,0,0),150:(0,0,0)},Kafa={0:(0,0,0),18:(-4,2,-3),27:(3,2,-2),35:(-2,2,-2),43:(3,1,-2),58:(0,-4,5),70:(3,-4,4),86:(-3,4,-5),94:(3,4,-4),112:(-5,7,4),122:(-3,7,5),132:(2,3,2),152:(0,0,0)},h={0:(0,0,0),24:(-.014,-.012,-.004),56:(.018,-.006,-.004),88:(-.012,.004,-.002),114:(.006,-.018,0),152:(0,0,0)},OmuzL={0:(0,0,0),100:(0,0,0),112:(0,-8,0),122:(0,-7,0),134:(0,0,0)},OmuzR={0:(0,0,0),78:(0,0,3),100:(0,0,3),112:(0,8,0),122:(0,7,0),134:(0,0,0)})
+    a=((-.225,-.350,1.215),(-.5,.6,-1),(.10,-1,.22),(.45,-.12,1)); b=((-.215,-.385,1.140),(-.5,.6,-1),(.10,-1,-.06),(.45,-.08,1)); top=lambda i:((i*.150,-.360,1.235),(i*.8,.4,-.8),(-i*.35,-.90,.30),(-i*.85,.25,.45)); don=lambda i:((i*.185,-.385,1.180),(i*.8,.4,-.8),(-i*.12,-1,.05),(-i*.60,-.05,.80)); ac=lambda i:((i*.375,-.290,1.190),(i*.4,.7,-1),(i*.50,-.85,.12),(-i*.12,-.30,1)); (tr,dr,ar_),(tl,dl,al)=[[f(i) for f in(top,don,ac)] for i in(-1,1)]; k=kalp()
+    jest(s,'R',{0:None,6:None,18:a,26:b,33:a,41:b,55:tr,64:dr,84:k,98:k,112:ar_,123:ar_,152:None},True,2,.008); jest(s,'L',{0:None,42:None,56:tl,65:dl,80:tl,90:tl,113:al,124:al,148:None},True,2,.008); return bitir(s,True,.6)
+def dik(s,k):
+    """Kayıttaki aşırı gövde yatışını ortalamaya çek (k: kalan pay). Yana yatışın sürekli kısmı yarıya iner."""
+    L=s.L()
+    for b in('Kalca','Bel','Gogus'): q=surekli(L[:,I[b]]); o=bir(q.mean(0)); L[:,I[b]]=qc(qs(V(1,0,0,0),qt(o)*V(1,0,1,0)/np.linalg.norm(o*V(1,0,1,0)),.65),qs(o,q,k*np.ones(len(s))))
+    return Hr.yerel(L,s.h)
+def konus2(): s=dur(kafa_duz(dik(dongu('19_08',30,300,110,170),.6))); [(ayir(s,y,7),el_canli(s,y)) for y in'LR']; return son(s)
+def kol_yumus(s,sig):
+    """Hızlı kayıtlarda bilek/ön kol tek karede savrulmasın."""
+    for y in'LR':
+        for k in('OnKol','El'): s.D[:,I[k+y]]=qyumusat(s.D[:,I[k+y]],sig if k=='El' else sig*.6,True)
+    return s
+def konus_heyecan(): s=dur(kafa_duz(dongu('80_48',80,262,90,150,duz=1.3))); [(ayir(s,y,4),el_canli(s,y,20,.5)) for y in'LR']; return son(kol_yumus(s,2.4))
+def gul(): s=dur(kafa_duz(dongu('80_44',36,215,80,150,duz=1.7),-4,.8)); [(ayir(s,y,3),el_canli(s,y,12,.35)) for y in'LR']; return son(kol_yumus(s,2.2))
 def el_salla():
     s=dur(kafa_duz(dongu('143_25',26,100,36,72,ay=True))); [ayir(s,y,8 if y=='L' else 0) for y in'LR']; el_canli(s,'R',24,.85,(.15,-1,.1)); return son(s)
 def telefon():
@@ -353,9 +371,10 @@ def hava_at():
     n=120; s=temel(n); d=lambda k: egim(k,n,True); s.ekle('Kalca',qeu(-9)); s.ekle('Bel',qeu(-6)); s.ekle('Gogus',qeu(-3)); s.ekle('Boyun',qeu(7)); s.ekle('Kafa',qeu(3))
     s.ekle('Kalca',d({0:(0,0,0),30:(-1,2,5),75:(0,-2,-5)})); s.ekle('Gogus',d({0:(0,0,2),34:(-2,0,7),78:(-1,0,-6)})); s.ekle('Kafa',d({0:(-2,0,0),18:(-5,2,14),44:(-3,3,18),62:(-4,0,-4),84:(-6,-3,-16),104:(-3,-2,-12)}))
     s.h+=V(0,-.072,0)+iz({0:(0,0,0),30:(.022,-.008,0),75:(-.026,.004,0)},n,True); f=np.arange(n)/30*2*np.pi; hz=1.5
-    kemer=gog(s,V(.262,-.105,1.06),'Kalca'); kol_ik(s,'L',kemer,V(1,.55,.05),qc(s.D[:,I['Kalca']],el_yonu('L',V(-.62,-.62,-.50),V(-.75,.55,.15)))); s.ekle('OmuzL',qeu(0,-4,0))
+    kemer=gog(s,V(.280,-.108,1.06),'Kalca'); kol_ik(s,'L',kemer,V(1,.55,.05),qc(s.D[:,I['Kalca']],el_yonu('L',V(-.62,-.62,-.50),V(-.75,.55,.15)))); s.ekle('OmuzL',qeu(0,-4,0))
     salla=np.sin(f*hz); q=el_yonu('R',np.stack([.12+.10*salla,-.60+0*f,.62+.10*np.cos(f*hz)],-1),np.stack([.75+.25*salla,.0*f+.15,-.3+.2*np.cos(f*hz)],-1)); T=gog(s,V(-.275,-.325,1.235))+np.stack([.018*np.cos(f*hz),.0*f,.016*np.sin(f*hz)],-1)+iz({0:(0,0,0),40:(-.02,-.01,.035),85:(.02,.01,-.02)},n,True)
-    s.ekle('OmuzR',qeu(0,3,0)); kol_ik(s,'R',T,V(-.55,.35,-1),q); bas(s,DUR); return son(s,True,.4)
+    s.ekle('OmuzR',qeu(0,3,0)); kol_ik(s,'R',T,V(-.55,.35,-1),q); bas(s,DUR)
+    k=kalp(); gos=((-.470,-.265,1.305),(-.4,.7,-1),(-.45,-.90,.12),(.15,-.25,1)); gos2=((-.500,-.215,1.340),(-.4,.7,-1),(-.65,-.75,.18),(.15,-.30,1)); jest(s,'R',{0:None,28:None,44:gos,56:gos2,64:gos2,80:k,94:k,110:None},True,2,.005); return son(s,True,.4)
 def yaslan():
     """Kollar göğüs altında kavuşturulmuş, ağırlık tek bacakta, hafif öne yaslı: korkuluğa dirsek dayamış da görünür, kapı önünde de durur."""
     n=150; s=temel(n); a={'L':(V(.175,-.115,.0901),26),'R':(V(-.085,.03,.0901),-10)}; s.h+=V(-.055,.030,-.018); s.ekle('Kalca',qeu(4,-6,4)); s.ekle('Bel',qeu(3,4,0)); s.ekle('Gogus',qeu(4,4,-4)); s.ekle('Boyun',qeu(-4)); s.ekle('Kafa',qeu(-6,-2,0)); s.ekle('Kafa',egim({0:(0,0,0),40:(1,0,12),70:(0,1,9),105:(2,0,-11),132:(1,0,-5)},n,True))
@@ -379,13 +398,14 @@ def el_uzat():
 # ───────────── oturan ─────────────
 SEK=dict(kalca=V(0,.055,.585),ayak={'L':(V(.150,-.385,.0901),10),'R':(V(-.160,-.36,.0901),-13)})
 def oturus(n,siddet=1.,faz=0,geri=-5,bel=9):
-    s=Hr.bos(n,SEK['kalca']); s.ekle('Kalca',qeu(geri-6)); s.ekle('Bel',qeu(bel)); s.ekle('Gogus',qeu(6)); s.ekle('Boyun',qeu(2)); s.ekle('Kafa',qeu(-5)); s=nefesle(s,siddet,faz=faz); m=dongu('14_31',352,440,60,84,g=10,duz=2.) if False else None
+    s=Hr.bos(n,SEK['kalca']); s.ekle('Kalca',qeu(geri-6)); s.ekle('Bel',qeu(bel)); s.ekle('Gogus',qeu(6)); s.ekle('Boyun',qeu(1)); s.ekle('Kafa',qeu(-7)); s=nefesle(s,siddet,faz=faz); m=dongu('14_31',352,440,60,84,g=10,duz=2.) if False else None
     s.ekle('Bel',egim({0:(0,0,0),n*.3:(1,1.2,1.5),n*.65:(-.8,-1,-1.5)},n,True)); return s
 def otur_bas(s): return bas(s,SEK['ayak'])
 DIZ={'L':(V(.190,-.215,.697),V(-.05,-1,-.16),V(-.12,.10,-1),V(1,.55,.1)),'R':(V(-.200,-.190,.697),V(.10,-1,-.16),V(.12,.10,-1),V(-1,.55,.1))}
 def dizde(s,y,w=1.): T,p,a,d=DIZ[y]; return kol_ik(s,y,T,d,el_yonu(y,p,a),w)
 def otur():
-    n=160; s=oturus(n,1.2); s.ekle('Kafa',egim({0:(0,0,0),35:(1,0,9),70:(0,1.5,11),100:(2,0,-6),130:(1,-1,-9)},n,True)); otur_bas(s); [dizde(s,y) for y in'LR']; return son(s,True,.4)
+    n=160; s=oturus(n,1.2); s.ekle('Kafa',egim({0:(0,0,0),35:(1,0,9),70:(0,1.5,11),100:(2,0,-6),130:(1,-1,-9)},n,True)); s.ekle('Gogus',egim({0:(0,0,0),50:(-2,0,3),84:(3,0,0),120:(2,0,-3)},n,True)); otur_bas(s); [dizde(s,y) for y in'LR']
+    kal=((-.215,-.200,.742),(-1,.55,.1),(.08,-1,.12),(.12,-.05,-1),'Dunya'); diz=((-.200,-.190,.697),(-1,.55,.1),(.10,-1,-.16),(.12,.10,-1),'Dunya'); jest(s,'R',{0:None,86:None,91:kal,95:diz,100:kal,104:diz,109:kal,113:diz,122:None},True,1,0.,sig=.7,yay=0.); return son(s,True,.4)
 def otur_cay():
     """İnce belliyi iki parmakla tutar, üfler, yudumlar, indirir."""
     n=165; s=oturus(n,1.); g=iz({0:0,38:0,56:1,84:1,104:0},n,True)[:,0]; s.ekle('Bel',qeu(2*g)); s.ekle('Gogus',qeu(3*g)); s.ekle('Kafa',egim({0:(0,0,-6),30:(3,0,-2),50:(9,0,0),60:(6,0,0),70:(-6,0,0),82:(-7,0,0),96:(2,0,3),130:(0,0,8)},n,True)); otur_bas(s); dizde(s,'L')
@@ -426,8 +446,179 @@ def halay():
     s.dng=True; bas(s,{'L':(L,don(L,10)),'R':(R,don(R,-10))}); kal=np.sin(2*np.pi*(f-.1))
     for y,i in(('L',1),('R',-1)): s.ekle('Omuz'+y,qeu(0,-(4+2*kal)*i,0)); T=np.stack([cx+i*.415,-.165+.018*np.cos(2*np.pi*f),1.345+.040*kal],-1); kol_ik(s,y,T,V(i*.55,.45,-1),el_yonu(y,V(i*.28,-.35,.9),V(-i*.15,-1,-.2)))
     NOT['halay']=dict(vurus=118,adim=dict(L=L,R=R)); return son(s,True,.4)
-SIRA='idle yuru kos otur otur_cay konus1 konus2 konus_heyecan telefon el_salla halay hava_at el_op el_uzat tasi zar_at yaslan direksiyon sasir gul omuz_silk alkis'.split()
-DONGU=set('idle yuru kos otur otur_cay konus1 konus2 konus_heyecan telefon el_salla halay tasi yaslan direksiyon alkis gul hava_at'.split())
+# ───────────── jest dili: anahtar duruşlardan kol hareketi ─────────────
+def jest(s,y,k,dng=True,gec=2,can=.007,yay=.03,tohum=0,sig=1.4):
+    """k={kare: None (kol bulunduğu yerde) | (konum, dirsek, parmak, avuç[, kemik])}. Ard arda aynı duruş = bekleme. kemik: 'Gogus' (öntanımlı), 'Kafa', 'Kalca' ya da 'Dunya'.
+    Duruşlar arasında akarak geçer; el bileği 'gec' kare arkadan gelir; hedef hafifçe gezinir."""
+    n=len(s); kr=sorted(k); du=[k[i] for i in kr]
+    if dng and kr[-1]<n: kr.append(n); du.append(du[0])
+    ix=[0]
+    for a,b in zip(du,du[1:]): ix.append(ix[-1]+(0 if a is b else 1))
+    x=np.arange(n); w=iz({f:0. if d is None else 1. for f,d in zip(kr,du)},kr[-1]+1)[:,0]; w=np.concatenate([w,np.full(max(0,n-len(w)),w[-1])])[:n]; t=iz(dict(zip(kr,ix)),kr[-1]+1)[:,0]; t=np.concatenate([t,np.full(max(0,n-len(t)),t[-1])])[:n]; tg=np.roll(t,gec) if dng else np.concatenate([np.full(gec,t[0]),t[:n-gec]])
+    if dng: tg=np.where(x<gec,np.minimum(tg,ix[-1]) if ix[-1]==0 else tg,tg)
+    hz={}
+    def dunya(d):
+        if id(d) not in hz:
+            c=d[4] if len(d)>4 else 'Gogus'; el=el_yonu(y,V(*d[2]),V(*d[3])); D=np.broadcast_to(V(1,0,0,0),(n,4)) if c=='Dunya' else s.D[:,I[c]]; T=np.broadcast_to(V(*d[0]),(n,3)) if c=='Dunya' else gog(s,V(*d[0]),c); hz[id(d)]=(T,bir(np.broadcast_to(qv(s.D[:,I['Gogus']],bir(V(*d[1]))),(n,3))),qc(D,el))
+        return hz[id(d)]
+    T=np.zeros((n,3)); Di=np.zeros((n,3)); E=np.zeros((n,4)); E[:,0]=1; say=ix[-1]
+    for j,(a,b) in enumerate(zip(du,du[1:])):
+        if a is None and b is None: continue
+        A,Bb=dunya(a if a is not None else b),dunya(b if b is not None else a); m=(x>=kr[j])&(x<=kr[j+1]); u=np.clip(t-ix[j],0,1) if ix[j+1]>ix[j] else np.zeros(n); T[m]=(A[0]*(1-u[:,None])+Bb[0]*u[:,None])[m]; Di[m]=(A[1]*(1-u[:,None])+Bb[1]*u[:,None])[m]
+        ug=np.clip(tg-ix[j],0,1) if ix[j+1]>ix[j] else np.zeros(n); m2=np.roll(m,gec) if dng else np.concatenate([np.zeros(gec,bool),m[:n-gec]]) | (m&(x<gec)); E[m2]=qs(A[2],Bb[2],ug)[m2]
+    bos_=np.abs(T).sum(1)==0
+    if bos_.any() and not bos_.all(): dolu=np.where(~bos_)[0]; y_=dolu[np.abs(np.arange(n)[:,None]-dolu[None]).argmin(1)]; T,Di,E=T[y_],Di[y_],E[y_]
+    f=2*np.pi*x/n; r=np.random.RandomState(tohum+(7 if y=='L' else 3)); T=T+can*sum(np.sin(f[:,None]*c+r.rand(3)*6.28)*V(1,.7,1)/np.sqrt(c) for c in(2,3,5)); T=yumusat(T,sig,dng); return uzan(s,y,T,bir(Di),qyumusat(E,sig,dng),np.clip(yumusat(w[:,None],1.,dng)[:,0],0,1) if not dng or w.min()<1 else 1.,yay)
+def soz(s,ad='80_14',a=235,b=433,lo=110,hi=170,k=.7,ay=False,kem=('Bel','Gogus','Boyun','Kafa')):
+    """Konuşma kaydındaki gövde/baş oynamasını (ortalamadan fark) ekle: elle yazılan jestlerin altı canlı kalsın."""
+    m=ornek(dongu(ad,a,b,lo,hi,ay=ay),len(s),True); L=np.roll(m.L(),int(len(s)*.4),0); S=s.L(); k=k*.7
+    for i in kem: q=L[:,I[i]]; o=bir((q*np.sign((q*q[:1]).sum(-1,keepdims=True))).mean(0)); S[:,I[i]]=qc(S[:,I[i]],qs(V(1,0,0,0),qc(qt(o),q),k*np.ones(len(s))))
+    return Hr.yerel(S,s.h)
+def ayakta(n,dng=True,k=.6,kx=0.,faz=0,ek=8,sal=None,**e):
+    """Jest tabanı: nefes + ağırlık aktarımı + gövde izleri. e: kemik adı → {kare:(öne,yana,dönüş)}; h → kalça kayması."""
+    s=temel(n,faz=faz,sal=sal); s.dng=dng
+    if k: s=soz(s,k=k); s.dng=dng
+    h=e.pop('h',None)
+    for b in('Kalca','Bel','Gogus','Boyun','Kafa','OmuzL','OmuzR'):
+        if b in e: s.ekle(b,egim(e[b],n,dng))
+    if h: s.h+=iz(h,n,dng)
+    bas(s,DUR); [ayir(s,y,ek,dng) for y in'LR']; return s
+def bitir(s,dng=True,sig=.5): [ayir(s,y,0,dng) for y in'LR']; return son(s,dng,sig)
+cep=(( -.215,-.125,.935),(-.75,.65,-.3),(.10,-.12,-1),(.85,.45,0),'Kalca')
+def kalp(y='R'): i=1 if y=='L' else -1; return ((i*.115,-.215,1.285),(i,.05,-.55),(-i*.95,-.12,.30),(-i*.12,1,.1))
+# ───────────── ayakta, tek sefer ─────────────
+def saril():
+    """Kucaklaşma: karşıdaki 0.55 m önde, yüz yüze, aynı klip. Sağ kol üstten, sol kol alttan; başlar sola; sırta üç pat."""
+    # baş önce yana açılır sonra yaklaşılır, ayrılırken önce geri çekilir sonra düzelir: yüzler birbirinin içinden geçmesin
+    n=112; s=ayakta(n,False,0,sal=.012,Kalca={0:(0,0,0),10:(-2,1,0),19:(0,3,0),30:(5,3,0),76:(5,3,0),90:(-1,3,0),108:(0,0,0)},Bel={0:(0,0,0),10:(-2,1,0),19:(0,3,0),30:(5,3,0),76:(4,3,0),90:(-2,3,0),108:(0,0,0)},Gogus={0:(0,0,0),10:(-3,1,0),19:(-2,3,0),30:(4,3,4),50:(4,3,1),70:(4,3,4),90:(-3,3,0),108:(0,0,0)},Boyun={0:(0,0,0),18:(-2,6,0),92:(-2,6,0),108:(0,0,0)},Kafa={0:(0,0,0),10:(-5,4,0),19:(-6,8,3),30:(-5,9,8),52:(-3,10,10),76:(-5,9,8),92:(-6,8,2),108:(0,0,0)},h={0:(0,0,0),18:(.045,.006,-.004),30:(.05,-.035,-.01),76:(.05,-.035,-.01),91:(.045,.012,-.004),109:(0,0,0)})
+    ac=((-.36,-.34,1.40),(-.6,.3,-.8),(.05,-1,.35),(.9,-.3,.3)); ust=((-.125,-.478,1.428),(-.8,.1,-.5),(.45,-.30,-.84),(.10,.95,-.30),'Dunya'); vur=((-.125,-.485,1.452),(-.8,.1,-.5),(.45,-.66,-.55),(.1,.70,-.70),'Dunya')
+    acl=((.36,-.32,1.22),(.7,.3,-.7),(-.05,-1,.2),(-.9,-.3,.4)); alt=((.168,-.520,1.165),(1,.2,-.25),(-.86,-.50,.12),(-.50,.86,0),'Dunya'); siv=((.165,-.520,1.220),(1,.2,-.2),(-.85,-.48,.24),(-.50,.86,0),'Dunya')
+    jest(s,'R',{0:None,4:None,17:ac,30:ust,42:ust,47:vur,51:ust,57:vur,61:ust,67:vur,71:ust,80:ust,92:ac,107:None,111:None},False,1,.003); jest(s,'L',{0:None,6:None,19:acl,31:alt,48:alt,60:siv,72:alt,80:alt,92:acl,107:None,111:None},False,1,.003); return son(s,False,.6)
+def el_sikis():
+    """Tokalaşma: karşıdaki 1.0 m önde. Sağ eller ortada, dört sallama; sol el üstten kapanır (sıcak, saygılı)."""
+    n=105; s=ayakta(n,False,.35,Kalca={0:(0,0,0),20:(5,0,2),70:(5,0,2),92:(0,0,0)},Bel={0:(0,0,0),20:(5,0,2),70:(4,0,2),92:(0,0,0)},Gogus={0:(0,0,0),20:(5,0,7),70:(4,0,6),92:(0,0,0)},Kafa={0:(0,0,0),10:(-6,0,-3),24:(-6,3,-8),32:(-1,3,-8),40:(-8,3,-8),48:(-2,4,-8),58:(-8,0,-7),74:(-6,0,-4),94:(0,0,0)},h={0:(0,0,0),20:(0,-.03,-.008),70:(0,-.03,-.008),94:(0,0,0)},OmuzR={0:(0,0,0),18:(0,0,10),72:(0,0,10),92:(0,0,0)})
+    x=np.arange(n); sal=np.sin(2*np.pi*(x-22)/10.5)*adim(20,25,x)*(1-adim(56,66,x))*.034
+    R=((-.032,-.415,1.075),(-.6,.55,-.9),(.06,-1,.16),(1,.05,.1),'Dunya'); L=((.088,-.400,1.095),(.9,.4,-.6),(-.22,-1,.02),(-1,.12,-.25),'Dunya')
+    for y,k in(('R',{0:None,4:None,20:R,72:R,96:None}),('L',{0:None,14:None,31:L,62:L,86:None})): jest(s,y,k,False,1,0.)
+    for y,(a,b) in(('R',(18,76)),('L',(28,66))):
+        P=s.fk(); T=P['El'+y]+V(0,0,1)*sal[:,None]*(adim(a-4,a+3,x)*(1-adim(b-4,b+6,x)))[:,None]; e=s.D[:,I['El'+y]].copy(); dy=P['OnKol'+y]-(P['UstKol'+y]+P['El'+y])/2; kol_ik(s,y,T,dy,e)
+    return bitir(s,False)
+def omuz_vur():
+    """Sağ elle karşıdakinin (0.65 m önde) sol omzuna iki pat, sonra kavrayıp hafif sarsar."""
+    n=84; s=ayakta(n,False,.35,Kalca={0:(0,0,0),8:(-1,0,-3),20:(4,-1,5),56:(4,-1,4),76:(0,0,0)},Bel={0:(0,0,0),20:(4,0,4),56:(3,0,3),76:(0,0,0)},Gogus={0:(0,0,0),8:(-3,0,-6),20:(3,0,10),30:(1,0,6),36:(4,0,10),56:(3,0,9),76:(0,0,0)},Kafa={0:(0,0,0),10:(-4,0,2),22:(-6,-5,-12),44:(-3,-7,-14),52:(-8,-4,-12),76:(0,0,0)},OmuzR={0:(0,0,0),20:(0,6,12),56:(0,6,12),74:(0,0,0)},h={0:(0,0,0),20:(-.012,-.04,-.006),56:(-.012,-.04,-.006),76:(0,0,0)})
+    kal=((-.215,-.36,1.63),(-.9,.35,-.35),(.0,-.95,.42),(.05,-.45,-1),'Dunya'); vur=((-.215,-.440,1.492),(-.9,.35,-.35),(.02,-1,-.10),(.05,.05,-1),'Dunya'); ara=((-.220,-.41,1.60),(-.9,.35,-.35),(.0,-.96,.30),(.05,-.3,-1),'Dunya'); s1=((-.200,-.440,1.490),(-.9,.35,-.35),(.03,-1,-.10),(.05,.05,-1),'Dunya'); s2=((-.228,-.436,1.494),(-.9,.35,-.35),(.0,-1,-.10),(.05,.05,-1),'Dunya')
+    jest(s,'R',{0:None,3:None,14:kal,21:vur,23:vur,29:ara,35:vur,41:vur,45:s1,49:s2,53:s1,57:s2,76:None},False,1,.002,sig=.8); jest(s,'L',{0:None,8:None,24:((.27,-.26,1.10),(.6,.6,-.8),(-.1,-.95,.1),(-.6,-.1,.8)),52:((.25,-.27,1.09),(.6,.6,-.8),(-.1,-.95,.1),(-.6,-.1,.8)),74:None},False); return bitir(s,False)
+def selam():
+    """Sağ el göğse, baş eğilir: "eyvallah", "baş üstüne"."""
+    n=84; s=ayakta(n,False,.3,Kalca={0:(0,0,0),16:(1,0,0),30:(9,0,0),40:(9,0,0),58:(0,0,0)},Bel={0:(0,0,0),16:(0,0,0),30:(7,0,0),40:(7,0,0),58:(0,0,0)},Gogus={0:(0,0,0),12:(-3,0,-2),30:(7,0,4),40:(7,0,4),58:(-2,0,0),78:(0,0,0)},Boyun={0:(0,0,0),30:(5,0,0),40:(5,0,0),56:(0,0,0)},Kafa={0:(0,0,0),12:(-5,3,3),30:(13,4,0),40:(12,4,0),56:(-5,3,0),62:(-1,2,0),68:(-4,1,0),80:(0,0,0)},h={0:(0,0,0),30:(0,.03,-.008),40:(0,.03,-.008),58:(0,0,0)},OmuzR={0:(0,0,0),16:(0,2,8),58:(0,2,8),76:(0,0,0)})
+    k=kalp(); on=((-.17,-.30,1.24),(-1,.1,-.6),(.75,-.55,.35),(.3,.9,.2)); jest(s,'R',{0:None,3:None,11:on,18:k,56:k,66:on,80:None},False,1,.002); jest(s,'L',{0:None,14:None,30:((.17,-.20,.955),(.7,.7,-.5),(-.25,-.45,-.9),(-.3,.9,-.3),'Kalca'),42:((.17,-.20,.955),(.7,.7,-.5),(-.25,-.45,-.9),(-.3,.9,-.3),'Kalca'),66:None},False); return bitir(s,False)
+def para_ver():
+    """Cepten çıkar, önünde üç tane say, uzat (88-112. kareler), "al al" diye dürt, indir."""
+    n=140; s=ayakta(n,False,.4,Kalca={0:(0,0,0),16:(0,-3,-4),28:(0,-2,-3),44:(0,0,0),88:(4,0,3),112:(4,0,3),132:(0,0,0)},Bel={0:(0,0,0),16:(3,-4,-4),30:(1,0,0),88:(4,0,3),112:(4,0,3),132:(0,0,0)},Gogus={0:(0,0,0),16:(3,-3,-6),36:(4,0,0),76:(4,0,0),90:(4,0,9),112:(4,0,8),132:(0,0,0)},Boyun={0:(0,0,0),36:(6,0,0),76:(6,0,0),90:(-3,0,0),130:(0,0,0)},Kafa={0:(0,0,0),15:(9,-4,-15),28:(8,-3,-10),42:(12,0,-2),50:(15,0,1),60:(12,0,-2),70:(15,0,1),78:(10,0,0),92:(-8,4,-8),100:(-3,4,-8),108:(-9,4,-8),132:(0,0,0)},h={0:(0,0,0),16:(.012,0,-.004),40:(0,0,0),90:(0,-.03,-.006),112:(0,-.03,-.006),134:(0,0,0)},OmuzR={0:(0,0,0),16:(0,3,-4),36:(0,0,4),90:(0,2,12),112:(0,2,12),132:(0,0,0)})
+    yan=((-.26,-.24,1.05),(-.8,.7,-.3),(.25,-.8,-.4),(.8,.2,.3)); s1=((-.045,-.345,1.195),(-1,.35,-.6),(.62,-.72,.18),(.25,.2,-1)); s2=((-.150,-.365,1.235),(-1,.35,-.6),(.45,-.85,.30),(.4,.3,-.8)); uz=((-.085,-.505,1.13),(-.55,.35,-1),(.10,-1,.08),(.35,-.12,1),'Dunya'); uz2=((-.075,-.545,1.155),(-.55,.35,-1),(.10,-1,.14),(.35,-.15,1),'Dunya')
+    jest(s,'R',{0:None,4:None,16:cep,25:cep,34:yan,42:s1,48:s2,53:s1,59:s2,64:s1,70:s2,75:s1,90:uz,96:uz2,101:uz,107:uz2,113:uz,134:None},False,1,.002,sig=1.); al=((.085,-.300,1.150),(.95,.35,-.7),(-.70,-.70,.12),(-.15,-.15,1)); jest(s,'L',{0:None,20:None,38:al,76:al,100:None},False,1,.003); return bitir(s,False)
+def foto_cek():
+    """Telefonu cepten çıkar, iki elle göz hizasına kaldır, kadraj ara, çek (80. kare), ekrana bakıp başını salla, cebe koy."""
+    n=165; s=ayakta(n,False,.3,Kalca={0:(0,0,0),15:(0,-3,-4),40:(-3,0,0),56:(-4,0,6),72:(-5,0,-3),88:(-4,0,-3),104:(0,0,0)},Bel={0:(0,0,0),15:(3,-3,-4),40:(-4,0,0),88:(-5,0,0),106:(3,0,0),134:(0,0,0)},Gogus={0:(0,0,0),15:(3,-3,-6),40:(-2,0,0),56:(-2,3,6),72:(-3,-2,-4),88:(-3,-2,-4),106:(4,0,0),136:(0,0,0)},Boyun={0:(0,0,0),40:(4,0,0),88:(4,0,0),106:(7,0,0),128:(5,0,0),140:(0,0,0)},Kafa={0:(0,0,0),14:(9,-4,-14),28:(6,0,-6),42:(3,0,0),56:(3,7,0),72:(4,-5,0),88:(4,-4,0),106:(13,2,0),114:(9,3,0),120:(14,3,0),126:(10,2,0),140:(6,-3,-12),156:(0,0,0)},h={0:(0,0,0),40:(0,.02,-.006),56:(.02,.025,-.02),72:(-.012,.03,-.035),90:(-.012,.03,-.035),108:(0,0,0)},OmuzR={0:(0,0,0),40:(0,3,8),90:(0,3,8),108:(0,0,5),130:(0,0,0)},OmuzL={0:(0,0,0),44:(0,-3,-8),90:(0,-3,-8),108:(0,0,-5),130:(0,0,0)})
+    f=lambda i,dz=0,dy=0: ((i*.098,-.350+dy,1.480+dz),(i*.75,.1,-1),(-i*.18,-.52,1),(-i*1,.12,.1),'Kafa'); g=lambda i: ((i*.090,-.315,1.225),(i*.8,.4,-.8),(-i*.35,-.75,.62),(-i*.8,.35,.5)); r0,l0=f(-1),f(1); r1=f(-1,.03,-.02); l1=f(1,.03,-.02); r2=f(-1,-.018,.012); gr,gl=g(-1),g(1)
+    jest(s,'R',{0:None,4:None,15:cep,23:cep,42:r0,58:r1,74:r0,79:r2,82:r0,91:r0,106:gr,128:gr,142:cep,149:cep,162:None},False,1,.002); jest(s,'L',{0:None,26:None,44:l0,58:l1,74:l0,91:l0,106:gl,126:gl,146:None},False,1,.002); return bitir(s,False)
+# ───────────── ayakta, döngü ─────────────
+def anlat_buyuk():
+    """"Bizim orada şu kadar!": küçük ölçü, kollar açılır, daha da açılır, boy gösterir, el göğse."""
+    n=165; s=ayakta(n,True,.7,Kalca={0:(0,0,0),20:(4,0,0),42:(-5,0,0),66:(-6,0,3),90:(-4,2,-4),118:(-6,0,0),150:(0,0,0)},Bel={0:(0,0,0),20:(5,0,0),42:(-4,0,0),66:(-5,0,3),90:(-2,3,-3),118:(-4,0,0),150:(0,0,0)},Gogus={0:(0,0,0),20:(5,0,0),42:(-5,0,3),52:(-1,0,0),64:(-7,0,-3),90:(-3,4,-6),118:(-6,0,4),150:(0,0,0)},Kafa={0:(0,0,0),20:(5,0,0),28:(0,0,3),42:(-6,0,-8),54:(2,4,4),66:(-9,-3,8),80:(-3,0,0),92:(-5,-4,-14),102:(0,-3,-4),118:(-8,5,6),126:(-2,5,4),134:(-7,3,2),152:(0,0,0)},h={0:(0,0,0),20:(0,.01,-.01),42:(0,-.045,0),66:(.012,-.05,.002),92:(-.022,-.03,0),120:(0,-.045,0),152:(0,0,0)},OmuzL={0:(0,0,0),42:(0,-4,0),66:(0,-8,0),84:(0,0,0)},OmuzR={0:(0,0,0),42:(0,4,0),66:(0,8,0),92:(0,12,0),110:(0,2,6),136:(0,2,6),152:(0,0,0)})
+    kuc=lambda i:((i*.135,-.390,1.215),(i*.8,.4,-.8),(-i*.05,-1,.30),(-i*1,0,.12)); buy=lambda i:((i*.455,-.300,1.30),(i*.5,.6,-.8),(i*.30,-1,.35),(-i*1,-.35,.25)); ort=lambda i:((i*.385,-.345,1.23),(i*.6,.5,-.8),(i*.10,-1,.25),(-i*1,-.1,.25)); dev=lambda i:((i*.565,-.175,1.385),(i*.3,.6,-1),(i*.70,-.75,.55),(-i*.75,-.7,.45))
+    boy=((-.300,-.375,1.620),(-.8,.5,-.5),(.12,-1,.28),(.05,-.15,-1)); boy2=((-.300,-.390,1.545),(-.8,.5,-.5),(.12,-1,.12),(.05,-.1,-1)); k=kalp(); kr,kl,br,bl,_r,_l,dr,dl=[f(i) for f in(kuc,buy,ort,dev) for i in(-1,1)]
+    jest(s,'R',{0:None,6:None,19:kr,27:kr,41:br,52:_r,63:dr,72:dr,87:boy,94:boy2,101:boy,117:k,136:k,156:None},True,2,.009); jest(s,'L',{0:None,8:None,20:kl,27:kl,42:bl,52:_l,64:dl,73:dl,92:None,104:None,120:((.30,-.24,1.10),(.6,.6,-.8),(.25,-.9,.1),(-.2,-.2,1)),134:((.28,-.26,1.09),(.6,.6,-.8),(.2,-.9,.1),(-.2,-.2,1)),156:None},True,2,.009); return bitir(s)
+def parmak_salla():
+    """Öğüt: sağ el havada, bilekten sallanır (3 + 2 + 4), sol el belde, baş vurguya eşlik eder."""
+    n=132; x=np.arange(n); vu=[(8,.8),(18,.9),(28,1.),(56,.7),(68,1.),(92,.8),(101,.9),(110,1.),(119,.9)]; f=sum(b*np.exp(-((x-a)/2.9)**2) for a,b in vu); ge=np.roll(f,2)
+    s=ayakta(n,True,.5,Kalca={0:(3,0,3),40:(1,2,-2),66:(4,0,4),100:(5,0,3)},Bel={0:(3,0,3),40:(-2,1,-3),66:(3,0,4),100:(5,0,3)},Gogus={0:(2,0,5),40:(-3,0,-3),66:(3,0,8),100:(4,0,6)},Kafa={0:(-4,2,-4),30:(-2,3,-6),44:(-7,-5,6),66:(-1,2,-9),84:(-8,0,2),104:(-2,3,-6)},h={0:(.0,-.01,-.006),42:(.022,.012,-.004),68:(-.012,-.02,-.008),100:(-.006,-.03,-.012)},OmuzR={0:(0,6,8)})
+    s.ekle('Gogus',qeu(2.2*ge)); s.ekle('Kafa',qeu(4.5*ge)); bas(s,DUR)
+    kemer=((.282,-.078,1.055),(1,.55,.05),(-.62,-.62,-.50),(-.75,.55,.15),'Kalca'); jest(s,'L',{0:kemer},True,0,0.)
+    yk=iz({0:0,40:0,50:-1,64:.3,84:-.4,96:.5},n,True)[:,0]; G=s.D[:,I['Gogus']]; T=gog(s,V(-.225,-.335,1.500))+qv(G,np.stack([.015*ge,-.055*f,-.055*f+.035*yk],-1)); el=qc(G,el_yonu('R',np.stack([.10+.05*f,-.10-.62*f,1-.12*f],-1),np.stack([.80+0*f,-.55-.15*f,-.25*f],-1))); kol_ik(s,'R',T,qv(G,bir(V(-.75,.25,-1))),el); return bitir(s,True,.4)
+def kol_bagla():
+    """Kol kavuşturmuş dinleme: bir süre şüpheyle bakar, "hıı" der gibi sallar, ağırlık değiştirir."""
+    n=172; s=ayakta(n,True,.35,faz=60,Kalca={0:(-3,-2,3),60:(-3,2,-3),120:(-4,-1,2)},Bel={0:(-3,1,0),60:(-3,-2,0),120:(-3,1,0)},Gogus={0:(-1,2,-2),60:(-1,-2,3),120:(-2,1,-2)},Boyun={0:(3,0,0)},Kafa={0:(-1,0,0),22:(-3,-7,8),44:(-2,-8,9),52:(5,-6,7),60:(-2,-5,6),68:(4,-4,5),78:(-3,0,0),104:(-5,6,-12),122:(-4,7,-13),138:(2,3,-4),146:(-3,2,-2),154:(1,1,-1)},h={0:(-.022,-.02,-.004),60:(.030,-.018,-.006),120:(-.026,-.024,-.004)}); f=np.arange(n)/n*2*np.pi; ic=.5-.5*np.cos(4*f)
+    for y,i in(('L',1),('R',-1)): s.ekle('Omuz'+y,qeu(0,-2.5*i*ic,0))
+    G=s.D[:,I['Gogus']]; o=qv(G,V(0,-.004,.007))*ic[:,None]; kol_ik(s,'R',gog(s,V(-.030,-.250,1.205))+o,V(-1,.12,-.42),qc(G,el_yonu('R',V(1,.02,.10),V(-.05,1,-.1)))); kol_ik(s,'L',gog(s,V(.020,-.305,1.232))+o,V(1,.12,-.42),qc(G,el_yonu('L',V(-1,.16,-.10),V(-.1,1,.25)))); return son(s,True,.4)
+def sevin():
+    """İki yumruk havada, yerinde iki zıplayış; ikincisinde yumruklar çırpılır."""
+    n=60; p=30; x=np.arange(n)%p; hv=(x>=9)&(x<=20); u=np.clip((x-9)/11.,0,1); hava=4*u*(1-u)*np.where(np.arange(n)<p,.125,.155)*hv; cok=iz({0:-.045,5:-.085,9:.0,20:.0,24:-.075},p,True)[:,0]; cok=np.tile(cok,2); s=temel(n); d=lambda k: egim(k,n,True)
+    s.ekle('Kalca',d({0:(4,0,0),5:(9,0,-3),12:(-3,0,-4),20:(1,0,-2),25:(8,0,3),35:(9,0,3),42:(-4,0,5),50:(1,0,3),55:(8,0,0)})); s.ekle('Bel',d({0:(3,0,0),5:(7,0,0),13:(-6,0,-3),25:(6,0,0),35:(7,0,0),43:(-7,0,4),55:(6,0,0)})); s.ekle('Gogus',d({0:(2,0,0),5:(5,0,0),13:(-7,0,-4),25:(4,0,0),35:(5,0,0),43:(-8,0,5),55:(4,0,0)})); s.ekle('Kafa',d({0:(-2,0,0),5:(-9,0,0),14:(-8,3,-6),25:(-5,0,0),35:(-9,0,0),44:(-10,-3,7),55:(-5,0,0)}))
+    s.h[:,:2]=yumusat(s.h[:,:2]*0+J['Kalca'][:2],0)+V(.003,.012); s.h[:,2]=J['Kalca'][2]-.018+cok+hava; pit=np.where(hv,34*np.sin(np.pi*u)**.7,0); a={}
+    for y in'LR':
+        q=qc(qeu(0,0,DUR[y][1]),qeu(pit)); al=np.min([qv(q,t)[:,2] for t in(TOPUK,TABAN,BURUN)],0); ay=DUR[y][0]+V(0,0,1)*np.where(hv,hava-al-.0901,0)[:,None]+V(0,.035,0)*(np.sin(np.pi*u)*hv)[:,None]; a[y]=(ay,q)
+    s.dng=True; bas(s,a); g=iz({0:.25,5:-.1,11:1,18:1,25:.1,35:-.1,40:1,45:.55,49:1,55:.25},n,True)
+    for y,i in(('L',1),('R',-1)): gy=np.roll(g,0 if y=='R' else 1); s.ekle('Omuz'+y,qeu(0,-14*i*np.clip(gy[:,0],0,1),0)); G=s.D[:,I['Gogus']]; T=gog(s,V(0,0,0))+qv(G,V(i*.335,-.215,1.545)*(1-gy)+V(i*.285,-.085,1.835)*gy); kol_ik(s,y,T,qv(G,bir(V(i*1,-.15,-.35))),qc(G,el_yonu(y,V(i*.02,-.18,1),V(-i*.45,-1,0)))); 
+    return son(s,True,.4)
+def cay_tasi():
+    """İki elle tepsi önde (tepsi ortası: ön .42, yükseklik 1.05), "çay alır mısınız" diye bekler. Eller sabit, gövde ve baş oynar."""
+    n=160; s=ayakta(n,True,.35,faz=100,Kalca={0:(-2,0,2),55:(-2,-2,-2),110:(-1,2,2)},Bel={0:(-2,0,0)},Gogus={0:(-1,0,0),55:(0,1,-2),110:(-1,-1,2)},Kafa={0:(0,0,0),20:(2,0,-14),46:(1,0,-16),56:(6,2,-12),64:(0,2,-10),84:(10,0,0),98:(0,0,12),124:(-1,-3,15),134:(5,-3,12),142:(-1,-2,10)},h={0:(0,-.012,-.005),55:(-.024,-.010,-.006),110:(.022,-.012,-.005)}); z=.004*np.sin(np.arange(n)/n*4*np.pi)
+    for y,i in(('L',1),('R',-1)): kol_ik(s,y,V(i*.180,-.325,1.012)+V(0,0,1)*z[:,None],V(i*.65,.75,-.45),el_yonu(y,V(-i*.18,-1,-.20),V(0,-.20,1)))
+    NOT['cay_tasi']={'not':'tepsi sabit'}; return son(s,True,.3)
+def dinle():
+    """Eller önde kavuşmuş, ağırlık bacaktan bacağa geçer; "hı hı", "ya öyle mi" baş hareketleri."""
+    n=176; s=ayakta(n,True,.45,faz=30,Kalca={0:(-1,-3,3),62:(-1,3,-4),124:(-1,-3,3)},Bel={0:(0,3,-1),62:(1,-4,2),124:(0,3,-1)},Gogus={0:(1,2,-2),62:(3,-3,3),90:(5,-2,2),124:(1,2,-2)},Boyun={0:(1,0,0)},Kafa={0:(-2,3,0),18:(-3,5,5),26:(6,5,4),33:(-2,5,4),40:(5,4,4),48:(-2,3,3),76:(-1,-8,-7),96:(0,-9,-8),106:(-7,-4,-4),118:(-3,0,0),128:(7,2,0),135:(-1,2,0),142:(6,2,0),149:(-1,3,0),156:(4,3,0),164:(-2,3,0)},h={0:(-.036,0,-.004),50:(-.030,0,-.004),70:(.040,.002,-.008),118:(.036,0,-.006),136:(-.034,0,-.004)}); G=s.D[:,I['Kalca']]
+    o=iz({0:(0,0,0),70:(.006,-.004,.012),84:(0,-.008,.03),100:(.004,-.004,.012)},n,True); kol_ik(s,'R',gog(s,V(-.082,-.298,1.036),'Bel')+o,V(-.9,.55,-.5),qc(G,el_yonu('R',V(.90,-.25,-.32),V(-.1,1,-.25)))); kol_ik(s,'L',gog(s,V(.092,-.336,1.054),'Bel')+o,V(.9,.55,-.5),qc(G,el_yonu('L',V(-.93,-.20,-.28),V(.05,1,-.15)))); return son(s,True,.4)
+# ───────────── otururken ─────────────
+def oturan(n,dng=True,k=0.,faz=0,siddet=1.,geri=-5,bel=9,eller='LR',kay=('80_14',235,433,110,170),**e):
+    """Oturuş tabanı: kalça ve ayak 'otur' ile aynı yerde; eller dizde."""
+    s=oturus(n,siddet,faz,geri,bel)
+    if k: s=soz(s,*kay,k=k)
+    for b in('Bel','Gogus','Boyun','Kafa','OmuzL','OmuzR'):
+        if b in e: s.ekle(b,egim(e[b],n,dng))
+    s.dng=dng; otur_bas(s); [dizde(s,y) for y in eller]; return s
+def masa_ustu(s,dng=True):
+    """Uzanan el masa yüzünün (.75 m) içinden geçmesin."""
+    for y in'LR':
+        P=s.fk(); q=s.D[:,I['El'+y]]; u=P['El'+y]+qv(q,KD[y]*.15); o=adim(.36,.46,-np.minimum(u[:,1],P['El'+y][:,1])); a=np.minimum(u[:,2],P['El'+y][:,2]); it=np.maximum(.80-a,0)*o*adim(.72,.76,P['El'+y][:,2])
+        if it.max()>.003: it=yumusat(it[:,None],1.5,dng)[:,0]*1.1; kol_ik(s,y,P['El'+y]+V(0,0,1)*it[:,None],P['OnKol'+y]-(P['UstKol'+y]+P['El'+y])/2+.02*V(0,.5,-1),q.copy())
+    return s
+def otur_mocap(ad,a,b,lo,hi,k=.8,ay=False,esik=(1.0,1.12),geri=22):
+    """Ayakta konuşma kaydının kol ve gövdesini oturana taşı: el aşağıdayken dizde, kalkınca kayıttaki yerinde."""
+    m=dur(kafa_duz(dongu(ad,a,b,lo,hi,ay=ay))); [(ayir(m,y,3),el_canli(m,y,geri)) for y in'LR']; n=len(m); s=oturan(n,True,k,kay=(ad,a,b,lo,hi,)); 
+    P=m.fk(); G=m.D[:,I['Gogus']]; Y=s.D[:,I['Gogus']]
+    for y in'LR':
+        g=lambda v: qv(Y,qv(qt(G),v)); p=qv(qt(G),P['El'+y]-P['Gogus'])+J['Gogus']; fz=np.maximum(p[:,2:]-1.42,0)*-.65*V(0,0,1); w=yumusat(adim(*esik,p[:,2])[:,None],3,True)[:,0]; T=s.fk()['Gogus']+g(P['El'+y]-P['Gogus']+qv(G,fz)); T[:,2]=yumusat(np.maximum(T[:,2:],.80),2,True)[:,0]; dy=g(bir(P['OnKol'+y]-(P['UstKol'+y]+P['El'+y])/2)); uzan(s,y,T,dy,qc(Y,qc(qt(G),m.D[:,I['El'+y]])),np.clip(w,0,1))
+    return s
+def otur_konus():
+    """Oturarak hararetli anlatım; kollar konuşma kaydından."""
+    s=otur_mocap('19_08',300,515,130,175); [ayir(s,y,0) for y in'LR']; masa_ustu(s); return son(s)
+def otur_konus2():
+    """"Şimdi bak...": avuç vurguları, avuca sayma, iki yana "e yani", elinin tersiyle "boş ver"."""
+    n=172; s=oturan(n,True,.8,Bel={0:(0,0,0),22:(5,0,2),50:(4,0,0),78:(4,0,0),94:(-4,0,0),120:(-1,-2,-4),150:(0,0,0)},Gogus={0:(0,0,0),20:(4,0,5),28:(6,0,6),37:(6,0,5),56:(5,0,-2),78:(5,0,-2),95:(-4,0,0),121:(-1,-2,-8),150:(0,0,0)},Kafa={0:(0,0,0),20:(-2,0,-4),27:(4,0,-3),36:(-1,0,-3),42:(4,0,-2),56:(7,3,2),64:(9,3,2),72:(8,3,2),80:(9,3,1),95:(-6,8,4),104:(-4,8,5),120:(-3,-6,-14),130:(-1,-4,-12),152:(0,0,0)},OmuzL={0:(0,0,0),84:(0,0,0),96:(0,-9,0),106:(0,-7,0),118:(0,0,0)},OmuzR={0:(0,0,0),84:(0,0,0),96:(0,9,0),106:(0,7,0),118:(0,0,0)})
+    a=((-.215,-.375,1.215),(-.6,.5,-1),(.15,-1,.25),(.35,-.15,1)); b=((-.200,-.405,1.135),(-.6,.5,-1),(.15,-1,-.05),(.35,-.10,1)); cl=((.095,-.352,1.165),(.95,.35,-.7),(-.62,-.78,.15),(-.15,-.1,1)); v=((-.045,-.352,1.290),(-1,.35,-.6),(.55,-.75,-.10),(.15,.25,-1)); vk=((-.080,-.355,1.338),(-1,.35,-.6),(.50,-.80,.25),(.2,.1,-1)); ac=lambda i:((i*.415,-.285,1.215),(i*.4,.6,-1),(i*.55,-.80,.20),(-i*.15,-.35,1)); ar_,al_=ac(-1),ac(1); t1=((-.18,-.34,1.33),(-1,.2,-.6),(.60,-.70,.25),(.2,.8,-.4)); t2=((-.44,-.30,1.36),(-.7,.3,-.8),(-.55,-.80,.30),(-.1,-.75,-.6))
+    jest(s,'R',{0:None,6:None,19:a,26:b,33:a,41:b,52:vk,57:v,62:vk,67:v,72:vk,77:v,93:ar_,104:ar_,113:t1,123:t2,132:t2,154:None},True,2,.007,.05); ic=((.190,-.365,1.165),(1,.4,-.4),(-.30,-.90,-.05),(-.95,0,-.25))   # avuç aşağıdan yukarı dönerken içe bakarak geçer (180° dönüş belirsiz kalmasın)
+    jest(s,'L',{0:None,36:None,44:ic,54:cl,80:cl,94:al_,106:al_,117:ic,130:None},True,2,.006,.05); [ayir(s,y,0) for y in'LR']; masa_ustu(s); return son(s)
+def otur_gul():
+    """Kahkaha: geriye atar, öne kapanır, dizine iki kez vurur; omuzlar sarsılır."""
+    n=120; x=np.arange(n); g=iz({0:.25,12:1,40:.8,58:1,84:.7,104:.35},n,True)[:,0]; tit=np.sin(2*np.pi*x/6)*g; s=oturan(n,True,0,eller='L',Bel={0:(0,0,0),14:(-7,0,0),30:(-6,2,0),48:(6,0,0),70:(7,0,-3),92:(1,0,0)},Gogus={0:(0,0,0),14:(-7,0,3),30:(-5,2,4),48:(8,0,0),70:(9,-2,-4),92:(1,0,0)},Boyun={0:(0,0,0),15:(-6,0,0),30:(-5,0,0),50:(5,0,0),90:(0,0,0)},Kafa={0:(0,0,0),15:(-14,4,6),30:(-10,-3,-4),50:(9,-3,-3),62:(5,4,5),74:(8,-3,-4),94:(-3,0,0)})
+    s.ekle('Gogus',qeu(1.6*tit)); s.ekle('Kafa',qeu(-1.3*np.roll(tit,1),1.2*tit)); [s.ekle('Omuz'+y,qeu(0,-i*(5*g+2.4*tit),0)) for y,i in(('L',1),('R',-1))]; otur_bas(s); dizde(s,'L'); dizde(s,'R')
+    kal=((-.225,-.310,.905),(-.95,.4,-.4),(.10,-.85,.35),(.1,-.1,-1),'Dunya'); diz=((-.200,-.205,.700),(-1,.55,.1),(.10,-1,-.16),(.12,.10,-1),'Dunya'); kar=((.080,-.285,1.165),(1,.35,-.5),(-.95,-.25,.05),(-.05,1,.1)); jest(s,'R',{0:None,42:None,50:kal,55:diz,60:kal,65:diz,72:diz,80:None},True,1,0.,sig=.8,yay=0.); jest(s,'L',{0:None,6:None,20:kar,78:kar,100:None},True,1,.003); ayir(s,'L',0); return son(s,True,.4)
+def otur_sasir():
+    """"Yok artık!": geriye kaykılır, eller dizden kalkar, sağ el yanağa, başı iki yana sallar; eller dize iner."""
+    n=118; s=oturan(n,False,0,Bel={0:(0,0,0),3:(3,0,0),11:(-9,0,2),28:(-7,0,2),60:(3,0,-2),100:(0,0,0)},Gogus={0:(0,0,0),3:(4,0,0),11:(-9,0,3),28:(-6,0,3),60:(4,-2,-4),100:(0,0,0)},Boyun={0:(0,0,0),4:(-5,0,0),12:(7,0,0),30:(4,0,0),60:(3,0,0),100:(0,0,0)},Kafa={0:(0,0,0),4:(-7,0,0),13:(5,0,-4),30:(3,3,-3),40:(3,-4,9),49:(3,-5,-10),58:(4,-5,8),67:(4,-6,-7),78:(1,-5,2),104:(0,0,0)},OmuzL={0:(0,0,0),3:(0,0,0),10:(0,-15,0),30:(0,-10,0),50:(0,0,0)},OmuzR={0:(0,0,0),3:(0,0,0),10:(0,15,0),30:(0,10,0),50:(0,2,6),88:(0,2,6),106:(0,0,0)})
+    ha=lambda i:((i*.285,-.350,1.315),(i*.8,.35,-.6),(i*.18,-.45,.95),(-i*.1,-1,-.25)); r,l=ha(-1),ha(1); yn=((-.133,-.182,1.462),(-.55,-.35,-1),(.12,.12,1),(.95,.40,.05),'Kafa'); jest(s,'R',{0:None,2:None,12:r,29:r,44:yn,82:yn,108:None},False,1,.004,.06); jest(s,'L',{0:None,3:None,14:l,28:l,52:None},False,1,.004,.06); masa_ustu(s,False); return son(s,False,.5)
+def otur_dinle():
+    """Arkasına yaslanmış, eller göbekte kavuşmuş; dinler, başıyla onaylar, bir ara öne eğilir."""
+    n=178; s=oturan(n,True,.35,geri=-8,eller='',Bel={0:(-4,0,0),60:(-4,2,0),92:(2,-1,0),130:(1,-1,0),156:(-4,0,0)},Gogus={0:(-2,0,2),50:(-2,2,4),92:(3,-2,-3),130:(3,-2,-2),156:(-2,0,0)},Boyun={0:(4,0,0)},Kafa={0:(0,0,3),20:(0,5,8),30:(7,5,7),37:(-1,5,7),44:(6,5,7),52:(-1,4,5),84:(-3,-6,-6),100:(-1,-8,-8),112:(6,-7,-7),119:(-2,-6,-6),126:(5,-5,-5),134:(-2,-3,-3),156:(-6,0,2)}); G=s.D[:,I['Bel']]; bp=2.0*np.sin(np.arange(n)/n*2*np.pi*9)*iz({0:0,56:0,66:1,80:1,90:0},n,True)[:,0]
+    kol_ik(s,'R',gog(s,V(-.085,-.262,1.095),'Bel'),V(-1,.45,-.35),qc(G,el_yonu('R',V(.95,-.22,.05),V(-.1,1,-.15)))); kol_ik(s,'L',gog(s,V(.095,-.296,1.112),'Bel'),V(1,.45,-.35),qc(qc(G,qe(V(0,1,0),bp)),el_yonu('L',V(-.97,-.12,-.02),V(.0,1,-.1)))); return son(s,True,.4)
+def _fincan(s,hed,tilt,u):
+    """Sağ el fincanı tutar; hed: fincan yeri, u: 0 önde 1 ağızda."""
+    pr=bir(V(.62,-.70,.20)*(1-u)+(V(.82,-.06,.40)+V(.03,.22,.22)*tilt)*u); av=bir(V(.55,.45,-.10)*(1-u)+(V(.38,.88,-.30)+V(-.1,.1,-.5)*tilt)*u); el=el_yonu('R',pr,av); return hed-qv(el,KD['R'])*.115,el
+def otur_kahve():
+    """Tabak solda, fincan sağda: kokla, ince yudum, "oh" diye omuz bırak, fincanı tabağa koy; ikinci küçük yudum."""
+    n=178; s=oturan(n,True,.3,eller='',Bel={0:(1,0,0),40:(3,0,0),66:(1,0,0),92:(-3,0,0),130:(2,0,0)},Gogus={0:(1,0,0),36:(4,0,0),62:(1,0,0),90:(-3,0,0),128:(3,0,0),146:(1,0,0)},Boyun={0:(2,0,0)},Kafa={0:(3,0,0),20:(5,0,3),42:(8,0,0),52:(5,0,0),62:(-5,0,0),74:(-6,0,0),86:(0,2,0),96:(-7,4,5),104:(-1,4,5),112:(2,0,0),128:(6,0,0),138:(-4,0,0),146:(-4,0,0),160:(2,-3,-9)},OmuzL={0:(0,0,0),78:(0,-3,0),92:(0,3,0),110:(0,0,0)},OmuzR={0:(0,0,0),50:(0,3,4),78:(0,4,4),92:(0,-2,0),110:(0,0,0),134:(0,3,4),148:(0,3,4),160:(0,0,0)})
+    tb=gog(s,V(.030,-.355,1.155))+iz({0:(0,0,0),50:(-.01,.02,.05),78:(-.01,.02,.05),98:(0,0,0),134:(-.005,.01,.03),150:(0,0,0)},n,True); G=s.D[:,I['Gogus']]; el=qc(G,el_yonu('L',V(-.55,-.82,.05),V(-.12,-.08,1))); kol_ik(s,'L',tb-qv(el,KD['L'])*.105-V(0,0,.022),V(.9,.4,-.75),el)
+    u=iz({0:0,26:0,44:.80,52:.80,59:1,77:1,96:.35,106:.35,116:0,124:0,135:1,146:1,162:0},n,True)[:,0:1]; ti=iz({0:0,58:0,66:.7,74:.7,82:0,136:0,140:.6,144:.6,150:0},n,True)[:,0:1]; agz=gog(s,V(0,-.222,1.530),'Kafa'); hed=(tb+V(-.012,.01,.045))*(1-u)+agz*u+V(0,-.02,.02)*np.sin(np.pi*u); T,e=_fincan(s,hed,ti,u); kol_ik(s,'R',T,V(-1,.15,-.65),e); return son(s,True,.5)
+def otur_tuzlu():
+    """Tuzlu kahve: iyi niyetli koca yudum, donup kalma, omuzlar kulağa, ürperti; toparlanıp "pek güzel olmuş" diye baş sallama, artçı ürperti, el dize."""
+    n=178; x=np.arange(n); s=oturan(n,False,0,Bel={0:(0,0,0),34:(2,0,0),52:(0,0,0),62:(-6,0,0),84:(4,0,3),104:(-4,0,0),150:(-2,0,0),172:(0,0,0)},Gogus={0:(0,0,0),34:(3,0,0),52:(0,0,0),62:(-7,0,-2),84:(6,2,5),104:(-7,0,0),132:(-6,0,0),150:(-1,0,0),172:(0,0,0)},Boyun={0:(0,0,0),50:(0,0,0),61:(8,0,0),86:(6,0,0),104:(-2,0,0),170:(0,0,0)},Kafa={0:(0,0,0),18:(6,0,-5),36:(-4,0,0),48:(-7,0,0),56:(1,0,0),62:(2,-3,0),84:(12,7,10),98:(3,3,4),106:(-7,0,-3),113:(6,0,-3),120:(-6,2,-2),127:(6,2,-2),134:(-5,0,-2),142:(-1,-5,-9),152:(0,-4,-8),172:(0,0,0)},OmuzL={0:(0,0,0),54:(0,0,0),62:(0,-22,0),88:(0,-24,-5),102:(0,2,0),138:(0,0,0),143:(0,-9,0),152:(0,0,0)},OmuzR={0:(0,0,0),30:(0,3,4),54:(0,3,4),62:(0,22,0),88:(0,24,5),102:(0,-2,0),138:(0,0,0),143:(0,9,0),152:(0,0,0)})
+    ti_=iz({0:0,60:0,66:1,84:.8,96:0,139:0,143:.7,150:0},n)[:,0]*np.sin(2*np.pi*x/5.5); s.ekle('Kafa',qeu(0,1.5*ti_,5.5*ti_)); s.ekle('Gogus',qeu(0,0,-1.8*ti_)); otur_bas(s); [dizde(s,y) for y in'LR']
+    u=iz({0:0,20:0,37:1,53:1,60:.80,72:.55,90:.20,104:.15,112:.45,122:.45,136:.05,177:0},n)[:,0:1]; ti=iz({0:0,38:0,45:1,52:1,57:0},n)[:,0:1]; agz=gog(s,V(0,-.222,1.530),'Kafa'); on=gog(s,V(-.075,-.375,1.165))+V(1,.3,.6)*(.006*ti_[:,None]); hed=on*(1-u)+agz*u+V(0,-.03,.02)*np.sin(np.pi*u); T,e=_fincan(s,hed,ti,u); w=iz({0:0,3:0,18:1,152:1,174:0},n)[:,0]; uzan(s,'R',T,V(-1,.15,-.65),e,w,.05)
+    sik=((.195,-.185,.712),(1,.75,.25),(-.10,-1,-.30),(-.12,.10,-1),'Dunya'); jest(s,'L',{0:None,54:None,64:sik,92:sik,102:None},False,1,0.,yay=0.); masa_ustu(s,False); return son(s,False,.4)
+SIRA='idle yuru kos otur otur_cay konus1 konus2 konus_heyecan telefon el_salla halay hava_at el_op el_uzat tasi zar_at yaslan direksiyon sasir gul omuz_silk alkis saril el_sikis omuz_vur anlat_buyuk parmak_salla kol_bagla selam para_ver sevin foto_cek cay_tasi dinle otur_konus otur_konus2 otur_gul otur_sasir otur_dinle otur_kahve otur_tuzlu'.split()
+DONGU=set('idle yuru kos otur otur_cay konus1 konus2 konus_heyecan telefon el_salla halay tasi yaslan direksiyon alkis gul hava_at anlat_buyuk parmak_salla kol_bagla sevin cay_tasi dinle otur_konus otur_konus2 otur_gul otur_dinle otur_kahve'.split())
 def uret(ad):
     s=globals()[ad](); s.D=surekli(s.D); return s
 # ───────────── Blender tarafı ─────────────
@@ -498,7 +689,7 @@ def olcum(ad,s,j=None,oran=1.):
                     while e+1<n and yer[e+1]: e+=1
                     q=p[i:e+1,:2]-V(0,v)*(k[i:e+1,None]/30); kay.append(np.linalg.norm(q-q[0],axis=1).max()); i=e+1
                 else: i+=1
-    w=2*np.degrees(np.arccos(np.clip(np.abs((s.D[1:]*s.D[:-1]).sum(-1)),0,1))); dik=2*np.degrees(np.arccos(np.clip(np.abs((s.D[0]*s.D[-1]).sum(-1)),0,1))) if dng else np.zeros(1); return dict(kayma=round(max(kay or[0])*100,2),zemin=round(zem*100,2),dikis=round(float(dik.max()/max(w.max(),1e-6)),2),enhizli=round(float(w.max()),1),kalca=round(float(h[:,2].min()),3))
+    w=2*np.degrees(np.arccos(np.clip(np.abs((s.D[1:]*s.D[:-1]).sum(-1)),0,1))); dik=2*np.degrees(np.arccos(np.clip(np.abs((s.D[0]*s.D[-1]).sum(-1)),0,1))) if dng else np.zeros(1); w=np.append(w,dik); return dict(kayma=round(max(kay or[0])*100,2),zemin=round(zem*100,2),dikis=round(float(dik.max()/max(w[:-dik.size].max(),1e-6)),2),enhizli=round(float(w.max()),1),kalca=round(float(h[:,2].min()),3))
 def girinti(a,o,s,adim_=4):
     """Giydirilmiş ağda el/ön kol köşelerinin gövde ve bacağa girme derinliği (cm) + yere batma."""
     import bpy
@@ -515,13 +706,15 @@ def girinti(a,o,s,adim_=4):
                 if q[3]>r[ad][0]: r[ad]=(q[3],f)
         z=min(c[i].z for i in ay); r['yer']=min(r['yer'],(z,f)); e.to_mesh_clear()
     return {k:(round(v[0]*100,1),v[1]) for k,v in r.items()}
-def serit(a,o,ad,s,yol,kare=6,aci=28,w=1500,h=530,orn=8,esya=None):
+ESI={'saril':.55,'el_sikis':1.,'omuz_vur':.65}   # karşısında biriyle oynananlar: önizlemede eşi de çizilir (m)
+def serit(a,o,ad,s,yol,kare=6,aci=28,w=1500,h=530,orn=6,esya=None):
     """Film şeridi: kareler tek sahnede yan yana, tek render."""
     import bpy
     from mathutils import Vector
-    S=bpy.context.scene; ek=[]; n=len(s); o.hide_render=True; ar=.92; fr=[int(round(i*(n-1)/(kare-1))) for i in range(kare)] if ad not in DONGU else [int(i*n/kare) for i in range(kare)]; r=rad(aci); c,si=math.cos(r),math.sin(r)
+    S=bpy.context.scene; ek=[]; n=len(s); o.hide_render=True; es=ESI.get(ad); ar=1.55 if es else .92; kare=min(kare,5) if es else kare; fr=[int(round(i*(n-1)/(kare-1))) for i in range(kare)] if ad not in DONGU else [int(i*n/kare) for i in range(kare)]; r=rad(aci); c,si=math.cos(r),math.sin(r)
     for i,f in enumerate(fr):
         S.frame_set(f); d=bpy.context.evaluated_depsgraph_get(); m=bpy.data.meshes.new_from_object(o.evaluated_get(d),depsgraph=d); q=bpy.data.objects.new(f'_{i}',m); S.collection.objects.link(q); u=(i-(kare-1)/2)*ar; q.location=(u*c,u*si,0); ek.append(q)
+        if es: q.location+=Vector((-si*0,es/2,0)); z=bpy.data.objects.new(f'_s{i}',ek[0].data if ad=='omuz_vur' else m); S.collection.objects.link(z); z.rotation_euler=(0,0,math.pi); z.location=(u*c,u*si-es/2,0); ek.append(z)
         if esya: q=bpy.data.objects.new(f'_e{i}',esya); S.collection.objects.link(q); q.location=(u*c,u*si,0); ek.append(q)
     S.render.engine='CYCLES'; S.cycles.samples=orn; S.cycles.use_denoising=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.render.resolution_x,S.render.resolution_y=w,h
     if not S.world or S.world.name!='_W':
@@ -529,7 +722,7 @@ def serit(a,o,ad,s,yol,kare=6,aci=28,w=1500,h=530,orn=8,esya=None):
     k=S.camera; k.data.ortho_scale=kare*ar; H=kare*ar*h/w; ge=Vector((si,-c,0)); k.location=ge*8+Vector((0,0,H/2-.12+8*math.tan(rad(6)))); k.rotation_euler=(rad(84),0,r); S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=88; S.render.filepath=yol; bpy.ops.render.render(write_still=True)
     for q in ek:
         m=q.data; bpy.data.objects.remove(q)
-        if m.users==0: bpy.data.meshes.remove(m)
+        if m and m.users==0: bpy.data.meshes.remove(m)
     o.hide_render=False
 def ana():
     """-- [klipler] [--disa] [--onizle kisi.blend klasör [--aci d] [--kare n]] ; seçeneksiz: üret, ölç, FBX yaz."""
@@ -539,12 +732,12 @@ def ana():
         yol,klas=sec('--onizle',2); bpy.ops.wm.open_mainfile(filepath=yol); a=bpy.data.objects['Kemik']; o=bpy.data.objects['Govde']; kisi=os.path.basename(yol)[:-6]; os.makedirs(klas,exist_ok=True); jj={k:np.array(a.data.bones[k].head_local) for k in B}; oran=float(np.linalg.norm(jj['Kalca'])/np.linalg.norm(J['Kalca']))
         for ad in kl:
             s=uret(ad); yaz(a,'_'+ad,s,oran); m=olcum(ad,s,jj,oran); g=girinti(a,o,s,max(1,len(s)//24)); print('OLCUM',kisi,ad,m,g,flush=True)
-            aci=float(sec('--aci')[0]) if '--aci' in ar else (72 if ad in('yuru','kos','tasi','otur','otur_cay','direksiyon','el_op','zar_at') else 28)
+            aci=float(sec('--aci')[0]) if '--aci' in ar else (72 if ad in('yuru','kos','tasi','direksiyon','el_op','zar_at','selam') or ad in ESI else 45 if ad[:4]=='otur' else 28)
             if '--olc' not in ar: serit(a,o,ad,s,f'{klas}/{kisi}_{ad}.jpg',int((sec('--kare') or [6])[0]),aci)
         return
     bpy.ops.wm.read_factory_settings(use_empty=True); a,o=iskelet_kur(); kot=[]
     for ad in kl:
         s=uret(ad); yaz(a,ad,s); m=olcum(ad,s); print('KLIP %-14s %3d kare %.2f sn %s'%(ad,len(s),len(s)/30,m)); 
-        if m['kayma']>3 or m['zemin']<-1 or m['dikis']>1.6 or not 25<=len(s)<=180 and ad not in('kos','tasi'): kot.append(ad)
+        if m['kayma']>3 or m['zemin']<-1 or m['dikis']>1.6 or m['enhizli']>36 or not 25<=len(s)<=180 and ad not in('kos','tasi'): kot.append(ad)
     print('DENETIM','hepsi geçti' if not kot else 'KALAN: '+' '.join(kot)); disa(a,o,KOK+'/Assets/Models/Karakter/animasyon.fbx'); print('YAZILDI',len(kl),'klip')
 if __name__=='__main__': ana()

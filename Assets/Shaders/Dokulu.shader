@@ -5,7 +5,7 @@ Shader "Almanci/Dokulu"
     {
         _BaseMap("Doku", 2D) = "white" {} _BaseColor("Renk", Color) = (1,1,1,1) _Parlak("Parlaklık", Range(0,1)) = 0 _Isima("Gece ışıması", Range(0,4)) = 0 _HepIsi("Gündüz de ışır", Range(0,1)) = 0 [NoScaleOffset] _IsimaMap("Işıma haritası", 2D) = "black" {} [Toggle(_ISIMA_HARITA)] _IsimaVar("Işıma haritası kullan", Float) = 0
         [Toggle(_ALPHATEST_ON)] _Kes("Alfa kes", Float) = 0 _Cutoff("Eşik", Range(0,1)) = .42 [Enum(UnityEngine.Rendering.CullMode)] _Cull("Yüz", Float) = 2
-        [Enum(UnityEngine.Rendering.BlendMode)] _Kaynak("Karışım kaynak", Float) = 1 [Enum(UnityEngine.Rendering.BlendMode)] _Hedef("Karışım hedef", Float) = 0 _ZYaz("Derinlik yaz", Float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)] _Kaynak("Karışım kaynak", Float) = 1 [Enum(UnityEngine.Rendering.BlendMode)] _Hedef("Karışım hedef", Float) = 0 _ZYaz("Derinlik yaz", Float) = 1 _SisPay("Sis payı (uzak manzara daha az sislenir)", Range(0,1)) = 1
     }
     SubShader
     {
@@ -13,7 +13,7 @@ Shader "Almanci/Dokulu"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap); TEXTURE2D(_IsimaMap); half _Gece;
-        CBUFFER_START(UnityPerMaterial) float4 _BaseMap_ST; half4 _BaseColor; half _Parlak, _Isima, _HepIsi, _Kes, _Cutoff, _Cull, _IsimaVar, _Kaynak, _Hedef, _ZYaz; CBUFFER_END
+        CBUFFER_START(UnityPerMaterial) float4 _BaseMap_ST; half4 _BaseColor; half _Parlak, _Isima, _HepIsi, _Kes, _Cutoff, _Cull, _IsimaVar, _Kaynak, _Hedef, _ZYaz, _SisPay; CBUFFER_END
         struct A { float4 p : POSITION; float3 n : NORMAL; float2 uv : TEXCOORD0; half4 c : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
         ENDHLSL
         Pass
@@ -53,7 +53,7 @@ Shader "Almanci/Dokulu"
                 #else
                 half3 ia = t.rgb * i.c.rgb;
                 #endif
-                half3 r = al * isik + par + ia * (_Isima * max(_Gece, _HepIsi)); return half4(MixFog(r, i.c.a), t.a * _BaseColor.a);
+                half3 r = al * isik + par + ia * (_Isima * max(_Gece, _HepIsi)); return half4(MixFog(r, lerp(1, i.c.a, _SisPay)), t.a * _BaseColor.a);
             }
             ENDHLSL
         }

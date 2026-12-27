@@ -6,6 +6,7 @@ import bpy, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from esy_kit import *
 import numpy as np
+KAY.update(json.load(open(os.path.dirname(os.path.abspath(__file__))+'/esy_soz.json')))            # kız isteme eşyaları: mekan_doku.py soz
 cs = lambda a, r=1.: (r*math.cos(math.radians(a)), r*math.sin(math.radians(a)))
 ESYA = {}
 def esya(ad=None, **ay):
@@ -554,6 +555,80 @@ def e_koni(): m = M(84); m.pah((.38, .38, .032), (0, 0, 0), 'pl_siyah', r=.012);
 @esya(kir=.3)
 def e_tabela_bos(): m = M(85); m.boru([(0, 0, 0), (0, 0, 2.36)], .030, 'galvaniz', 7); m.torna([(.13, 0), (.12, .05), (.04, .08)], 'beton', n=9, kapali=False); m.kutu((.94, .035, .54), (0, -.045, 1.72), 'boya_koyu'); m.pano(.88, .48, (0, -.0635, 1.99), 'boya_beyaz'); [m.kutu((.10, .03, .03), (0, -.02, z), 'galvaniz') for z in (1.82, 2.12)]; return m
 
+# ------------------------------------------------------------------ kız isteme (doku: esy_soz)
+def fincan(m, x, y, z, rz=0, n=14, k=1.):
+    """Türk kahvesi fincanı, tabağı ve köpüğü."""
+    with m.yerde((x, y, z), (0, 0, rz), k):
+        m.torna([(0, .004), (.030, .004), (.056, .011), (.059, .0135)], '@sz_f_tabak', n=n+2, kapali=False); m.torna([(.058, .0135), (.032, .0), (0, .0)], 'sz_porselen', n=max(8, n-2), kapali=False)
+        m.torna([(.019, .005), (.0215, .009), (.0285, .022), (.0325, .040), (.0355, .058)], '*sz_fincan', n=n, kapali=False); m.torna([(.0355, .058), (.0335, .0585), (.0315, .051)], 'sz_porselen', n=n, kapali=False); m.torna([(.0318, .051), (0, .0515)], '@sz_kahve', n=n, kapali=False)
+        m.boru([(.031, 0, .049), (.047, 0, .052), (.054, 0, .040), (.045, 0, .027), (.029, 0, .024)], .0034, 'sz_porselen', 5, uc=False)
+def su_bardagi(m, x, y, z, n=10): m.torna([(.022, 0), (.024, .004), (.0285, .088)], '*sz_su', (x, y, z), n, kapali=False); m.torna([(.0285, .088), (.026, .076), (0, .076)], 'sz_su', (x, y, z), n, kapali=False)
+def gumus_tepsi(m, a, b, n=26):
+    """Oval gümüş tepsi: kabartmalı taban, kalkık kenar, iki kulp."""
+    m.torna([(0, .005), (.80, .005), (.93, .012), (1, .030)], '@sz_gumus_tepsi', n=n, olc=(a, b), kapali=False); m.torna([(1.02, .031), (.94, .006), (.8, 0), (0, 0)], 'sz_gumus', n=n, olc=(a, b), kapali=False); m.torna([(1, .030), (1.01, .034), (1.02, .031)], 'sz_gumus', n=n, olc=(a, b), kapali=False)
+    for s in (-1, 1): m.boru([(s*a*.97, -.062, .028), (s*(a+.022), -.056, .050), (s*(a+.034), 0, .056), (s*(a+.022), .056, .050), (s*a*.97, .062, .028)], [.006, .005, .0065, .005, .006], 'sz_gumus', 6)
+def fiyonk(m, yer, k=1., rot=None, dok='sz_kurdele'):
+    """Kurdele fiyonk: iki halka, iki kuyruk, düğüm."""
+    with m.yerde(yer, rot, k):
+        for s in (-1, 1):
+            H = [[(s*x, y, z+dz) for x, z in ((.0, .004), (.020, .020), (.042, .020), (.050, .008), (.040, .001), (.018, .001), (.0, .003))] for y, dz in ((-.010, 0), (.010, .002))]; m.orgu(H if s < 0 else H[::-1], dok, cift=1)
+            H = [[(s*(x+dx), y+dy, z) for x, y, z in ((.004, -.004, .004), (.018, -.028, .006), (.030, -.056, .002))] for dx, dy in ((-.007, -.004), (.009, .004))]; m.orgu(H if s > 0 else H[::-1], dok, cift=1)
+        m.kure((.009, .010, .008), (0, 0, .007), dok, 7, 4)
+@esya()
+def e_fincan(): m = M(90); fincan(m, 0, 0, 0, 0, 16, 1.12); return m
+@esya()
+def e_kahve_tepsi():
+    """Dört fincan, iki bardak su, lokum. Elif'in elindeki tepsi."""
+    m = M(91); gumus_tepsi(m, .235, .160)
+    for x, y, r in ((-.135, -.062, -35), (-.012, -.082, -70), (.118, -.062, -20), (-.145, .062, 40)): fincan(m, x, y, .0055, r, 12)
+    su_bardagi(m, -.045, .062, .0055); su_bardagi(m, .022, .085, .0055)
+    m.torna([(0, .004), (.03, .004), (.048, .012)], '@sz_f_tabak', (.118, .058, .0055), 14, kapali=False); m.torna([(.048, .012), (.03, 0)], 'sz_porselen', (.118, .058, .0055), 12, kapali=False)
+    for i in range(6): a = i*60; m.kutu((.017, .017, .014), (.118+(.024*math.cos(math.radians(a)) if i else 0), .058+(.024*math.sin(math.radians(a)) if i else 0), .011), ('sz_gul_p', 'sz_bez')[i % 2], rot=(0, 0, a+15), at='-z')
+    return m
+@esya()
+def e_soz_tepsi():
+    """Söz tepsisi: kadife yastıkta kırmızı kurdeleyle bağlı iki yüzük, yanında makas."""
+    m = M(92); gumus_tepsi(m, .205, .150)
+    n = 8; H = [[((i/n-.5)*.256, (j/n-.5)*.168, .008+.030*(max(0, 1-(2*i/n-1)**4)*max(0, 1-(2*j/n-1)**4))**.5) for i in range(n+1)] for j in range(n+1)]; m.orgu(H, 'sz_kadife')
+    m.boru([H[0][i] for i in range(n+1)]+[H[j][n] for j in range(1, n+1)]+[H[n][i] for i in range(n-1, -1, -1)]+[H[j][0] for j in range(n-1, 0, -1)], .0042, 'sz_altin', 5, kapali=True); [m.kure(.010, (s*.128, t*.084, .012), 'sz_altin', 6, 4) for s in (-1, 1) for t in (-1, 1)]
+    zz = .0385
+    for s in (-1, 1): m.torna([(.0205, 0), (.0225, .0), (.0232, .005), (.0225, .010), (.0205, .010)], 'sz_altin', (s*.075, .036, zz+.013), 20, rot=(40, 0, s*12), kapali=False); m.torna([(.0205, .010), (.0198, .005), (.0205, 0)], 'sz_altin', (s*.075, .036, zz+.013), 20, rot=(40, 0, s*12), kapali=False)
+    P = [(-.064, .036, zz+.018), (-.050, .024, zz+.010), (-.028, .010, zz+.002), (0, .012, zz+.003), (.028, .010, zz+.002), (.050, .024, zz+.010), (.064, .036, zz+.018)]; m.orgu([[(x, y-.0055, z) for x, y, z in P], [(x, y+.0055, z+.002) for x, y, z in P]], 'sz_kurdele', cift=1); fiyonk(m, (0, .012, zz+.002), .95)
+    with m.yerde((.0, -.040, zz-.001), (0, 0, 9)):                                                    # makas: x boyunca, hafif açık
+        for s in (-1, 1):
+            r = 7*s; q = lambda x, y: (x*math.cos(math.radians(r))-y*math.sin(math.radians(r)), x*math.sin(math.radians(r))+y*math.cos(math.radians(r)))
+            m.orgu([[(*q(x, y0*s), .005+.0022*(s > 0)) for x, y0, y1 in ((-.006, -.0045, .0055), (.03, -.0045, .0055), (.078, -.0008, .0010))], [(*q(x, y1*s), .005+.0022*(s > 0)) for x, y0, y1 in ((-.006, -.0045, .0055), (.03, -.0045, .0055), (.078, -.0008, .0010))]][::s], 'sz_gumus', cift=1)
+            m.boru([(*q(-.004, 0), .006), (*q(-.020, .004*-s), .006), (*q(-.030, .009*-s), .006)], .003, 'sz_altin', 5); x, y = q(-.044, .013*-s); m.halka(.0145, .0032, (x, y, .006), 'sz_altin', 12, 5)
+        m.torna([(.0048, .004), (.0048, .010), (0, .0105)], 'sz_altin', n=8, kapali=False)
+    return m
+def gul(m, yer, rot, r, dok):
+    """Katmer gül: sarmal göbek + dışa kıvrık taç yaprakları."""
+    with m.yerde(yer, rot, r):
+        m.torna([(.46, .05), (.40, .50), (.15, .62), (0, .54)], '*'+dok, n=6, kapali=False)
+        for kat, (n, a0, R, boy, yat) in enumerate(((4, 20, .50, .95, .14), (5, 0, .62, .92, .52))):
+            for i in range(n):
+                g = 360/n*i+a0; W = 2*R*math.tan(math.pi/n)*1.12; H = [[(W*(u-.5)*(1 if v else .6)*(1.0 if v < 2 else .86), -(R*.72+yat*(v/2)**1.6+(.10*(1-(2*u-1)**2) if v else 0)), -.38+boy*v/2-(.10*(2*u-1)**2 if v == 2 else 0)) for u in (0, .5, 1)] for v in ((0, 1, 2) if kat else (0, 2))]; m.orgu(H, '#'+dok, mt((0, 0, 0), (0, 0, g)))
+@esya()
+def e_cicek_buket():
+    """Kız isteme çiçeği: güller, yeşillik, desenli kâğıt, kırmızı kurdele. Tutma yeri z=.12."""
+    m = M(93); q = m.q; L = [(0, 0, 0)]+[(24, a, 1) for a in range(0, 360, 60)]+[(43, a+20, 2) for a in range(0, 360, 45)]
+    for i, (e, a, k) in enumerate(L):
+        a += q.uniform(-7, 7); e += q.uniform(-3, 3); er, ar = math.radians(e), math.radians(a); d = V((math.sin(er)*math.cos(ar), math.sin(er)*math.sin(ar), math.cos(er))); p = V((0, 0, .245))+d*(.165-.01*(k == 2)); gul(m, p, (0, e, a), .054 if k < 2 else .050, ('sz_gul_k', 'sz_gul_b', 'sz_gul_k', 'sz_gul_p')[(i*3+k) % 4])
+    for i in range(13): a = i*27.7+10; e = 47+q.uniform(-6, 5); er, ar = math.radians(e), math.radians(a); d = V((math.sin(er)*math.cos(ar), math.sin(er)*math.sin(ar), math.cos(er))); m.kart(.055, .10, V((0, 0, .235))+d*.112, '#sz_yaprak', (-e, 0, a-90), cift=True)
+    n0 = len(m.bm.faces)
+    for kat, (R, h, t) in enumerate(((.150, .375, 0), (.172, .335, .4))):                                 # iki kat kâğıt külah, ağzı dalgalı
+        n = 16; f = lambda i, v: (lambda A, r: (r*math.cos(A), r*math.sin(A), .06+(h-.06)*v+(.030*math.sin(4*A+t) if v == 1 else 0)))(2*pi*i/n+t, .024+.008*kat+(R-.024)*v**1.15); m.orgu([[f(i, v) for i in range(n+1)] for v in (0, .5, 1)], '#sz_ambalaj', cift=1)
+    m.bm.faces.ensure_lookup_table(); m.kart_ += [m.bm.faces[i] for i in range(n0, len(m.bm.faces))]       # kâğıt kendi arka yüzünü gölgeliyordu: örtme hesabına girmez
+    n = 14; m.torna([(.050, 0), (.026, .06)], 'sz_ambalaj', n=n, kapali=False); m.torna([(.040, .001), (.024, .055)][::-1], 'sz_ambalaj', n=n, kapali=False); m.torna([(.030, .055), (.033, .066), (.034, .082)], 'sz_kurdele', n=n, kapali=False); fiyonk(m, (0, -.036, .072), 1.5, (90, 0, 0)); [m.boru([(.012*math.cos(a), .012*math.sin(a), .012), (.01*math.cos(a), .01*math.sin(a), .07)], .004, 'sz_yaprak', 4) for a in (0, 1.6, 3.1, 4.7)]; return m
+@esya()
+def e_defter():
+    """Tayfun'un düğün defteri: kim ne taktı. Kapalı, arası pusula dolu, kalemi üstünde; kapağı yukarı bakar."""
+    m = M(94); w, d, h = .150, .205, .022; m.kutu((w, d, .003), (0, 0, 0), 'sz_defter_arka'); m.kutu((w-.007, d-.008, h-.006), (.0015, 0, .003), 'sz_sayfa', at='+z -z'); m.kutu((w, d, .003), (0, 0, h-.003), 'sz_defter_arka', yuz={'+z': '#sz_defter_on'}, rot=(0, 0, 0))
+    m.boru([(-w/2, -d/2, h/2), (-w/2, d/2, h/2)], h/2, 'sz_defter_arka', 8)
+    for x, y, z, r in ((.052, .075, .009, 6), (.056, .02, .013, -9), (.05, -.045, .007, 4)): m.kutu((.075, .05, .0006), (x, y, z), 'sz_porselen', yuz={'+z': '#sz_pusula'}, rot=(0, 0, r))
+    m.orgu([[(.028, -d/2-.026, .011), (.028, -d/2, .012), (.028, -d/2+.02, .012)], [(.038, -d/2-.030, .011), (.038, -d/2, .012), (.038, -d/2+.02, .012)]], 'sz_kurdele', cift=1)
+    m.boru([(-.052, -.085, h+.0045), (-.046, .045, h+.0045)], .0042, 'sz_altin', 7); m.boru([(-.0523, -.092, h+.0045), (-.052, -.085, h+.0045)], [.0012, .0038], 'sz_siyah', 7); m.kutu((.0025, .034, .0018), (-.0468, .022, h+.0082), 'sz_gumus', rot=(0, 0, -2.6)); return m
+
 # ------------------------------------------------------------------ üretim / önizleme
 def yap(ad):
     f, ay = ESYA[ad]; r = f(); return r if isinstance(r, list) else [r.nesne(ad, **ay)]
@@ -582,7 +657,7 @@ SAYFA = dict(
     raf1=[['cay_bardagi', 'cay_tepsisi', 'demlik', 'tavla', 'su_tasi', 'simit', 'nazar'], ['cikolata_kutu', 'kahve_paket', 'krem_kutu', 'parfum', 'deterjan', 'matkap_kutu', 'oyuncak_araba', 'telefon'], ['altin_kese', 'zurna', 'davul', 'salca_kovasi', 'tursu_bidon', 'poset', 'koli', 'bavul']],
     orta=[['kahve_masa', 'okey_masasi', 'kahve_sandalye', 'tabure', 'plastik_sandalye', 'sandalye_dugun', 'dugun_masa'], ['saksi', 'saksi_kil', 'cali', 'klima', 'canak_anten', 'plastik_kasa', 'cop_poseti', 'cop_konteyner'], ['el_arabasi', 'demir_filiz', 'tugla_yigini', 'cimento_torba', 'koni', 'bank', 'bariyer']],
     buyuk=[['simit_arabasi', 'buzdolabi_dondurma', 'meyve_tezgahi', 'guneslik_masa', 'tabela_bos', 'trafik_isigi'], ['kayik', 'balikci_olta', 'durak', 'gumruk_kulube'], ['sahne', 'tente', 'camasir_ipi', 'bayrak_ip']],
-    uzun=[['agac_cinar', 'agac_servi', 'sokak_lambasi', 'elektrik_diregi']], hayvan=[['kedi', 'guvercin', 'marti', 'kopek']])
+    uzun=[['agac_cinar', 'agac_servi', 'sokak_lambasi', 'elektrik_diregi']], soz=[['fincan', 'kahve_tepsi', 'soz_tepsi', 'cicek_buket', 'defter']], hayvan=[['kedi', 'guvercin', 'marti', 'kopek']])
 def onizle(kls, sec):
     os.makedirs(kls, exist_ok=True)
     for s in sec or list(SAYFA)+['kahve', 'bufe']:

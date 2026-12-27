@@ -50,6 +50,7 @@ public static class Kurucu
             bool isik = ad.EndsWith("_isik"), ic = ad.StartsWith("ic_"); var m = Yuzey(ad switch { "tabela_atlas" => "Tabela", _ => ad }, p, ad.EndsWith("_boya") ? .75f : ad.EndsWith("_cam") ? .9f : 0, isik ? ic ? 1.1f : 1.5f : ad == "tabela_atlas" ? .8f : 0, kes, kes); if (isik && ic) m.SetFloat("_HepIsi", 1);
             if (ad == "arc_cam") { m.SetFloat("_Kaynak", (float)BlendMode.SrcAlpha); m.SetFloat("_Hedef", (float)BlendMode.OneMinusSrcAlpha); m.SetFloat("_ZYaz", 0); m.renderQueue = 3000; m.SetShaderPassEnabled("ShadowCaster", false); m.SetShaderPassEnabled("DepthOnly", false); }
             var im = AssetDatabase.LoadAssetAtPath<Texture>(p[..^4] + "_isima.png"); if (im) { m.SetTexture("_IsimaMap", im); m.SetFloat("_IsimaVar", 1); m.EnableKeyword("_ISIMA_HARITA"); m.SetFloat("_Isima", 1.6f); }
+            m.SetFloat("_SisPay", ad.StartsWith("seh_ufuk") || ad == "seh_kopru_isik" ? .6f : 1);
         }
         Mal("Su", "Almanci/Su"); Mal("Gok", "Almanci/Gok"); AssetDatabase.SaveAssets();
     }
@@ -70,14 +71,14 @@ public static class Kurucu
     {
         AssetDatabase.DeleteAsset(DENET); var c = AnimatorController.CreateAnimatorControllerAtPath(DENET); var sm = c.layers[0].stateMachine; int n = 0;
         foreach (var a in AssetDatabase.LoadAllAssetsAtPath("Assets/Models/Karakter/animasyon.fbx").OfType<AnimationClip>().Where(x => !x.name.StartsWith("__"))) { var s = sm.AddState(a.name, new Vector3(260 * (n / 12), 50 * (n % 12))); s.motion = a; s.writeDefaultValues = false; if (a.name == "idle") sm.defaultState = s; n++; }
-        AssetDatabase.SaveAssets(); Debug.Log($"Animasyon: {n} hareket"); if (n < 22) Debug.LogError("Eksik animasyon var");
+        AssetDatabase.SaveAssets(); Debug.Log($"Animasyon: {n} hareket"); if (n < 41) Debug.LogError("Eksik animasyon var");
     }
     static void Karakterler()
     {
         var c = AssetDatabase.LoadAssetAtPath<AnimatorController>(DENET); var an = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Karakter/animasyon.fbx"); Transform Bul(Transform t, string ad) => t.GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name == ad); var ak = Bul(an.transform, "Kalca").localPosition;
         foreach (var p in Directory.GetFiles("Assets/Models/Karakter", "*.fbx")) { string id = Path.GetFileNameWithoutExtension(p); if (id == "animasyon") continue; var g = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(p)); PrefabUtility.UnpackPrefabInstance(g, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction); g.name = id; var a = g.GetComponent<Animator>() ?? g.AddComponent<Animator>(); if (!a) a = g.AddComponent<Animator>(); a.runtimeAnimatorController = c; a.applyRootMotion = false; a.cullingMode = AnimatorCullingMode.CullUpdateTransforms; foreach (var r in g.GetComponentsInChildren<SkinnedMeshRenderer>()) { r.sharedMaterials = r.sharedMaterials.Select(m => AssetDatabase.LoadAssetAtPath<Material>($"{M}k_{id}{(m && m.name.StartsWith("InsanSac") ? "_sac" : "")}.mat")).ToArray(); r.quality = SkinQuality.Bone2; r.updateWhenOffscreen = false; r.skinnedMotionVectors = false; var b = r.localBounds; b.Expand(b.size.magnitude * .35f); r.localBounds = b; } var k = g.AddComponent<Karakter>(); k.AnimKalca = ak; foreach (var t in g.GetComponentsInChildren<Transform>()) t.gameObject.layer = 10; PrefabUtility.SaveAsPrefabAsset(g, $"Assets/Resources/Karakter/{id}.prefab"); Object.DestroyImmediate(g); }
     }
-    static readonly HashSet<string> carpanEsya = new() { "agac_cinar", "agac_servi", "elektrik_diregi", "sokak_lambasi", "trafik_isigi", "cop_konteyner", "bank", "durak", "meyve_tezgahi", "simit_arabasi", "tostci_bufe", "kahve_masa", "guneslik_masa", "okey_masasi", "buzdolabi_dondurma", "tugla_yigini", "el_arabasi", "saksi" };
+    static readonly HashSet<string> carpanEsya = new() { "agac_cinar", "agac_servi", "elektrik_diregi", "sokak_lambasi", "trafik_isigi", "cop_konteyner", "bank", "durak", "meyve_tezgahi", "simit_arabasi", "tostci_bufe", "kahve_masa", "guneslik_masa", "okey_masasi", "buzdolabi_dondurma", "tugla_yigini", "el_arabasi", "saksi", "agac_cam", "agac_erguvan", "cesme", "cicekci", "masa_kahve", "masa_cay", "kapi_onu", "piknik_masa", "salincak", "kaydirak", "spor_aleti", "tarh" };
     static void Nesneler()
     {
         foreach (var kl in new[] { "Arac", "Esya" }) foreach (var p in Directory.GetFiles("Assets/Models/" + kl, "*.fbx"))
@@ -169,7 +170,7 @@ public static class Kurucu
 /// <summary>Model, ses ve arayüz görsellerinin içe aktarma ayarları.</summary>
 public class Ithalat : AssetPostprocessor
 {
-    static readonly HashSet<string> dongu = new() { "idle", "yuru", "kos", "otur", "otur_cay", "konus1", "konus2", "konus_heyecan", "telefon", "el_salla", "halay", "tasi", "yaslan", "direksiyon", "alkis", "gul", "hava_at", "dinle", "anlat_buyuk", "kol_bagla", "cay_tasi", "otur_konus", "otur_konus2", "otur_gul", "otur_dinle" };
+    static readonly HashSet<string> dongu = new() { "idle", "yuru", "kos", "otur", "otur_cay", "konus1", "konus2", "konus_heyecan", "telefon", "el_salla", "halay", "tasi", "yaslan", "direksiyon", "alkis", "gul", "hava_at", "dinle", "anlat_buyuk", "kol_bagla", "cay_tasi", "otur_konus", "otur_konus2", "otur_gul", "otur_dinle", "parmak_salla", "sevin", "otur_kahve" };
     void OnPreprocessModel()
     {
         if (!assetPath.StartsWith("Assets/Models")) return; var m = (ModelImporter)assetImporter; bool kar = assetPath.Contains("/Karakter/"), an = assetPath.EndsWith("animasyon.fbx"); m.importCameras = m.importLights = m.importVisibility = m.importBlendShapes = false; m.meshCompression = ModelImporterMeshCompression.Low; m.isReadable = false; m.importNormals = ModelImporterNormals.Import; m.importTangents = ModelImporterTangents.None; m.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription; m.materialLocation = ModelImporterMaterialLocation.InPrefab;

@@ -5,7 +5,7 @@ import mahalle_plan as mp
 from mahalle_yerles import Yer, JY
 from shapely.geometry import Point, LineString, Polygon
 GER='giris_araba hala_park hala_kapi kahvehane_kapi kahvehane_park doviz_kapi bakkal_kapi berber_kapi emlakci_kapi lokanta_kapi kuyumcu_kapi oto_yikama dugun_kapi insaat iskele cay_bahcesi taksi_duragi meydan balkon_mujgan otel_kapi'.split()+['%s_%d'%(a,i) for a,n in(('turist',4),('koli',6),('simit',3),('park',6)) for i in range(1,n+1)]+['bufe_yeri']
-HAVA={'klima','canak_anten','camasir_ipi','saksi','kahve_sandalye','kayik'}   # duvar/balkon/su eşyası: zemine oturması beklenmez
+HAVA={'klima','canak_anten','camasir_ipi','camasir_balkon','saksi','saksi_kil','kahve_sandalye','kayik'}   # duvar/balkon/su eşyası: zemine oturması beklenmez
 P=mp.yukle(); Z=Yer(P); J=json.load(open(JY)); hata=[]; uyari=[]
 def den(k,*a): 
     if not k: hata.append(' '.join(map(str,a)))
