@@ -419,7 +419,7 @@ class Insan:
         C=[v.co+NO[i]*float(D[i]+pay) for i,v in enumerate(bm.verts)]
         for _ in range(3 if ad=='kelsac' else 9): C=[c.lerp(sum((C[j] for j in K[i]),V3(0,0,0))/len(K[i]),.45) if K[i] and not bm.verts[i].is_boundary else c for i,c in enumerate(C)]
         for v,c in zip(bm.verts,C): v.co=c
-        bm.to_mesh(o.data); bm.free(); s.par[ad]=o; P,N,M=konum(o,doku); a=np.ones((doku,doku,4),np.float32); a[...,:3]=np.clip((renk if callable(renk) else duz(renk))(P,N)*(.95+.1*gurultu(P,40,4))[...,None],0,1); s.im[ad]=yaz(s.id+'_'+ad,a)
+        bm.to_mesh(o.data); bm.free(); s.par[ad]=o; P,N,M=konum(o,doku); a=np.ones((doku,doku,4),np.float32); a[...,:3]=np.clip((renk if callable(renk) else duz(renk))(P,N)*(.95+.1*gurultu(P,40,4))[...,None],0,1); a[~M,:3]=np.median(a[M][:,:3],0) if M.any() else 1; s.im[ad]=yaz(s.id+'_'+ad,a)
         if kalin: s.kalin=getattr(s,'kalin',[])+[ad]
         return o
     def e_yelek(s,renk='#5b4a3c',alt=.525,vy=.20,acik=-.001,kal=.010,ad='yelek',kol=0.,yaka=.078,dugme='#2a221c',bant=None,yumus=8):
@@ -686,7 +686,7 @@ class Insan:
         alf=pis('EMIT',1)[...,0]
         for m in me.materials: nt=m.node_tree; e=next(n for n in nt.nodes if n.type=='EMISSION'); q=nt.nodes.new('ShaderNodeAttribute'); q.attribute_name='parlak'; nt.links.new(q.outputs[2],e.inputs[0])
         prl=pis('EMIT',1)[...,:1]
-        S.world=S.world or bpy.data.worlds.new('W'); S.world.light_settings.distance=.16; ao=pis('AO',24,N//2)[...,0]; ao=np.repeat(np.repeat(ao,2,0),2,1); b=np.pad(ao,2,'edge'); ao=sum(b[i:i+N,j:j+N] for i in range(5) for j in range(5))/25; tb=s.t.get('ao_taban',.42); ao=(tb+(1-tb)*np.clip(ao*1.12,0,1))[...,None]; ao=ao+(1-ao)*prl*.85
+        S.world=S.world or bpy.data.worlds.new('W'); S.world.light_settings.distance=.16; ao=pis('AO',24,N//2)[...,0]; ao=np.repeat(np.repeat(ao,2,0),2,1); b=np.pad(ao,2,'edge'); ao=sum(b[i:i+N,j:j+N] for i in range(5) for j in range(5))/25; ao=(.42+.58*np.clip(ao*1.12,0,1))[...,None]; ao=ao+(1-ao)*prl*.85
         a=np.ones((N,N,4),np.float32); sic=np.array([1.0,.93,.88]); a[...,:3]=np.clip(ren[...,:3]*(ao+(1-ao)*(1-ao)*.25*sic),0,1); a[...,3]=alf; s.doku=yaz(s.id,a)
         sa=np.empty(len(me.polygons),np.int32); me.attributes['sac'].data.foreach_get('value',sa); me.uv_layers.remove(me.uv_layers['UV']); [me.attributes.remove(me.attributes[k]) for k in('sac','olcek','parlak')]; me.materials.clear()
         for ad in('Insan','InsanSac'):
