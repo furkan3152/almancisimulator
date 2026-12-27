@@ -11,7 +11,7 @@ public class Arayuz : MonoBehaviour
 {
     public static Arayuz I; public RectTransform Kok, Mini; Canvas kanvas;
     CanvasGroup hud, konusma, bildirim, karartma; RectTransform menu, duraklat, panel, yayaKontrol, arabaKontrol, hedefOk, secimKok, ucusKok, gunKarti; Button etki, konusAtla; Text etkiYazi, konusAd, konusUlke, konusMetin, konusAlt, bilB, bilM, gorevB, gorevM, euroT, tlT, saatT, hedefT, hizT, isT;
-    Image havaD, foyaD, tokD, enD, isD, hedefIkon; RawImage mini; RectTransform miniOk, miniHedef; float altYaziBitis, bilBitis, hudH = 0; Vector3? hedef; float hudT; public bool PanelAcik => panel.gameObject.activeSelf; Action panelKapandi; bool atla; float gosHava, gosFoya; Texture haritaDoku; Vector4 haritaAlan;
+    Image havaD, foyaD, tokD, enD, isD, hedefIkon; RawImage mini; RectTransform miniOk, miniHedef; float altYaziBitis, bilBitis, hudH = 0; Vector3? hedef; float hudT; public bool PanelAcik => panel.gameObject.activeSelf; public bool Karanlik => karartma.blocksRaycasts; int sonM = -1; Action panelKapandi; bool atla; float gosHava, gosFoya; Texture haritaDoku; Vector4 haritaAlan;
     static readonly Vector2 SU = new(0, 1), SA = new(0, 0), GU = new(1, 1), GA = new(1, 0), O = new(.5f, .5f), OU = new(.5f, 1), OA = new(.5f, 0);
 
     void Awake()
@@ -45,7 +45,7 @@ public class Arayuz : MonoBehaviour
         saatT = UI.YazKutu(h, "", 27, Renk.Krem, GU, GU, new Vector2(-256, -132), new Vector2(226, 36), TextAnchor.MiddleRight, true, true);
         IkonDugme(h, "ikon_duraklat", GU, new Vector2(-556, -72), 84, () => Oyun.I.Duraklat(true)); IkonDugme(h, "ikon_telefon", GU, new Vector2(-660, -72), 84, TelefonAc);
         // Görev şeridi (plaka)
-        var g = UI.Kutu("Gorev", h, SU, SU, new Vector2(56, -164), new Vector2(500, 104)); UI.Boya(g, new Color(1, .98f, .93f, .95f), "kutu_kucuk"); var s = UI.Kutu("Serit", g, Vector2.zero, new Vector2(0, .5f), Vector2.zero, Vector2.zero); s.anchorMax = new Vector2(0, 1); s.sizeDelta = new Vector2(40, -8); s.anchoredPosition = new Vector2(4, 0); UI.Boya(s, new Color(.1f, .27f, .68f), "kutu_kucuk"); UI.Yaz(s, "D", 26, Color.white, TextAnchor.LowerCenter, true);
+        var g = UI.Kutu("Gorev", h, SU, SU, new Vector2(56, -164), new Vector2(500, 126)); UI.Boya(g, new Color(1, .98f, .93f, .95f), "kutu_kucuk"); var s = UI.Kutu("Serit", g, Vector2.zero, new Vector2(0, .5f), Vector2.zero, Vector2.zero); s.anchorMax = new Vector2(0, 1); s.sizeDelta = new Vector2(40, -8); s.anchoredPosition = new Vector2(4, 0); UI.Boya(s, new Color(.1f, .27f, .68f), "kutu_kucuk"); UI.Yaz(s, "D", 26, Color.white, TextAnchor.LowerCenter, true);
         gorevB = UI.YazKutu(g, "", 30, Renk.Lacivert, new Vector2(0, 1), new Vector2(0, 1), new Vector2(58, -8), new Vector2(430, 38), TextAnchor.MiddleLeft, true); gorevM = UI.YazKutu(g, "", 24, new Color(.25f, .3f, .42f), new Vector2(0, 1), new Vector2(0, 1), new Vector2(58, -44), new Vector2(430, 54), TextAnchor.UpperLeft); gorevKutu = g;
         // İş sayacı
         var iz = UI.Kutu("Is", h, OU, OU, new Vector2(0, -28), new Vector2(460, 64)); UI.Boya(iz, new Color(.07f, .1f, .22f, .85f)); var idr = UI.Dolu("D", iz, 6, 6, 6, 6); isD = UI.Boya(idr, new Color(.95f, .5f, .2f, .9f)); isD.type = Image.Type.Filled; isD.fillMethod = Image.FillMethod.Horizontal; isT = UI.Yaz(iz, "", 28, Color.white, TextAnchor.MiddleCenter, true, true); isKutu = iz; iz.gameObject.SetActive(false);
@@ -56,7 +56,7 @@ public class Arayuz : MonoBehaviour
         arabaKontrol = UI.Dolu("Araba", h); JoystickKur(arabaKontrol); IkonBasili(arabaKontrol, "ikon_gaz", GA, new Vector2(-140, 210), 176, v => Girdi.Gaz = v); IkonBasili(arabaKontrol, "ikon_fren", GA, new Vector2(-330, 140), 146, v => Girdi.Fren = v); IkonDugme(arabaKontrol, "ikon_korna", GA, new Vector2(-330, 310), 110, () => { Oyun.I.Araba.Korna(); }); IkonDugme(arabaKontrol, "ikon_kapi", GA, new Vector2(-140, 396), 110, () => { if (Mathf.Abs(Oyun.I.Araba.Hiz) < 2) Oyun.I.Oyuncu.ArabadanIn(); else Ucus("Önce dur", Renk.Kirmizi); });
         hizT = UI.YazKutu(arabaKontrol, "", 40, Color.white, OA, OA, new Vector2(0, 26), new Vector2(300, 50), TextAnchor.MiddleCenter, true, true); arabaKontrol.gameObject.SetActive(false);
         var e = UI.Kutu("Etkilesim", h, GA, GA, new Vector2(-250, 262), new Vector2(400, 96)); etki = UI.Dugme(e, Renk.Altin, Girdi.EtkilesimBas); etkiYazi = UI.Yaz(e, "", 34, Renk.Lacivert, TextAnchor.MiddleCenter, true); etkiYazi.rectTransform.offsetMin = new Vector2(20, 0); etkiYazi.rectTransform.offsetMax = new Vector2(-20, 0); etkiYazi.resizeTextForBestFit = true; etkiYazi.resizeTextMinSize = 20; etkiYazi.resizeTextMaxSize = 34; e.gameObject.SetActive(false);
-        hedefOk = UI.Kutu("Hedef", h, Vector2.zero, O, Vector2.zero, new Vector2(64, 64)); hedefIkon = UI.Boya(hedefOk, Renk.Altin, "ikon_hedef"); hedefT = UI.YazKutu(hedefOk, "", 25, Color.white, OA, OU, new Vector2(0, -2), new Vector2(160, 32), TextAnchor.MiddleCenter, true, true); hedefOk.gameObject.SetActive(false);
+        hedefOk = UI.Kutu("Hedef", h, Vector2.zero, O, Vector2.zero, new Vector2(64, 64)); hedefIkon = UI.Boya(hedefOk, Renk.Altin, "ikon_hedef"); hedefT = UI.YazKutu(hedefOk, "", 25, Color.white, OA, OU, new Vector2(0, -2), new Vector2(160, 32), TextAnchor.MiddleCenter, true, true); hedefOk.gameObject.AddComponent<Canvas>(); hedefOk.gameObject.SetActive(false); // her karede oynar: ayrı Canvas, bütün arayüz yeniden toplanmasın
     }
     RectTransform gorevKutu, isKutu;
     void JoystickKur(RectTransform ust)
@@ -83,6 +83,7 @@ public class Arayuz : MonoBehaviour
     {
         if (Screen.safeArea != sonAlan) { sonAlan = Screen.safeArea; GuvenliAlan(); }
         float dt = Time.unscaledDeltaTime; hud.alpha = Mathf.MoveTowards(hud.alpha, hudH, dt * 5); if (konusma.alpha > 0 && Time.unscaledTime > altYaziBitis && !sohbette) konusma.alpha = Mathf.MoveTowards(konusma.alpha, 0, dt * 4);
+        if (Time.unscaledTime < bilBitis && !(Oyun.I.Durumu is OyunDurumu.Oynuyor or OyunDurumu.Menu)) bilBitis += dt; // gizliyken süresi işlemesin
         bildirim.alpha = Mathf.MoveTowards(bildirim.alpha, Time.unscaledTime < bilBitis && Oyun.I.Durumu is OyunDurumu.Oynuyor or OyunDurumu.Menu && Time.unscaledTime < bilBitis ? 1 : 0, dt * 4); if (hud.alpha <= 0) return;
         var d = Oyun.I.D; gosHava = Mathf.Lerp(gosHava, d.hava, dt * 4); gosFoya = Mathf.Lerp(gosFoya, d.foya, dt * 4); havaD.fillAmount = gosHava / 100; foyaD.fillAmount = gosFoya / 100; foyaD.color = d.foya > 75 ? Color.Lerp(Renk.Kirmizi, Color.white, Mathf.PingPong(Time.unscaledTime * 2, .5f)) : Renk.Kirmizi;
         bool ar = Oyun.I.Araba.Iceride; if (arabaKontrol.gameObject.activeSelf != ar) { arabaKontrol.gameObject.SetActive(ar); yayaKontrol.gameObject.SetActive(!ar); ((RectTransform)etki.transform).anchoredPosition = new Vector2(ar ? -440 : -250, 262); }
@@ -95,8 +96,8 @@ public class Arayuz : MonoBehaviour
     void HedefGuncelle()
     {
         bool v = hedef.HasValue && Oyun.I.Durumu == OyunDurumu.Oynuyor; float m = v ? Vector3.Distance(hedef.Value, Oyun.I.Oyuncu.transform.position) : 0; v &= m > 2.5f; if (hedefOk.gameObject.activeSelf != v) hedefOk.gameObject.SetActive(v); if (!v) return;
-        var c = Oyun.I.Kam.GetComponent<Camera>(); var s = c.WorldToViewportPoint(hedef.Value + Vector3.up * 2.3f); var o = Kok.rect; var q = new Vector2((s.x - .5f) * o.width, (s.y - .5f) * o.height); if (s.z < 0) { q = -q; if (q.sqrMagnitude < 1) q = Vector2.down; q = q.normalized * 2000; }
-        float x = o.width / 2 - 130, y = o.height / 2 - 150; float k = Mathf.Max(Mathf.Abs(q.x) / x, Mathf.Abs(q.y) / y); if (k > 1) q /= k; hedefOk.anchorMin = hedefOk.anchorMax = O; hedefOk.anchoredPosition = q + Vector2.up * Mathf.Sin(Time.unscaledTime * 4) * 6; hedefT.text = $"{m:0} m";
+        var c = Oyun.I.Kam.GetComponent<Camera>(); var s = c.WorldToScreenPoint(hedef.Value + Vector3.up * 2.3f); var o = Kok.rect; RectTransformUtility.ScreenPointToLocalPointInRectangle(Kok, s, null, out var q); if (s.z < 0) { q = -q; if (q.sqrMagnitude < 1) q = Vector2.down; q = q.normalized * 2000; }
+        float x = o.width / 2 - 130, y = o.height / 2 - 150; float k = Mathf.Max(Mathf.Abs(q.x) / x, Mathf.Abs(q.y) / y); if (k > 1) q /= k; hedefOk.anchorMin = hedefOk.anchorMax = O; hedefOk.anchoredPosition = q + Vector2.up * Mathf.Sin(Time.unscaledTime * 4) * 6; int mt = Mathf.RoundToInt(m); if (mt != sonM) { sonM = mt; hedefT.text = mt + " m"; }
     }
 
     // ================= KONUŞMA =================
@@ -110,18 +111,20 @@ public class Arayuz : MonoBehaviour
     }
     void KonusmaYaz(string ad, string m, string alt)
     {
-        bool de = ad is "Orhan" or "Melisa (kızın)" or "Frau Krüger" or "Turist"; konusUlke.text = de ? "D" : "TR"; konusSerit.color = de ? new Color(.1f, .27f, .68f) : new Color(.8f, .15f, .15f); konusAd.text = ad; konusMetin.text = m; bool var_ = !string.IsNullOrEmpty(alt); konusAlt.text = alt ?? ""; konusMetin.alignment = var_ ? TextAnchor.UpperLeft : TextAnchor.MiddleLeft; konusMetin.fontSize = m.Length > 105 ? 34 : 40; konusma.alpha = 1;
+        bool de = ad is "Orhan" or "Melisa (kızın)" or "Frau Krüger" or "Turist" or "Dilara (Köln)"; konusUlke.text = de ? "D" : "TR"; konusSerit.color = de ? new Color(.1f, .27f, .68f) : new Color(.8f, .15f, .15f); konusAd.text = ad; konusMetin.text = m; bool var_ = !string.IsNullOrEmpty(alt); konusAlt.text = alt ?? ""; konusMetin.alignment = var_ ? TextAnchor.UpperLeft : TextAnchor.MiddleLeft; konusMetin.fontSize = m.Length > 105 ? 34 : 40; ((RectTransform)konusma.transform).sizeDelta = new Vector2(1180, var_ ? 270 : 168); konusAlt.rectTransform.sizeDelta = new Vector2(1090, 92); konusma.alpha = 1;
     }
     public void AltYazi(string ad, string m, float sure) { if (sohbette) return; KonusmaYaz(ad, m, null); altYaziBitis = Time.unscaledTime + sure; }
     public void SohbetModu(bool v) { sohbette = v; konusAtla.gameObject.SetActive(v); atla = false; if (!v) { konusma.alpha = 0; UI.Temizle(secimKok); } }
     public void KonusmaGoster(string ad, string m, string alt) { atla = false; KonusmaYaz(ad, m, alt); }
     public bool AtlaAl() { bool a = atla || Input.GetKeyDown(KeyCode.Space); atla = false; return a; }
+    /// <summary>Paralı seçenek için cepte para var mı? Hiçbiri olmuyorsa ilk seçenek açık kalır, konuşma tıkanmaz.</summary>
+    static bool Yeter(Secenek x) { var d = Oyun.I.D; return (x.euro >= 0 || d.euro + d.tl / (d.kur * 1.02f) >= -x.euro) && (x.tl >= 0 || d.Odeyebilir(-x.tl)); }
     public void Secim(Secenek[] s, Action<int> sec)
     {
-        UI.Temizle(secimKok); float y = (s.Length - 1) * 58;
+        UI.Temizle(secimKok); float y = (s.Length - 1) * 58; bool hicbiri = !Array.Exists(s, Yeter);
         for (int i = 0; i < s.Length; i++)
         {
-            int j = i; var r = UI.Kutu("Secim" + i, secimKok, new Vector2(1, .5f), new Vector2(1, .5f), new Vector2(0, y - i * 116), new Vector2(700, 102)); UI.Dugme(r, Renk.Krem, () => { UI.Temizle(secimKok); sec(j); }, "kutu", "onay"); var t = UI.Yaz(r, s[i].m, 34, Renk.Lacivert, TextAnchor.MiddleLeft, true); t.rectTransform.offsetMin = new Vector2(34, 0); t.rectTransform.offsetMax = new Vector2(-110, 0); t.resizeTextForBestFit = true; t.resizeTextMaxSize = 34; t.resizeTextMinSize = 22;
+            int j = i; var r = UI.Kutu("Secim" + i, secimKok, new Vector2(1, .5f), new Vector2(1, .5f), new Vector2(0, y - i * 116), new Vector2(700, 102)); UI.Dugme(r, Renk.Krem, () => { UI.Temizle(secimKok); sec(j); }, "kutu", "onay").interactable = Yeter(s[i]) || hicbiri && i == 0; var t = UI.Yaz(r, s[i].m, 34, Renk.Lacivert, TextAnchor.MiddleLeft, true); t.rectTransform.offsetMin = new Vector2(34, 0); t.rectTransform.offsetMax = new Vector2(-110, 0); t.resizeTextForBestFit = true; t.resizeTextMaxSize = 34; t.resizeTextMinSize = 22;
             string e = s[i].euro != 0 ? $"{s[i].euro:+#;−#} €" : s[i].tl != 0 ? $"{s[i].tl:+#;−#} TL" : ""; if (e != "") UI.YazKutu(r, e, 26, s[i].euro + s[i].tl < 0 ? Renk.Kirmizi : new Color(.1f, .5f, .25f), new Vector2(1, .5f), new Vector2(1, .5f), new Vector2(-24, 0), new Vector2(150, 50), TextAnchor.MiddleRight, true); StartCoroutine(Kay(r, i * .05f));
         }
     }
@@ -144,7 +147,7 @@ public class Arayuz : MonoBehaviour
     /// <summary>Siyah ekranda kart: gün başlangıcı ve bölüm adı.</summary>
     public IEnumerator GunKarti(int gun, string m, string baslik = null)
     {
-        UI.Temizle(gunKarti); gunKarti.gameObject.SetActive(true); UI.YazKutu(gunKarti, baslik ?? $"{gun}. Gün", 110, Renk.Altin, O, O, new Vector2(0, 80), new Vector2(1600, 140), TextAnchor.MiddleCenter, true); UI.YazKutu(gunKarti, m, 40, Renk.Krem, O, O, new Vector2(0, -80), new Vector2(1300, 220)); yield return Bekle(Oyun.I.Hizli ? .2f : 2.8f); gunKarti.gameObject.SetActive(false);
+        UI.Temizle(gunKarti); gunKarti.gameObject.SetActive(true); UI.YazKutu(gunKarti, baslik ?? $"{gun}. Gün", 110, Renk.Altin, O, O, new Vector2(0, 80), new Vector2(1600, 140), TextAnchor.MiddleCenter, true); UI.YazKutu(gunKarti, m, 40, Renk.Krem, O, O, new Vector2(0, -80), new Vector2(1300, 220)); yield return Bekle(Oyun.I.Hizli ? .2f : Mathf.Max(2.8f, 1.2f + (m ?? "").Length * .06f)); gunKarti.gameObject.SetActive(false);
     }
     IEnumerator Bekle(float s) { for (float t = 0; t < s; t += Akan) { if (t > .6f && Akan > 0 && Input.GetMouseButtonDown(0)) break; yield return null; } }
 
@@ -169,7 +172,7 @@ public class Arayuz : MonoBehaviour
     {
         var d = Oyun.I.D; Liste("Telefon", $"Bugün 1 € = {d.kur:0.00} TL  ·  {(d.taksitGunu > 500 ? "Frau Krüger henüz aramadı" : $"Taksit: {Durum.Taksit} €, {Mathf.Max(0, d.taksitGunu - d.gun)} gün kaldı")}", new List<Madde> {
             new("Harita", "Nerede ne var", HaritaAc, true, "ikon_hedef"), new("Gizli işler", Isler.I.Var ? "Elindeki işi bırak" : "Kimse duymadan para kazan", Isler.I.ListeAc, Isler.I.Acik, "ikon_canta"),
-            new("Taksit öde", $"Frau Krüger bekliyor · {Durum.Taksit} €", () => { if (d.TaksitOde()) { Bildir("Taksit ödendi", "\"Vielen Dank, Herr Dönmez.\""); SesYonetici.I.Efekt("onay"); Oyun.I.FoyaEkle(-6); } else Ucus("Para yetmiyor", Renk.Kirmizi); }, d.taksitGunu < 500, "ikon_banka"), new("Arabayı çağır", "Emre getirsin · 150 TL", () => { if (Oyun.I.IcMekan == "" && !Isler.I.Var && Oyun.I.Harca(150)) StartCoroutine(Oyun.I.Gecis(() => { var g = Oyun.I.Oyuncu.transform.position; var ag = new YolAgi(Veri.Harita.yol); var n = ag.Yakin(g); Oyun.I.Araba.Isinla(ag.D[n], Quaternion.LookRotation(Vector3.ProjectOnPlane(ag.D[ag.K[n][0]] - ag.D[n], Vector3.up))); })); }, !Oyun.I.Araba.Iceride && Oyun.I.D.gorev > 1, "ikon_araba") });
+            new("Taksit öde", $"Frau Krüger bekliyor · {Durum.Taksit} €", () => { if (d.TaksitOde()) { Bildir("Taksit ödendi", "\"Vielen Dank, Herr Dönmez.\""); SesYonetici.I.Efekt("onay"); Oyun.I.FoyaEkle(-6); } else Ucus("Para yetmiyor", Renk.Kirmizi); }, d.taksitGunu < 500, "ikon_banka"), new("Arabayı çağır", "Emre getirsin · 150 TL", () => { if (Oyun.I.IcMekan == "" && !Isler.I.Var && Oyun.I.Harca(150)) StartCoroutine(Oyun.I.Gecis(() => { var g = Oyun.I.Oyuncu.transform.position; var ag = new YolAgi(Veri.Harita.yol); var n = ag.Yakin(g); Oyun.I.Araba.Isinla(ag.D[n], Quaternion.LookRotation(Vector3.ProjectOnPlane(ag.D[ag.K[n][0]] - ag.D[n], Vector3.up))); })); }, !Oyun.I.Araba.Iceride && Oyun.I.D.gorev > 1 && Oyun.I.IcMekan == "" && !Isler.I.Var, "ikon_araba") });
     }
     void HaritaAc()
     {
@@ -177,6 +180,7 @@ public class Arayuz : MonoBehaviour
         void Isaret(Vector3 p, string ad, Color c, float b) { var u = HaritaUV(p); var i = UI.Ikon(r, "daire", c, u, Vector2.zero, b); if (ad != null) UI.YazKutu(i.transform, ad, 23, Color.white, O, new Vector2(.5f, 0), new Vector2(0, b / 2), new Vector2(240, 30), TextAnchor.MiddleCenter, true, true).gameObject.AddComponent<Outline>().effectColor = Renk.Gece; }
         foreach (var (n, a) in new[] { ("hala_kapi", "Halamın evi"), ("kahvehane_kapi", "Kıraathane"), ("bakkal_kapi", "Bakkal"), ("doviz_kapi", "Döviz"), ("berber_kapi", "Berber"), ("lokanta_kapi", "Lokanta"), ("kuyumcu_kapi", "Kuyumcu"), ("oto_yikama", "Oto yıkama"), ("insaat", "Senin daire"), ("dugun_kapi", "Düğün salonu"), ("taksi_duragi", "Taksi"), ("cay_bahcesi", "Çay bahçesi"), ("otel_kapi", "Otel") }) Isaret(Veri.Nokta(n).P, a, Renk.Altin, 20);
         if (hedef.HasValue) Isaret(hedef.Value, "Hedef", Renk.Kirmizi, 32); Isaret(Oyun.I.Araba.transform.position, "Araban", Renk.Yesil, 24); var o = UI.Ikon(r, "ikon_ok", Renk.Mavi, HaritaUV(Oyun.I.Oyuncu.transform.position), Vector2.zero, 54); o.transform.localRotation = Quaternion.Euler(0, 0, -Oyun.I.Oyuncu.transform.eulerAngles.y);
+        UI.YazKutu(k, "© OpenStreetMap katkıcıları", 22, Renk.Gri, GA, GA, new Vector2(-30, 14), new Vector2(420, 30), TextAnchor.MiddleRight);
     }
 
     // ================= MENÜ =================
@@ -189,6 +193,13 @@ public class Arayuz : MonoBehaviour
         float y = 10; bool kayit = Durum.KayitVar; if (kayit) { MenuDugme("Devam et", Renk.Altin, Renk.Lacivert, ref y, () => MenudenCik(() => Oyun.I.DevamEt())); }
         MenuDugme("Hikâye", kayit ? Renk.Krem : Renk.Altin, Renk.Lacivert, ref y, () => YeniSor(kayit, true)); MenuDugme("Serbest gezinti", Renk.Krem, Renk.Lacivert, ref y, () => YeniSor(kayit, false)); MenuDugme("Ayarlar", new Color(.2f, .27f, .46f, .95f), Renk.Krem, ref y, AyarAc);
         UI.YazKutu(menu, "Bu oyundaki bütün kişi ve yerler kurgudur. Gerçek hayatta tanıdık geliyorsa, o sizin eniştenizdir.", 23, new Color(1, 1, 1, .6f), SA, SA, new Vector2(120, 26), new Vector2(1100, 34), TextAnchor.MiddleLeft);
+        UI.YaziDugme(menu, "Kaynaklar", new Color(.2f, .27f, .46f, .95f), Renk.Krem, GA, GA, new Vector2(-40, 26), new Vector2(230, 72), KaynakAc, 28);
+    }
+    /// <summary>Lisansların istediği kaynak yazısı. Ayrıntılı liste: docs/KAYNAKLAR.md</summary>
+    void KaynakAc()
+    {
+        var k = PanelAc("Kaynaklar", 1500, 900); panel.SetSiblingIndex(transform.childCount - 2);
+        UI.YazKutu(k, "Harita verisi: © OpenStreetMap katkıcıları, ODbL 1.0 (openstreetmap.org/copyright)\nKarakter ve giysi parçaları: MakeHuman / MPFB topluluğu (CC0). CC BY parçalar: Elvaerwyn (CC BY, CC BY 4.0), Mindfront (CC BY 4.0), culturalibre (CC BY), punkduck (CC BY 3.0, CC BY 4.0). Birleştirildi, sadeleştirildi, yeniden boyandı.\ncreativecommons.org/licenses/by/3.0 · creativecommons.org/licenses/by/4.0\nDokular ve bazı eşyalar: Poly Haven (CC0)\nHareketler: mocap.cs.cmu.edu, NSF EIA-0196217 desteğiyle\nYazı tipi: Baloo 2, SIL OFL 1.1", 28, Renk.Lacivert, OU, OU, new Vector2(0, -110), new Vector2(1380, 740), TextAnchor.UpperLeft);
     }
     void MenuDugme(string m, Color c, Color yc, ref float y, Action a) { UI.YaziDugme(menu, m, c, yc, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(116, y), new Vector2(480, 98), a, 44); y -= 114; }
     void YeniSor(bool kayit, bool hikaye) { if (!kayit) { MenudenCik(() => Oyun.I.YeniOyun(hikaye)); return; } Liste("Baştan mı?", "Kayıtlı oyunun üstüne yazılacak.", new List<Madde> { new("Evet, sıfırdan başla", null, () => MenudenCik(() => Oyun.I.YeniOyun(hikaye))), new("Yok, dursun", null, null) }); panel.SetSiblingIndex(menu.GetSiblingIndex() + 1); }
@@ -197,8 +208,8 @@ public class Arayuz : MonoBehaviour
     public void DuraklatmaGoster(bool v)
     {
         duraklat.gameObject.SetActive(v); if (!v) return; UI.Temizle(duraklat); var k = UI.Kutu("Kutu", duraklat, O, O, Vector2.zero, new Vector2(680, 640)); UI.Boya(k, Renk.Krem); UI.YazKutu(k, "Çay molası", 60, Renk.Lacivert, OU, OU, new Vector2(0, -28), new Vector2(600, 80), TextAnchor.MiddleCenter, true);
-        float y = -140; void B(string m, Color c, Color yc, Action a) { UI.YaziDugme(k, m, c, yc, OU, OU, new Vector2(0, y), new Vector2(540, 98), a, 40); y -= 114; }
-        B("Devam", Renk.Altin, Renk.Lacivert, () => Oyun.I.Duraklat(false)); B("Kaydet", Color.white, Renk.Lacivert, () => { Oyun.I.Kaydet(); Ucus("Kaydedildi", Renk.Yesil); }); B("Ayarlar", Color.white, Renk.Lacivert, AyarAc); B("Ana menü", Color.white, Renk.Kirmizi, () => { Oyun.I.Kaydet(); Oyun.I.MenuAc(); });
+        float y = -140; Button B(string m, Color c, Color yc, Action a) { var b = UI.YaziDugme(k, m, c, yc, OU, OU, new Vector2(0, y), new Vector2(540, 98), a, 40); y -= 114; return b; } Button kb = null;
+        B("Devam", Renk.Altin, Renk.Lacivert, () => Oyun.I.Duraklat(false)); kb = B("Kaydet", Color.white, Renk.Lacivert, () => { Oyun.I.Kaydet(); kb.GetComponentInChildren<Text>().text = "Kaydedildi"; }); B("Ayarlar", Color.white, Renk.Lacivert, AyarAc); B("Ana menü", Color.white, Renk.Kirmizi, () => { Oyun.I.Kaydet(); Oyun.I.MenuAc(); });
     }
     void AyarAc()
     {

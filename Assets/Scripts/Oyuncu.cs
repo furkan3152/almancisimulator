@@ -54,7 +54,7 @@ public class Oyuncu : MonoBehaviour
     }
     bool oturuyor;
     /// <summary>Sandalyede otururken yürüme ve yerçekimi kapanır.</summary>
-    public void Otur(bool v) { oturuyor = v; Kosuyor = false; hiz = 0; cc.enabled = !v; if (!v) K.Oynat("idle", 0); }
+    public void Otur(bool v) { if (v && !oturuyor) transform.position += Vector3.down * .05f; oturuyor = v; Kosuyor = false; hiz = 0; cc.enabled = !v; if (!v) K.Oynat("idle", 0); }
     /// <summary>Kısa süreli jest: bitene kadar bekleme animasyonu ezmez.</summary>
     public void Poz(string anim, float sure) { K.Oynat(anim); bekleT = Time.time + sure; }
 }

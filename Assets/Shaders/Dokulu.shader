@@ -39,7 +39,7 @@ Shader "Almanci/Dokulu"
                 clip(t.a - _Cutoff);
                 #endif
                 half3 al = t.rgb * _BaseColor.rgb * i.c.rgb; half3 n = normalize(i.n) * (yuz > 0 ? 1 : -1), v = GetWorldSpaceNormalizeViewDir(i.w);
-                Light g = GetMainLight(TransformWorldToShadowCoord(i.w)); half nl = dot(n, g.direction); half golge = g.shadowAttenuation * g.distanceAttenuation;
+                Light g = GetMainLight(TransformWorldToShadowCoord(i.w), i.w, half4(1, 1, 1, 1)); half nl = dot(n, g.direction); half golge = g.shadowAttenuation * g.distanceAttenuation;
                 half3 isik = g.color * (saturate(nl * .88 + .12) * golge) + SampleSH(n); half3 par = 0;
                 if (_Parlak > .01) { half s = pow(saturate(dot(n, normalize(g.direction + v))), 24 + _Parlak * 180); half fr = pow(1 - saturate(dot(n, v)), 4); par = g.color * (s * golge * _Parlak * 1.6) + lerp(unity_AmbientEquator.rgb, unity_AmbientSky.rgb, saturate(reflect(-v, n).y * 2)) * (_Parlak * (.12 + .75 * fr)); }
                 #if defined(_ADDITIONAL_LIGHTS)

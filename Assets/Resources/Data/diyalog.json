@@ -153,7 +153,7 @@
     },
     {
      "k": "saban",
-     "m": "Şimdi... geçen seneki gri değil miydi bunun?",
+     "m": "Şimdi... geçen seneki araba gri değil miydi ya?",
      "ses": "q1_karsilama_03",
      "duygu": "circling the car, pretending only mild interest",
      "anim": "konus1"
@@ -1926,9 +1926,9 @@
    "adimlar": [
     {
      "k": "bulent",
-     "m": "Taksimetre bozuk ama dert etme abi. Ben ayakkabıdan anlıyorum.",
+     "m": "Taksimetre açık abi, sen ona bakma. Baktıkça daha hızlı yazıyo.",
      "ses": "s_bulent_1_01",
-     "duygu": "cab driver, breezy, glancing down at his passenger",
+     "duygu": "cab driver, breezy, glancing at the meter",
      "anim": "konus1"
     },
     {
@@ -1956,7 +1956,7 @@
    "adimlar": [
     {
      "k": "halime",
-     "m": "Giy şu hırkayı. Otuz beş derece hava var, asıl sıcakta üşütülüyo.",
+     "m": "Giy şu hırkayı. Otuz beş derece diye aldanma, insan asıl sıcakta üşütüyo.",
      "ses": "s_halime_1_01",
      "duygu": "absolutely certain, fussing over him, bossy and warm",
      "anim": "konus1"
@@ -2323,7 +2323,7 @@
     },
     {
      "k": "cenk",
-     "m": "Yok ya. Ben dört senedir gidiyom diyom, gitmiyom. Sen gelmişim diyosun, gelmemişsin. Ödeşmişiz.",
+     "m": "Yok ya. Ben dört senedir gidiyom diyom, gidemiyom. Sen işteyim diyodun, iş yokmuş. Ödeşmişiz.",
      "ses": "s_cenk_4_03",
      "duygu": "calm dry man, patient, gentle, dry",
      "anim": "omuz_silk"
@@ -2523,25 +2523,25 @@
   },
   {
    "id": "laf_kahve_06",
-   "k": "kadir",
+   "k": "nevzat",
    "grup": "kahve",
-   "m": "Dükkânda çırak var. ...Çırak benim oğlan, o da burda.",
+   "m": "Kadir dükkânı çırağa bırakmış. ...Çırak oğlu, o da burda.",
    "ses": "laf_kahve_06",
-   "duygu": "distracted, guilty"
+   "duygu": "dry, amused"
   },
   {
    "id": "laf_kahve_07",
-   "k": "bulent",
+   "k": "rifat",
    "grup": "kahve",
-   "m": "Bugün müşteri bana yol tarif etti. İndirdim adamı.",
+   "m": "Bülent'e müşteri yol tarif etmiş. İndirmiş adamı.",
    "ses": "laf_kahve_07",
-   "duygu": "tired after traffic, stretching"
+   "duygu": "flat, wiping a glass"
   },
   {
    "id": "laf_kahve_08",
-   "k": "sercan",
+   "k": "nevzat",
    "grup": "kahve",
-   "m": "Damadı ben tıraş ettim. Bi şey anlattı ama... diyemem. Sorun ama.",
+   "m": "Sercan damadı tıraş etmiş. Bi şey duymuş da... diyemezmiş. Sorun diyo ama.",
    "ses": "laf_kahve_08",
    "duygu": "gossiping, delighted"
   },
@@ -2685,9 +2685,9 @@
    "id": "laf_orhan_ic_03",
    "k": "orhan",
    "grup": "orhan_ic",
-   "m": "Saat beş. Vardiya yok oğlum, yat. ...Yatamıyosun ki.",
+   "m": "Hâlâ beşte dikiliyosun ayağa. Vardiya yok oğlum, yatsana. ...Yatamıyosun ki.",
    "ses": "laf_orhan_ic_03",
-   "duygu": "waking up, confused, sleepy"
+   "duygu": "talking to himself, tired, half amused"
   },
   {
    "id": "laf_orhan_ic_04",

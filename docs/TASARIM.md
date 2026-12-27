@@ -44,7 +44,7 @@ asimetrik harita, girilebilen mekânlar, tekrar etmeyen sohbet, hikâye sonrası
 ## Gidemeyen: Kuzen Cenk
 Orhan'ın aynası. 33 yaşında, dört yıldır "gidiyor". Mavi evrak dosyası, kelime kartları, Berlin'e ayarlı saat, kapıda üstüne menekşe konmuş bavul.
 Komik olan umudu değil, sabrı. Orhan'dan davet yazısı ister; Orhan işsiz olduğunu söyleyemediği için ya söz verir ya "oralar kötü" der.
-İtiraftan sonra: "Ben dört senedir gidiyom diyom, gitmiyom. Sen gelmişim diyosun, gelmemişsin. Ödeşmişiz." Hikâye bitince randevusu çıkar: öbür senenin çarşambası.
+İtiraftan sonra: "Ben dört senedir gidiyom diyom, gidemiyom. Sen işteyim diyodun, iş yokmuş. Ödeşmişiz." Hikâye bitince randevusu çıkar: öbür senenin çarşambası.
 Belge sahteciliği, kaçak gidiş, kurum ya da ülke suçlaması yok. Şaka randevu beklemekle sınırlı.
 
 ## Dilara

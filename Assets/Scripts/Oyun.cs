@@ -33,7 +33,7 @@ public class Oyun : MonoBehaviour
     // ---------- Kişiler ----------
     static readonly Dictionary<string, (string nokta, string anim, float yan)> SabitKisiler = new()
     {
-        ["halime"] = ("hala_kapi", "idle", 1.4f), ["emre"] = ("hala_park", "telefon", 3.2f), ["rifat"] = ("kahvehane_kapi", "idle", 1.6f), ["nevzat"] = ("meydan", "otur", 0),
+        ["halime"] = ("hala_kapi", "idle", 1.4f), ["emre"] = ("hala_kapi", "telefon", 3.4f), ["rifat"] = ("kahvehane_kapi", "idle", 1.6f), ["nevzat"] = ("meydan", "otur", 0),
         ["kadir"] = ("bakkal_kapi", "yaslan", 1.6f), ["tayfun"] = ("emlakci_kapi", "telefon", 1.5f), ["bulent"] = ("taksi_duragi", "yaslan", 1.2f), ["mujgan"] = ("balkon_mujgan", "yaslan", 0),
         ["sercan"] = ("berber_kapi", "idle", 1.5f), ["dilara"] = ("iskele", "telefon", 2.6f), ["cenk"] = ("cay_bahcesi", "telefon", 2.8f)
     };
@@ -69,7 +69,7 @@ public class Oyun : MonoBehaviour
     }
     public void Duraklat(bool ac)
     {
-        if (ac) { if (Durumu == OyunDurumu.Duraklat || Durumu == OyunDurumu.Menu) return; onceki = Durumu; Durumu = OyunDurumu.Duraklat; Time.timeScale = 0; AudioListener.pause = true; Arayuz.I.DuraklatmaGoster(true); }
+        if (ac) { if (Durumu == OyunDurumu.Duraklat || Durumu == OyunDurumu.Menu || Arayuz.I.Karanlik) return; onceki = Durumu; Durumu = OyunDurumu.Duraklat; Time.timeScale = 0; AudioListener.pause = true; Arayuz.I.DuraklatmaGoster(true); }
         else { if (Durumu != OyunDurumu.Duraklat) return; Time.timeScale = 1; AudioListener.pause = false; Durumu = onceki; Arayuz.I.DuraklatmaGoster(false); }
     }
     public void MenuAc()
@@ -160,14 +160,14 @@ public class Oyun : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) { if (Arayuz.I.PanelAcik) Arayuz.I.PanelKapat(); else if (Durumu == OyunDurumu.Duraklat) Duraklat(false); else Duraklat(true); }
+        if (Input.GetKeyDown(KeyCode.Escape)) { if (Arayuz.I.PanelAcik) Arayuz.I.PanelKapat(); else if (Durumu == OyunDurumu.Duraklat) Duraklat(false); else if (Durumu == OyunDurumu.Menu) Application.Quit(); else Duraklat(true); }
         if (Durumu != OyunDurumu.Oynuyor) return;
         float dt = Time.deltaTime; D.saat += dt / 60f;                       // 1 gerçek saniye = 1 oyun dakikası
         D.tok = Mathf.Max(0, D.tok - dt * .055f); D.enerji = Mathf.Max(0, D.enerji - dt * (Oyuncu.Kosuyor ? .22f : .05f));
         if (D.saat >= 26 && !Isler.I.Var) StartCoroutine(Uyu(true));
         kayitT += dt; if (kayitT > 45 && IcMekan == "" && !Isler.I.Var) { kayitT = 0; Kaydet(); }
     }
-    void OnApplicationPause(bool p) { if (p && Durumu == OyunDurumu.Oynuyor) { Kaydet(); Duraklat(true); } }
+    void OnApplicationPause(bool p) { if (!p) return; if (Durumu is OyunDurumu.Oynuyor or OyunDurumu.Duraklat) Kaydet(); if (Durumu != OyunDurumu.Menu && !Arayuz.I.PanelAcik) Duraklat(true); }
     void OnApplicationQuit() { if (Durumu is OyunDurumu.Oynuyor or OyunDurumu.Duraklat) Kaydet(); }
 }
 

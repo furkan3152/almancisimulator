@@ -31,6 +31,7 @@ public class SesYonetici : MonoBehaviour
 
     public void AyarKaydet() { PlayerPrefs.SetFloat("muzik", MuzikSes); PlayerPrefs.SetFloat("efekt", EfektSes); PlayerPrefs.SetFloat("konusma", KonusmaSes); PlayerPrefs.Save(); }
 
+    float sessizBitis;
     public void Efekt(string ad, float ses = 1, float perde = 1)
     {
         var c = Klip("Efekt/" + ad); if (!c) return;
@@ -48,7 +49,7 @@ public class SesYonetici : MonoBehaviour
         Sus();
         konusan = kim;
         var c = string.IsNullOrEmpty(ses) ? null : Resources.Load<AudioClip>("Ses/" + ses);
-        if (!c) return Mathf.Clamp(.9f + metin.Length * .055f, 1.4f, 7f);
+        if (!c) { float su = Mathf.Clamp(.9f + metin.Length * .055f, 1.4f, 7f); sessizBitis = Time.time + su - .3f; return su; }
         konusma.clip = c; konusma.volume = KonusmaSes; konusma.pitch = 1; konusma.spatialBlend = 0;
         var f = konusma.GetComponent<AudioHighPassFilter>(); if (!f) { f = konusma.gameObject.AddComponent<AudioHighPassFilter>(); f.cutoffFrequency = 450; }
         f.enabled = telefon;
@@ -108,6 +109,7 @@ public class SesYonetici : MonoBehaviour
             konusma.GetOutputData(ornek, 0); float t = 0; foreach (var v in ornek) t += v * v;
             konusan.Agiz(Mathf.Clamp01(Mathf.Sqrt(t / ornek.Length) * 7f));
         }
+        else if (konusan && !konusma.clip && Time.time < sessizBitis) konusan.Agiz(Mathf.Abs(Mathf.Sin(Time.time * 11)) * .6f); // ses dosyası yoksa ağız metin süresince oynar
         else if (konusan) { konusan.Agiz(0); if (!konusma.isPlaying && konusma.clip) konusan = null; }
     }
 }

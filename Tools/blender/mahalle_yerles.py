@@ -55,8 +55,9 @@ def yerlestir():
             q=dny(o,t['x'],t['y']); TAB.append(dict(yazi=t['yazi'],x=r3(q[0]),y=r3(y+t['z']),z=r3(q[1]),ry=r3((o['ry']-t.get('ry',0))%360),g=r3(t['g']),h=r3(t['h']),renk=t.get('renk','#1F4E79')))
         o['nk']=k.get('noktalar',{})
     def kapi(id,uz=1.2): o=O[id]; k=o['nk'].get('giris') or o['nk'].get('kapi',[0,0,0]); return dny(o,k[0],min(k[1],-uz)),o['ry']
-    for ad,id,uz in(('hala_kapi','hala_apartmani',1.2),('kahvehane_kapi','kahvehane',1.2),('doviz_kapi','doviz',1.),('bakkal_kapi','bakkal',1.2),('berber_kapi','berber',1.2),('emlakci_kapi','emlakci',1.),('lokanta_kapi','lokanta',1.2),('kuyumcu_kapi','kuyumcu',1.),('otel_kapi','otel',1.2),('dugun_kapi','dugun_salonu',1.8),('insaat','insaat',1.4),('iskele','iskele',1.6),('cay_bahcesi','cay_bahcesi',1.2),('taksi_duragi','taksi_duragi',1.2),('turist_1','cami',2.2),('turist_2','kirmizi_okul',3.)):
+    for ad,id,uz in(('hala_kapi','hala_apartmani',1.2),('kahvehane_kapi','kahvehane',1.2),('doviz_kapi','doviz',1.),('bakkal_kapi','bakkal',1.2),('berber_kapi','berber',1.2),('emlakci_kapi','emlakci',1.),('lokanta_kapi','lokanta',1.2),('kuyumcu_kapi','kuyumcu',1.),('otel_kapi','otel',1.2),('dugun_kapi','dugun_salonu',1.8),('insaat','insaat',1.4),('iskele','iskele',1.6),('cay_bahcesi','cay_bahcesi',1.2),('taksi_duragi','taksi_duragi',1.2),('turist_1','cami',2.2)):
         q,ry=kapi(id,uz); nk(ad,*q,ry)
+    nk('turist_2',-30.,-112.,32.673)                                      # okulu gören yol kenarı; avluya araba sığmıyor
     o=O['oto_yikama']; q=dny(o,0,-3.2); nk('oto_yikama',*q,o['ry']+180); o=O['hala_apartmani']; b=o['nk'].get('balkon') or o['nk'].get('balkon_mujgan') or [0,-.6,3.7]; q=dny(o,b[0],b[1]); nk('balkon_mujgan',*q,o['ry'],o['y']+b[2])
     C=P['CEP']; ayr={}
     for ad,c,i in(('hala_park','hala',0),('kahvehane_park','kahve',0),*[('park_%d'%k,'p%d'%k,1) for k in range(1,7)]): (m,ry)=C[c]['yer'][min(i,C[c]['n']-1)]; nk(ad,*m,ry); ayr[(c,min(i,C[c]['n']-1))]=1

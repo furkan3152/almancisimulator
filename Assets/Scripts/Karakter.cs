@@ -46,9 +46,9 @@ public class Karakter : MonoBehaviour
         float dt = Time.deltaTime;
         if (kalca && AnimKalca != Vector3.zero) { if (kalca.localPosition != sonYazilan) hamKalca = kalca.localPosition; float o = kalca0.magnitude / AnimKalca.magnitude; var oranli = kalca0 + (hamKalca - AnimKalca) * o; kalca.localPosition = sonYazilan = Simdiki is "otur" or "otur_cay" or "zar_at" or "direksiyon" ? Vector3.Lerp(oranli, hamKalca, .8f) : oranli; } // koltuk yüksekliği boya göre değişmez
         agiz = Mathf.Lerp(agiz, agizHedef, 1 - Mathf.Exp(-22 * dt));
-        if (cene) cene.localRotation = cene0 * Quaternion.Euler(agiz * 20, 0, 0);
+        if (cene) cene.localRotation = cene0 * Quaternion.Euler(-agiz * 20, 0, 0);
         kasT = Mathf.Lerp(kasT, agizHedef > .3f ? 1 : 0, dt * 4);
-        if (kasSol) kasSol.localRotation = kas0 * Quaternion.Euler(0, 0, kasT * 7); if (kasSag) kasSag.localRotation = kas1 * Quaternion.Euler(0, 0, -kasT * 7);
+        if (kasSol) kasSol.localRotation = kas0 * Quaternion.Euler(kasT * 8, 0, 0); if (kasSag) kasSag.localRotation = kas1 * Quaternion.Euler(kasT * 8, 0, 0);
         kirpma -= dt; float k = kirpma < .14f ? Mathf.Sin(Mathf.Clamp01(kirpma / .14f) * Mathf.PI) : 0; if (kirpma < 0) kirpma = Random.Range(1.8f, 5f);
         if (kapSol) kapSol.localRotation = kap0 * Quaternion.Euler(k * KapakAci, 0, 0); if (kapSag) kapSag.localRotation = kap1 * Quaternion.Euler(k * KapakAci, 0, 0);
         bakAg = Mathf.MoveTowards(bakAg, bak ? 1 : 0, dt * 2.5f);
@@ -59,5 +59,5 @@ public class Karakter : MonoBehaviour
             kafa.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.AngleAxis(yaw, transform.up) * Quaternion.AngleAxis(pit, transform.right), bakAg) * kafa.rotation;
         }
     }
-    public static float KapakAci = 70;
+    public static float KapakAci = -38;
 }

@@ -8,7 +8,7 @@ using UnityEngine;
 [Serializable] public class Laf { public string id, k, grup, m, ses; }
 [Serializable] public class DiyalogDosya { public SohbetVeri[] sohbetler; public Laf[] laflar; }
 
-[Serializable] public class Yer { public string ad, m, yazi, renk; public float x, y, z, ry, s, g, h, r; public Vector3 P => new Vector3(x, y, z); public Quaternion Q => Quaternion.Euler(0, ry, 0); }
+[Serializable] public class Yer { public string ad, m, yazi, renk; public float x, y, z, rx, ry, s, g, h, r; public Vector3 P => new Vector3(x, y, z); public Quaternion Q => Quaternion.Euler(rx, ry, 0); }
 [Serializable] public class Kenar { public int a, b; }
 [Serializable] public class Graf { public Yer[] dugum; public Kenar[] kenar; }
 [Serializable] public class HaritaVeri { public Yer[] binalar, esya, tabelalar, park, noktalar, bolgeler, sinir; public Graf yol, kaldirim; }

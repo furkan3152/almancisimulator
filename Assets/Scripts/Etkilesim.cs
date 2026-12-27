@@ -30,7 +30,7 @@ public class Etkilesim : MonoBehaviour
         t -= Time.deltaTime; if (t > 0) return; t = .1f; Girdi.EtkilesimAl(); var p = o.Oyuncu.transform.position; Nokta en = null; float iyi = float.MaxValue; string y = null;
         bool ar = o.Araba.Iceride;
         foreach (var n in hepsi) { if (ar && n.Onc < 5 && n.Ad != "oto_yikama") continue; if (ar && Mathf.Abs(o.Araba.Hiz) > 1.5f) continue; var q = n.P(); float d = Vector2.Distance(new Vector2(q.x, q.z), new Vector2(p.x, p.z)); if (d > n.R || Mathf.Abs(q.y - p.y) > 3.5f) continue; var m = n.Yazi(); if (string.IsNullOrEmpty(m)) continue; float puan = d / n.R - n.Onc; if (puan < iyi) { iyi = puan; en = n; y = m; } }
-        if (en != secili) { secili = en; Arayuz.I.EtkilesimGoster(y); }
+        if (en != secili) { secili = en; Arayuz.I.EtkilesimGoster(y); } else if (en != null) Arayuz.I.EtkilesimGoster(y); // aynı noktanın yazısı değişebilir
     }
     /// <summary>Otomatik deneme için: seçiliyi çalıştırır.</summary>
     public bool Calistir() { if (secili == null) return false; Girdi.EtkilesimBas(); return true; }

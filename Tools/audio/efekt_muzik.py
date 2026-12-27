@@ -1630,6 +1630,18 @@ def e_su_dok():
     return kenar(odala(y, .3, .12, .6), .005, .2)
 
 
+def e_poset():
+    """Bakkal poşeti: iki kısa hışırtı, tezgâha konuş."""
+    p = []
+    for t0, d, v in ((0, .22, .8), (.27, .34, 1), (.66, .16, .5)):
+        n = sn(d)
+        x = suz(R.standard_normal(n), "bandpass", [1800, 9500], 1)
+        cit = np.repeat(R.random(n // 90 + 1) ** 5, 90)[:n]        # naylonun kırışma çıtırtısı
+        p.append((t0, kenar(x * (.12 + cit) * np.sin(np.pi * np.linspace(0, 1, n)) ** .6, .006, .03), v))
+    p.append((.70, carpma(.12, [(170, .02, .8), (310, .012, .4)], [300, 2500], .008), .5))
+    return odala(topla(p), .2, .12, .6)
+
+
 def e_tukenmez():
     """Tükenmez kalem: çıt, kâğıtta imza, çıt."""
     cit = lambda ka: topla([(0, zil_mod(2700 * ka, [1, 1.7, 2.6], [.02, .014, .008], [1, .7, .4], .05), .7), (0, carpma(.05, [(600, .006, .5)], [1500, 7000], .003), .5)])

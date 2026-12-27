@@ -10,9 +10,9 @@ public class Isler : MonoBehaviour
     public void ListeAc()
     {
         if (Var) { Birak(); A.Bildir("İşi bıraktın", "\"Tanıdığın işi çıkmış\" dersin."); return; }
-        A.Liste("Gizli işler", "Kıyafet değişir. Tanıdıkların yanından geçme.", new List<Madde> { new("Turist gezdir", "Arabayla · 90 € civarı", () => Basla(Turist()), O.IcMekan == "", "ikon_araba"), new("Simit sat", "Yaya · 1.500 TL civarı", () => Basla(Simit()), O.IcMekan == "" && O.D.enerji > 15, "ikon_simit"), new("Koli taşı", "Yaya, süreli · koli başı 550 TL", () => Basla(Koli()), O.IcMekan == "" && O.D.enerji > 20, "ikon_canta") });
+        A.Liste("Gizli işler", "Kıyafet değişir. Tanıdıkların yanından geçme.", new List<Madde> { new("Turist gezdir", "Arabayla, araban yanında olsun · 90 € civarı", () => Basla(Turist()), O.IcMekan == "", "ikon_araba"), new("Simit sat", "Yaya · 1.500 TL civarı", () => Basla(Simit()), O.IcMekan == "" && O.D.enerji > 15, "ikon_simit"), new("Koli taşı", "Yaya, süreli · koli başı 550 TL", () => Basla(Koli()), O.IcMekan == "" && O.D.enerji > 20, "ikon_canta") });
     }
-    void Basla(IEnumerator i) { if (Var) return; Var = true; StartCoroutine(Akis(i)); }
+    void Basla(IEnumerator i) { if (Var) return; Var = true; yakT = Time.time + 15; StartCoroutine(Akis(i)); }
     IEnumerator Akis(IEnumerator i) { O.Oyuncu.KiyafetDegistir("orhan_is"); if (O.Araba.Iceride) O.Oyuncu.K.Oynat("direksiyon", 0); SesYonetici.I.Efekt("dugme"); yield return i; O.D.isSayisi++; Temizle(); O.Kaydet(); }
     public void Birak() { if (!Var) return; StopAllCoroutines(); Temizle(); }
     void Temizle() { Var = false; isveren = null; if (koli) Destroy(koli); O.Oyuncu.Tasiyor = false; O.Oyuncu.KiyafetDegistir("orhan"); if (O.Araba.Iceride) O.Oyuncu.K.Oynat("direksiyon", 0); Etkilesim.I.Cikar("is"); A.IsGoster(null, 0); A.Hedef(null); A.Gorev(null, null); foreach (var k in new[] { "turist_e", "turist_k" }) if (O.KisiVar(k)) O.KisiYerlestir(k); }
@@ -26,8 +26,8 @@ public class Isler : MonoBehaviour
     // ---------- Turist ----------
     struct Soru { public string S, A, D, Y1, Y2; } // soru (Almanca), altyazı, tarihen doğru cevap, iki palavra
     static readonly Soru[] sorular = {
-        new() { S = "Wie alt ist die rote Schule?", A = "Kırmızı okul kaç yaşında?", D = "Bina 1881'den. Okul ondan da eski.", Y1 = "Bilmem ki, biz gelince vardı.", Y2 = "Benim dedem yaptı. Sıvasını." }, new() { S = "Warum so viele Katzen?", A = "Neden bu kadar çok kedi var?", D = "Mahalle bakar. Hepsinin adı var.", Y1 = "Onlar belediyede çalışıyor.", Y2 = "Kiracı onlar. Aidat ödüyorlar." },
-        new() { S = "Ist der Tee kostenlos?", A = "Çay bedava mı?", D = "Bazen. Esnaf ikram ederse alın.", Y1 = "İlk çay bedava, kalkmak paralı.", Y2 = "Bedava ama halı almanız lazım." }, new() { S = "Was heißt eigentlich ‚inşallah‘?", A = "'İnşallah' tam olarak ne demek?", D = "Umarım demek. Allah izin verirse.", Y1 = "Olmayacak demek.", Y2 = "Termin gibi. Ama saatsiz." },
+        new() { S = "Wie alt ist die rote Schule?", A = "Kırmızı okul kaç yaşında?", D = "Yüz yılı çoktan geçti.", Y1 = "Bilmem ki, biz gelince vardı.", Y2 = "Benim dedem yaptı. Sıvasını." }, new() { S = "Warum so viele Katzen?", A = "Neden bu kadar çok kedi var?", D = "Mahalle bakar. Hepsinin adı var.", Y1 = "Onlar belediyede çalışıyor.", Y2 = "Kiracı onlar. Aidat ödüyorlar." },
+        new() { S = "Ist der Tee kostenlos?", A = "Çay bedava mı?", D = "Bazen. Esnaf ikram ederse alın.", Y1 = "İlk çay bedava, kalkmak paralı.", Y2 = "Bedava ama halı almanız lazım." }, new() { S = "Was heißt eigentlich ‚hallederiz‘?", A = "'Hallederiz' tam olarak ne demek?", D = "Bir yolunu buluruz demek.", Y1 = "Daha başlamadık demek.", Y2 = "Termin gibi. Ama saatsiz." },
         new() { S = "Wie weit ist es noch?", A = "Daha ne kadar var?", D = "On dakika, trafik yoksa.", Y1 = "Şurası. Yarım saattir şurası.", Y2 = "İki sigara." }, new() { S = "Woher können Sie so gut Deutsch?", A = "Almancayı nereden bu kadar iyi biliyorsunuz?", D = "Kırk yıl Duisburg'da yaşadım.", Y1 = "Diziden.", Y2 = "Buzdolabının kullanma kılavuzundan." },
         new() { S = "Ist das da drüben schon Asien?", A = "Karşısı Asya mı?", D = "Yok, Haliç'in karşısı. Asya için vapur lazım.", Y1 = "Karşısı kayınvalidem. Gitmeyelim.", Y2 = "Haritada Avrupa, kirada İsviçre." }, new() { S = "Warum hupen alle?", A = "Neden herkes korna çalıyor?", D = "Selam da korna, kızgınlık da korna.", Y1 = "Akü bitmesin diye.", Y2 = "Düğün var. Her gün." } };
     readonly List<int> soruTorba = new();
@@ -58,8 +58,10 @@ public class Isler : MonoBehaviour
     static readonly string[] tanidik = { "emre", "halime", "nevzat", "kadir", "tayfun", "bulent", "mujgan", "sercan", "rifat", "cenk", "dilara" };
     void Update()
     {
-        if (O.Durumu != OyunDurumu.Oynuyor || O.IcMekan != "") return;
-        if (Var && Time.time > yakT && (tanidikT -= Time.deltaTime) < 0) { tanidikT = .4f; bool araba = O.Araba.Iceride; if (araba && O.Araba.Hiz > 4) return; foreach (var k in tanidik) { if (k == isveren || !O.KisiVar(k)) continue; var t = O.Kisi(k); var p = O.Oyuncu.transform.position; float d = Vector3.Distance(t.transform.position, p); if (d > (araba ? 6 : 7.5f) || Physics.Linecast(t.Kafa.position, p + Vector3.up * 1.5f, Oyun.MaskeEngel)) continue; yakT = Time.time + 16; t.Oynat("sasir"); t.Bak(O.Oyuncu.K.Kafa); O.FoyaEkle(9); SesYonetici.I.LafAt("foya", t, k, 0); A.Bildir("Yakalanıyordun!", $"{Veri.Ad(k)} \"Orhan'a ne kadar benziyor\" diye baktı."); StartCoroutine(Toparla(k)); break; } }
+        if (O.Durumu != OyunDurumu.Oynuyor) return;
+        if (O.IcMekan == "ic_kahvehane" && Random.value < Time.deltaTime * .08f) { string k = Random.value < .5f ? "rifat" : "nevzat"; if (O.KisiVar(k)) SesYonetici.I.LafAt("kahve", O.Kisi(k), k, 18); }
+        if (O.IcMekan != "") return;
+        if (Var && Time.time > yakT && (tanidikT -= Time.deltaTime) < 0) { tanidikT = .4f; bool araba = O.Araba.Iceride; if (araba && O.Araba.Hiz > 4) return; foreach (var k in tanidik) { if (k == "emre" || k == isveren || !O.KisiVar(k)) continue; var t = O.Kisi(k); var p = O.Oyuncu.transform.position; float d = Vector3.Distance(t.transform.position, p); if (d > (araba ? 6 : 7.5f) || Physics.Linecast(t.Kafa.position, p + Vector3.up * 1.5f, Oyun.MaskeEngel)) continue; yakT = Time.time + 16; t.Oynat("sasir"); t.Bak(O.Oyuncu.K.Kafa); O.FoyaEkle(9); A.Bildir("Yakalanıyordun!", $"{Veri.Ad(k)} \"Orhan'a ne kadar benziyor\" diye baktı."); StartCoroutine(Toparla(k)); break; } }
         else if (!Var && O.D.gorev > 1 && Random.value < Time.deltaTime * .05f) { Karakter en = null; string ek = null; float m = 81; foreach (var k in tanidik) { if (!O.KisiVar(k)) continue; var t = O.Kisi(k); float d = (t.transform.position - O.Oyuncu.transform.position).sqrMagnitude; if (d < m) { m = d; en = t; ek = k; } } if (en) { if (SesYonetici.I.LafAt("sokak", en, ek, 22)) { en.Bak(O.Oyuncu.K.Kafa); StartCoroutine(Toparla(ek)); } } }
     }
     IEnumerator Toparla(string k) { yield return new WaitForSeconds(4); if (O.KisiVar(k) && O.IcMekan == "" && O.Durumu == OyunDurumu.Oynuyor) { O.Kisi(k).Bak(null); O.Kisi(k).Oynat("idle"); } }

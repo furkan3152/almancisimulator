@@ -15,7 +15,7 @@ public class Hikaye : MonoBehaviour
         {
             IEnumerator b = D.gorev switch { 0 => B0(), 1 => B1(), 2 => B2(), 3 => B3(), 4 => B4(), 5 => B5(), 6 => B6(), 7 => B7(), 8 => B8(), 9 => B9(), 10 => B10(), 11 => B11(), _ => B12() };
             yield return b; D.gorev++; A.Gorev(null, null); A.Hedef(null); if (O.IcMekan == "") O.Kaydet();
-            if (D.gorev is > 1 and <= 12) { S.Efekt("gorev"); yield return Bekle(1.2f); }
+            if (D.gorev is > 1 and <= 12 and not 11) { S.Efekt("gorev"); yield return Bekle(1.2f); }
         }
         D.gorev = 99; O.Kaydet();
     }
@@ -64,7 +64,7 @@ public class Hikaye : MonoBehaviour
     IEnumerator B1()
     {
         O.DurumAyarla(OyunDurumu.Sahne); yield return Karart(1); D.saat = 15; O.KisileriToparla(); var g = Veri.Nokta("giris_araba"); O.Araba.Isinla(g.P, g.Q); O.Araba.YukGoster(true); if (!O.Araba.Iceride) O.Oyuncu.Bin(); GunDongusu.I.Uygula(true); S.Muzik("araba");
-        var hp = Veri.Nokta("hala_park"); O.KisiKoy("halime", Oyun.Zemin(hp.P + hp.Q * new Vector3(-3.1f, 0, .6f)), hp.Q * Quaternion.Euler(0, 90, 0), "el_salla"); O.KisiKoy("saban", Oyun.Zemin(hp.P + hp.Q * new Vector3(-3.4f, 0, -1)), hp.Q * Quaternion.Euler(0, 80, 0), "alkis"); O.KisiKoy("emre", Oyun.Zemin(hp.P + hp.Q * new Vector3(-3, 0, 2)), hp.Q * Quaternion.Euler(0, 110, 0), "telefon");
+        var hp = Veri.Nokta("hala_park"); var hk = Veri.Nokta("hala_kapi"); O.KisiKoy("halime", Oyun.Zemin(hk.P + hk.Q * new Vector3(0, 0, .3f)), hk.Q, "el_salla"); O.KisiKoy("saban", Oyun.Zemin(hk.P + hk.Q * new Vector3(1.3f, 0, .3f)), hk.Q, "alkis"); O.KisiKoy("emre", Oyun.Zemin(hk.P + hk.Q * new Vector3(-1.3f, 0, .3f)), hk.Q, "telefon");
         yield return A.GunKarti(0, "Bir gün ve on bir çay sonra", "Fıstıklı, İstanbul"); O.Kam.ArabaModu(); yield return Karart(0); S.Efekt("telefon_cal"); yield return Bekle(1.6f); yield return Y.Oynat("q1_emre_telefon", true, true);
         O.Kam.ArabaModu(); A.Bildir("Mahalleye giriş", "Sağdaki pedalla git, sol çubukla dön. Yavaş geç ve kornaya bas: herkes görsün.", 8);
         A.Gorev("Kornayla Giriş", "Halanın kapısına kadar ağır ağır gel"); A.Hedef(hp.P); float sonK = O.Araba.KornaT; int n = 0; float hizli = 0;
@@ -80,8 +80,9 @@ public class Hikaye : MonoBehaviour
     // ---------- 2: Bagaj ----------
     IEnumerator B2()
     {
-        var hp = Veri.Nokta("hala_park"); O.Araba.YukGoster(true); foreach (var k in new[] { "halime", "emre" }) O.KisiYerlestir(k); yield return GitP(() => O.Araba.transform.position - O.Araba.transform.forward * 3.1f, "Bagaj Açılıyor", "Arabanın arkasına geç", "Bagajı aç", 2.4f);
-        S.Efekt("kilit_bip"); O.Oyuncu.transform.rotation = O.Araba.transform.rotation; Karsi("saban", 70, 1.7f); Karsi("emre", -75, 1.7f); Karsi("nurten", 150, 1.9f); yield return Y.Oynat("q2_bagaj", false);
+        if (!D.Var("egitim")) A.Bildir("Nasıl yürünür?", "Sol çubukla yürü, sağ tarafı sürükleyip etrafa bak.", 8);
+        O.Araba.YukGoster(true); foreach (var k in new[] { "halime", "emre", "saban" }) O.KisiYerlestir(k); yield return GitP(() => O.Araba.transform.position - O.Araba.transform.forward * 3.1f, "Bagaj Açılıyor", "Arabanın arkasına geç", "Bagajı aç", 2.4f);
+        S.Efekt("kilit_bip"); O.Oyuncu.transform.rotation = Quaternion.Euler(0, O.Araba.transform.eulerAngles.y, 0); Karsi("saban", 70, 1.7f); Karsi("emre", -75, 1.7f); Karsi("nurten", 150, 1.9f); yield return Y.Oynat("q2_bagaj", false);
         int dogru = 0; yield return MiniOyun.I.Hediye(x => dogru = x); O.HavaEkle(dogru * 2 - 2); if (dogru >= 5) { Karsi("nurten", 20, 1.6f); yield return Y.Oynat("q2_hediye_iyi", false); } else { Karsi("saban", 20, 1.6f); yield return Y.Oynat("q2_hediye_kotu", false); O.FoyaEkle(3); }
         O.Araba.YukGoster(false); O.KisileriToparla(); O.DurumAyarla(OyunDurumu.Oynuyor);
     }
@@ -97,6 +98,7 @@ public class Hikaye : MonoBehaviour
     // ---------- 4: Oralar Nasıl? ----------
     IEnumerator B4()
     {
+        if (!D.Var("egitim")) { D.Isaretle("egitim"); A.Bildir("Hava at!", "Gözlük düğmesi: yanında insan varken bas. Hava artar ama esnafın fiyatı da artar.", 8); }
         yield return Git("kahvehane_kapi", "Oralar Nasıl?", "Kıraathanede seni bekliyorlar", "İçeri gir"); yield return Karart(1); IcKilit = true; O.MekanaGir("ic_kahvehane"); O.DurumAyarla(OyunDurumu.Sahne); KahveDiz(); Genel("ic_kahvehane"); S.Muzik("kahve_radyo"); yield return Karart(0); S.Efekt("cay_dok"); yield return Bekle(2);
         yield return Y.Oynat("q4_kahve", false); D.cayIsmarlama++; O.Harca(D.Fiyat(120)); A.Bildir("Masanın çayı sana yazıldı", "Kurulu düzenin var diye.");
         O.Oyuncu.Otur(false); IcKilit = false; var g = O.MekanP("ic_kahvehane", "giris"); O.Oyuncu.Isinla(g + O.MekanQ("ic_kahvehane", "giris") * Vector3.forward * 1.2f, O.MekanQ("ic_kahvehane", "giris")); O.Oyuncu.K.Oynat("idle", 0); O.Kam.IcModu("ic_kahvehane"); O.DurumAyarla(OyunDurumu.Oynuyor);
@@ -106,7 +108,7 @@ public class Hikaye : MonoBehaviour
     IEnumerator B5()
     {
         yield return Git("doviz_kapi", "Kur Kaç?", "Döviz bürosuna uğra", "Camdaki kura bak"); Karsi("emre", 60, 1.6f); yield return Y.Oynat("q5_doviz", false); int e = Mathf.Min(100, D.euro); int t = D.Bozdur(e); A.Ucus($"−{e} €", Renk.Kirmizi); A.Ucus($"+{t:N0} TL", Renk.Yesil); S.Efekt("para"); O.KisiYerlestir("emre");
-        yield return Git("bakkal_kapi", "Kur Kaç?", "Kadir'den domates al, hala istedi", "Bakkala gir"); Karsi("kadir", 0, 1.7f); yield return Y.Oynat("q5_bakkal", false); A.Bildir("Gurbetçi tarifesi", "Havan ne kadar yüksekse esnaf o kadar yüksek yazar. Şu an: %" + Mathf.RoundToInt((D.Tarife - 1) * 100) + " zam.", 7); O.KisileriToparla(); O.DurumAyarla(OyunDurumu.Oynuyor);
+        yield return Git("bakkal_kapi", "Kur Kaç?", "Kadir'den domates al, hala istedi", "Bakkala gir"); yield return Karart(1); IcKilit = true; O.MekanaGir("ic_bakkal"); O.DurumAyarla(OyunDurumu.Sahne); Diz("ic_bakkal", "kadir", "kadir", "idle"); O.Oyuncu.Isinla(O.MekanP("ic_bakkal", "oyuncu"), O.MekanQ("ic_bakkal", "oyuncu")); O.Oyuncu.K.Oynat("idle", 0); Genel("ic_bakkal", 49); yield return Karart(0); yield return Bekle(1.4f); yield return Y.Oynat("q5_bakkal", false); yield return Karart(1); IcKilit = false; O.MekandanCik(); yield return Karart(0); A.Bildir("Gurbetçi tarifesi", "Havan ne kadar yüksekse esnaf o kadar yüksek yazar. Şu an: %" + Mathf.RoundToInt((D.Tarife - 1) * 100) + " zam.", 7); O.KisileriToparla(); O.DurumAyarla(OyunDurumu.Oynuyor);
     }
     // ---------- 6: Senin Daire ----------
     IEnumerator B6()
@@ -117,7 +119,7 @@ public class Hikaye : MonoBehaviour
     IEnumerator B7()
     {
         if (!D.Var("krueger")) { yield return Bekle(3); while (O.Durumu != OyunDurumu.Oynuyor || O.IcMekan != "" || O.Araba.Iceride && Mathf.Abs(O.Araba.Hiz) > 1) yield return null; if (O.Araba.Iceride) O.Oyuncu.ArabadanIn(); O.DurumAyarla(OyunDurumu.Sahne); S.Efekt("telefon_cal"); O.Oyuncu.K.Oynat("telefon"); yield return Bekle(2); yield return Y.Oynat("q7_krueger"); D.Isaretle("krueger"); D.bayrak.Remove("taksit_odendi"); D.taksitGunu = D.gun + 4; O.FoyaEkle(4); }
-        if (!D.Var("is_acik")) { yield return GitP(O.Kisi("emre").transform.position, "Taksit Günü", "Emre'nin haberi varmış, bir uğra", "Emre'yle konuş"); yield return Y.Oynat("q7_emre_is"); D.Isaretle("is_acik"); A.Bildir("Gizli işler açıldı", "Telefon > Gizli işler. İş kıyafetiyle tanıdığa yakalanma.", 8); }
+        if (!D.Var("is_acik")) { yield return GitP(O.Kisi("emre").transform.position, "Taksit Günü", "Emre'nin haberi varmış, bir uğra", "Emre'yle konuş"); yield return Y.Oynat("q7_emre_is"); D.Isaretle("is_acik"); A.Bildir("Gizli işler açıldı", "Telefon > Gizli işler. Tanıdığa yakalanma: şüphe çubuğu dolarsa foyan çıkar.", 8); }
         bool ipucu = false; A.Hedef(null);
         while (!D.Var("taksit_odendi")) { if (!Isler.I.Var) A.GorevSessiz("Taksit Günü", D.euro + D.tl / (D.kur * 1.02f) >= Durum.Taksit ? "Paran yetiyor: Telefon > Taksit öde" : $"{Durum.Taksit} € topla ({D.euro} € var). Telefon > Gizli işler"); if (!ipucu && D.isSayisi > 0) { ipucu = true; A.Bildir("Aferin tanıdığa", "Böyle böyle taksit çıkar."); } yield return new WaitForSeconds(.5f); }
         while (O.Durumu != OyunDurumu.Oynuyor || Isler.I.Var) yield return null; if (O.IcMekan == "") { if (O.Araba.Iceride) O.Oyuncu.ArabadanIn(); Karsi("emre", 0); yield return Y.Oynat("q7_bitti"); O.KisiYerlestir("emre"); }
@@ -125,7 +127,7 @@ public class Hikaye : MonoBehaviour
     // ---------- 8: Dayı Bi Tur ----------
     IEnumerator B8()
     {
-        yield return GitP(O.Kisi("emre").transform.position, "Dayı Bi Tur", "Emre arabanın başında dolanıyor", "Emre'yle konuş"); yield return Y.Oynat("q8_tur", false); S.Efekt("motor_devir", .5f); yield return Karart(1); S.Efekt("fren"); yield return Bekle(.9f); S.Efekt("polis_siren", .5f); yield return Bekle(.8f);
+        yield return GitP(O.Kisi("emre").transform.position, "Dayı Bi Tur", "Emre'nin gözü arabada, bir sor", "Emre'yle konuş"); yield return Y.Oynat("q8_tur", false); S.Efekt("motor_devir", .5f); yield return Karart(1); S.Efekt("fren"); yield return Bekle(.9f); S.Efekt("polis_siren", .5f); yield return Bekle(.8f);
         var kp = Veri.Nokta("kahvehane_park"); O.Araba.Isinla(kp.P, kp.Q); O.Oyuncu.Isinla(Oyun.Zemin(kp.P + kp.Q * new Vector3(-2.2f, 0, .8f)), kp.Q * Quaternion.Euler(0, 180, 0)); Karsi("polis", 0, 1.6f); Karsi("emre", 65, 1.7f); O.Kam.TakipModu(); yield return Karart(0); yield return Y.Oynat("q8_polis", false); O.KisiYerlestir("polis"); O.KisiYerlestir("emre"); O.DurumAyarla(OyunDurumu.Oynuyor);
         yield return Git("hala_park", "Dayı Bi Tur", "Arabayı eve sen götür", "Park et", 7, true); O.Araba.Dur(); O.Oyuncu.ArabadanIn(); O.HavaEkle(3); O.DurumAyarla(OyunDurumu.Oynuyor);
     }
@@ -157,7 +159,8 @@ public class Hikaye : MonoBehaviour
     // ---------- 12: Karar ----------
     IEnumerator B12()
     {
-        yield return Git("iskele", "Karar", "Emre iskelede bekliyor", "Denize bak", 4); D.saat = 18.6f; GunDongusu.I.Uygula(true); S.Muzik("gece", 2); Karsi("emre", 30, 1.7f); D.bayrak.RemoveAll(b => b.StartsWith("karar_")); D.bufeSeviye = 0; yield return Y.Oynat("q12_karar", false); string k = D.Var("karar_kal") ? "kal" : D.Var("karar_alti") ? "alti" : "don"; if (!D.Var("karar_" + k)) k = "don"; D.son = k; yield return Karart(1);
+        var isk = Veri.Nokta("iskele"); O.KisiKoy("emre", Oyun.Zemin(isk.P + isk.Q * new Vector3(-1.8f, 0, .3f)), isk.Q, "telefon");
+        yield return Git("iskele", "Karar", "Emre iskelede bekliyor", "Denize bak", 4); D.saat = 18.6f; GunDongusu.I.Uygula(true); S.Muzik("gece", 2); Karsi("emre", 30, 1.7f); D.bayrak.RemoveAll(b => b.StartsWith("karar_")); D.bufeSeviye = 0; Dukkan.I.Uygula(); yield return Y.Oynat("q12_karar", false); string k = D.Var("karar_kal") ? "kal" : D.Var("karar_alti") ? "alti" : "don"; if (!D.Var("karar_" + k)) k = "don"; D.son = k; yield return Karart(1);
         var h = Veri.Nokta("hala_park"); D.saat = 9.5f; O.KisileriToparla(); GunDongusu.I.Uygula(true); S.Muzik("huzun");
         if (k == "kal") { var b = Veri.Nokta("bufe_yeri"); D.bufeSeviye = 1; Dukkan.I.Uygula(); yield return A.GunKarti(0, "Köşedeki boş dükkân artık boş değil.", "Üç ay sonra"); O.Oyuncu.Isinla(Oyun.Zemin(b.P), b.Q); O.Oyuncu.K.Oynat("idle", 0); Karsi("nevzat", 0, 1.7f); Karsi("emre", 45, 1.9f); S.Muzik("mahalle"); }
         else { yield return A.GunKarti(0, k == "don" ? "İzin bitti. Bagaj yine dolu; bu sefer ters yöne." : "Kasımda gidilecek, mayısta dönülecek.\nTerlikler kapıda kalıyor.", k == "don" ? "Dönüş günü" : "Altı ay orda, altı ay burda"); O.Araba.Isinla(h.P, h.Q); O.Araba.YukGoster(true); O.Oyuncu.Isinla(Oyun.Zemin(h.P + h.Q * new Vector3(-1.8f, 0, .5f)), h.Q * Quaternion.Euler(0, -90, 0)); O.Oyuncu.K.Oynat("idle", 0); Karsi("halime", 0, 1.4f); Karsi("nurten", 40, 1.9f); Karsi(k == "don" ? "emre" : "nevzat", -42, 2); }
@@ -169,8 +172,10 @@ public class Hikaye : MonoBehaviour
     /// <summary>Araba uzaklaşırken Nurten'in arkasından su dökülür.</summary>
     IEnumerator Ugurlama(Yer h)
     {
-        yield return Karart(1); O.Oyuncu.Bin(); O.KisiKoy("halime", Oyun.Zemin(h.P + h.Q * new Vector3(-2.6f, 0, -1)), h.Q, "el_salla"); O.KisiKoy("nurten", Oyun.Zemin(h.P + h.Q * new Vector3(-2.2f, 0, -2.6f)), h.Q, "el_uzat"); O.KisiKoy("emre", Oyun.Zemin(h.P + h.Q * new Vector3(-3.4f, 0, -2)), h.Q, "el_salla"); O.Kam.CekSabit(h.P + h.Q * new Vector3(-3.6f, 1.9f, -6.5f), h.P + h.Q * new Vector3(0, .9f, 5), true, 46); yield return Karart(0);
-        S.Efekt("su_dok"); yield return Bekle(.8f); O.Araba.Korna(); float t = 0; var a = O.Araba; while (t < 4.5f) { t += Time.deltaTime; a.SahneSur(h.Q * Vector3.forward, Mathf.Min(6, t * 2.4f)); yield return null; } a.Dur(); O.Oyuncu.ArabadanIn();
+        // Araba park yerinden şeride alınır (öndeki park arabası ve kaldırım hattın dışında kalır), uğurlayanlar kaldırımda durur.
+        yield return Karart(1); O.Oyuncu.Bin(); O.Araba.Isinla(h.P + h.Q * new Vector3(-2.7f, 0, 0), h.Q); var bk = h.Q * Quaternion.Euler(0, -60, 0);
+        O.KisiKoy("halime", Oyun.Zemin(h.P + h.Q * new Vector3(1.6f, 0, -.6f)), bk, "el_salla"); O.KisiKoy("nurten", Oyun.Zemin(h.P + h.Q * new Vector3(-.7f, 0, -1.6f)), bk, "el_uzat"); O.KisiKoy("emre", Oyun.Zemin(h.P + h.Q * new Vector3(1.6f, 0, .7f)), bk, "el_salla"); O.Kam.CekSabit(h.P + h.Q * new Vector3(-3.6f, 1.9f, -6.5f), h.P + h.Q * new Vector3(0, .9f, 5), true, 46); yield return Karart(0);
+        S.Efekt("su_dok"); yield return Bekle(.8f); O.Araba.Korna(); float t = 0; var a = O.Araba; while (t < 4.5f) { t += Time.deltaTime; a.SahneSur(h.Q * Vector3.forward, Mathf.Min(6, t * 2.4f)); yield return null; } yield return Karart(1); a.Dur(); O.Oyuncu.ArabadanIn();
     }
 }
 /// <summary>"Kal" sonunda açılan büfenin görünürlüğü.</summary>

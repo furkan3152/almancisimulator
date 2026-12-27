@@ -11,12 +11,17 @@ public class Araba : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>(); rb.useGravity = false; rb.constraints = RigidbodyConstraints.FreezeRotation; rb.interpolation = RigidbodyInterpolation.Interpolate; rb.mass = 1400; rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         string[] ad = { "TekerFL", "TekerFR", "TekerRL", "TekerRR" };
-        foreach (var t in GetComponentsInChildren<Transform>(true)) { for (int i = 0; i < 4; i++) if (t.name == ad[i]) { teker[i] = t; tek0[i] = t.localRotation; } if (t.name == "Govde") govde = t; if (t.name == "Direksiyon") { direksiyon = t; dir0 = t.localRotation; } if (t.name == "TavanYuk") yuk = t; }
+        foreach (var t in GetComponentsInChildren<Transform>(true)) { for (int i = 0; i < 4; i++) if (t.name == ad[i]) { teker[i] = t; tek0[i] = t.localRotation; } if (t.name == "Govde") govde = t; if (t.name == "Direksiyon") { direksiyon = t; dir0 = Quaternion.Inverse(t.localRotation); /* modelde simit sürücüye doğru yatık */ } if (t.name == "TavanYuk") yuk = t; }
         motor = Ses("motor_devir"); frenSes = Ses("fren"); frenSes.loop = false; far = GetComponentsInChildren<Light>(true);
     }
     AudioSource Ses(string ad) { var a = gameObject.AddComponent<AudioSource>(); a.clip = Resources.Load<AudioClip>("Efekt/" + ad); a.loop = true; a.playOnAwake = false; a.spatialBlend = .6f; a.minDistance = 4; a.maxDistance = 35; a.rolloffMode = AudioRolloffMode.Linear; return a; }
     public void YukGoster(bool v) { if (yuk) yuk.gameObject.SetActive(v); }
-    public void Isinla(Vector3 p, Quaternion q) { rb.position = transform.position = Oyun.IcZeminli(p) + Vector3.up * .02f; rb.rotation = transform.rotation = q; Dur(); donus = q.eulerAngles.y; Physics.SyncTransforms(); }
+    public void Isinla(Vector3 p, Quaternion q)
+    {
+        q = Quaternion.Euler(0, q.eulerAngles.y, 0); Vector3 on = Oyun.Zemin(p + q * Vector3.forward * 1.4f), arka = Oyun.Zemin(p + q * Vector3.back * 1.4f), sag = Oyun.Zemin(p + q * Vector3.right * .75f), sol = Oyun.Zemin(p + q * Vector3.left * .75f);
+        normal = Vector3.Cross(on - arka, sag - sol).normalized; if (normal.y < .7f) normal = Vector3.up;
+        rb.position = transform.position = (on + arka) / 2 + Vector3.up * .02f; rb.rotation = transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(q * Vector3.forward, normal), normal); Dur(); donus = q.eulerAngles.y; Physics.SyncTransforms();
+    }
     public void Dur() { Hiz = 0; if (rb && !rb.isKinematic) rb.linearVelocity = Vector3.zero; don = 0; }
     public void Korna(bool dugun = false) { KornaT = Time.time; SesYonetici.I.EfektYer(dugun ? "korna_dugun" : "korna", transform.position, 1); Yayalar.I.KornaDuy(transform.position); }
 
@@ -40,7 +45,7 @@ public class Araba : MonoBehaviour
         for (int i = 0; i < 4; i++) { var b = orta + yq * kose[i] + Vector3.up * 1.4f; if (Physics.Raycast(b, Vector3.down, out var h, 5, Oyun.MaskeZemin)) { k[i] = h.point; y += h.point.y; n++; } else k[i] = b + Vector3.down * 1.4f; }
         var nn = Vector3.Cross(k[0] - k[3], k[1] - k[2]).normalized; if (nn.y < 0) nn = -nn; if (nn.y < .7f) nn = Vector3.up; normal = Vector3.Slerp(normal, nn, dt * 9);
         var rot = Quaternion.LookRotation(Vector3.ProjectOnPlane(yq * Vector3.forward, normal), normal); rb.MoveRotation(rot);
-        var v = rot * Vector3.forward * Hiz; v.y = n > 0 ? Mathf.Clamp((y / n - orta.y) * 12, -9, 9) : -9; if (Mathf.Abs(Hiz) < .05f) v.x = v.z = 0; rb.linearVelocity = v; rb.angularVelocity = Vector3.zero;
+        var v = rot * Vector3.forward * Hiz; v.y = n > 0 ? Mathf.Clamp(v.y + (y / n - orta.y) * 12, -9, 9) : -9; if (Mathf.Abs(Hiz) < .05f) v.x = v.z = 0; rb.linearVelocity = v; rb.angularVelocity = Vector3.zero;
         if (rb.position.y < -20 && Oyun.I.IcMekan == "") { var p = Veri.Nokta("hala_park"); Isinla(p.P, p.Q); }
         egim += Hiz * dt / .32f * Mathf.Rad2Deg; ToplamYol += Mathf.Abs(Hiz) * dt; float ivme = (Hiz - oncekiHiz) / dt; oncekiHiz = Hiz;
         govdeYat = Mathf.Lerp(govdeYat, don * Hiz * .22f, dt * 5); govdeKafa = Mathf.Lerp(govdeKafa, Mathf.Clamp(-ivme * .22f, -2, 2.5f), dt * 5);
