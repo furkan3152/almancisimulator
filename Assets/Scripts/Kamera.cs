@@ -78,11 +78,11 @@ public class Kamera : MonoBehaviour
                     }
                     else if (Time.time - elleT > 2f && Girdi.Hareket.y > .2f) yaw = Mathf.LerpAngle(yaw, Oyun.I.Oyuncu.transform.eulerAngles.y, 1 - Mathf.Exp(-.9f * dt));
                     var hedef = Hedef(); odak = mod == Mod.Araba ? hedef : Vector3.Lerp(odak, hedef, 1 - Mathf.Exp(-14 * dt)); if ((odak - hedef).sqrMagnitude > 25) odak = hedef;
-                    var q = Quaternion.Euler(pit, yaw, 0); var geri = q * Vector3.back; float u = uzak; Physics.queriesHitBackfaces = mod != Mod.Ic; // tente gibi tek yüzlü ağlara alttan da çarpsın
-                    if (Physics.SphereCast(odak, .22f, geri, out var h, uzak, Oyun.MaskeEngel)) u = Mathf.Max(.9f, h.distance);
+                    var q = Quaternion.Euler(pit, yaw, 0); var geri = q * Vector3.back; float u = uzak;
+                    if (Physics.SphereCast(odak, mod == Mod.Ic ? .22f : .34f, geri, out var h, uzak, Oyun.MaskeEngel)) u = Mathf.Max(.9f, h.distance); // .34: gövde yarıçapı kadar; daha incesi tentenin kenarını sıyırıp üstüne çıkıyor
                     if (mod == Mod.Takip && Physics.CheckSphere(odak + geri * u, .2f, MaskeCekim) && Physics.SphereCast(odak, .18f, geri, out h, u, MaskeCekim)) u = Mathf.Max(.9f, h.distance); // tezgâhın, arabanın içine girmesin
                     mesafe = u < mesafe ? Mathf.Lerp(mesafe, u, 1 - Mathf.Exp(-22 * dt)) : Mathf.Lerp(mesafe, u, 1 - Mathf.Exp(-3.5f * dt));
-                    var pp = odak + geri * mesafe; float omuz = mod == Mod.Araba ? 0 : .38f * Mathf.Clamp01((mesafe - 1) / 2); if (omuz > .01f && Physics.SphereCast(pp, .16f, q * Vector3.right, out h, omuz, MaskeCekim)) omuz = h.distance; Physics.queriesHitBackfaces = false; transform.SetPositionAndRotation(pp + q * Vector3.right * omuz, q); break;
+                    var pp = odak + geri * mesafe; float omuz = mod == Mod.Araba ? 0 : .38f * Mathf.Clamp01((mesafe - 1) / 2); if (omuz > .01f && Physics.SphereCast(pp, .16f, q * Vector3.right, out h, omuz, MaskeCekim)) omuz = h.distance; transform.SetPositionAndRotation(pp + q * Vector3.right * omuz, q); break;
                 }
         }
         if (sarsinti > 0) { sarsinti -= dt * 1.6f; transform.position += Random.insideUnitSphere * sarsinti * .12f; }
