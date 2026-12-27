@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class Araba : MonoBehaviour
 {
-    public bool Iceride; public float Hiz { get; private set; } public Vector3 KoltukYeri = new(-.38f, .32f, .05f);
+    public bool Iceride; public float Hiz { get; private set; } public Vector3 KoltukYeri = new(-.38f, .19f, .05f);
     Rigidbody rb; Transform govde; readonly Transform[] teker = new Transform[4]; Transform direksiyon, yuk; AudioSource motor, frenSes;
     float don, egim, govdeYat, govdeKafa, oncekiHiz, donus; public float KornaT = -9; public float ToplamYol; Quaternion dir0; readonly Quaternion[] tek0 = new Quaternion[4]; Vector3 normal = Vector3.up; Light[] far; public Renderer Toz;
     void Awake()

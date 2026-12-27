@@ -21,7 +21,7 @@ public class GunDongusu : MonoBehaviour
         float isik = Mathf.Max(Mathf.InverseLerp(6.8f, 6, s), Mathf.InverseLerp(18.9f, 19.6f, s)); Shader.SetGlobalFloat(GeceG, isik);
         if (ic) { Gunes.color = new Color(1, .9f, .76f); Gunes.intensity = .85f; Gunes.transform.rotation = Quaternion.Euler(62, 25, 0); RenderSettings.ambientSkyColor = new Color(.62f, .53f, .46f); RenderSettings.ambientEquatorColor = new Color(.52f, .43f, .37f); RenderSettings.ambientGroundColor = new Color(.33f, .26f, .23f); RenderSettings.fog = false; return; }
         Gunes.color = Color.Lerp(a.gunes, b.gunes, k); Gunes.intensity = Mathf.Lerp(a.siddet, b.siddet, k); Gunes.transform.rotation = Quaternion.Euler(yuk, yon, 0);
-        RenderSettings.ambientSkyColor = Color.Lerp(ust, Color.white, Gece ? .08f : .25f) * (Gece ? 1.2f : .95f); RenderSettings.ambientEquatorColor = ufuk * (Gece ? .85f : .8f); RenderSettings.ambientGroundColor = alt * .8f;
+        RenderSettings.ambientSkyColor = Color.Lerp(ust, Color.white, Gece ? .08f : .25f) * (Gece ? 1.9f : .95f); RenderSettings.ambientEquatorColor = ufuk * (Gece ? 1.35f : .8f); RenderSettings.ambientGroundColor = alt * (Gece ? 1.3f : .8f);
         RenderSettings.fog = true; RenderSettings.fogColor = Color.Lerp(ufuk, ust, .15f); RenderSettings.fogStartDistance = 90; RenderSettings.fogEndDistance = 620;
         if (Gok) { Gok.SetColor(Ust, ust); Gok.SetColor(Ufuk, ufuk); Gok.SetColor(Alt, alt); Gok.SetVector(GunesY, -Gunes.transform.forward); Gok.SetFloat(Yildiz, Gece ? 1 : 0); }
         // Yalnız oyuncuya en yakın 4 sokak lambası gerçek ışık verir

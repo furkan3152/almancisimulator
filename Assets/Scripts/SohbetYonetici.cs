@@ -25,7 +25,7 @@ public class SohbetYonetici : MonoBehaviour
             if (!string.IsNullOrEmpty(a.m))
             {
                 bool uzaktan = telefonda.Contains(a.k) || telefon && a.k != "orhan"; Karakter k = uzaktan ? null : o.Kisi(a.k); Karakter dinleyen = k == null || k == o.Oyuncu.K ? (tel ? null : onceki && onceki != o.Oyuncu.K ? onceki : EnYakin(s, a.k)) : (onceki && onceki != k ? onceki : o.Oyuncu.K);
-                if (k && k != o.Oyuncu.K && hazir.Add(a.k)) { bool balkon = a.k == "mujgan" && o.IcMekan == "" && k.gameObject.activeInHierarchy; if (!balkon && Vector3.Distance(k.transform.position, o.Oyuncu.transform.position) > 9 || !k.gameObject.activeInHierarchy) Yanastir(k, hazir.Count); if (!eskiAnim.ContainsKey(k)) eskiAnim[k] = k.Simdiki; }
+                if (k && k != o.Oyuncu.K && hazir.Add(a.k)) { AraAc(k); bool balkon = a.k == "mujgan" && o.IcMekan == "" && k.gameObject.activeInHierarchy; if (!balkon && Vector3.Distance(k.transform.position, o.Oyuncu.transform.position) > 9 || !k.gameObject.activeInHierarchy) Yanastir(k, hazir.Count); if (!eskiAnim.ContainsKey(k)) eskiAnim[k] = k.Simdiki; }
                 if (a.k != oncekiKim) { if (!(o.Araba.Iceride && Mathf.Abs(o.Araba.Hiz) > 1)) KameraKur(k, dinleyen, onceki == null); if (k && dinleyen) { Don(k, dinleyen.transform.position); k.Bak(dinleyen.Kafa); dinleyen.Bak(k.Kafa); } }
                 if (onceki && onceki != k && !Direksiyonda(onceki)) onceki.Oynat(Dinle(onceki, tel)); if (k && !(k == o.Oyuncu.K && o.Araba.Iceride)) { bool oturan = Oturuyor(k); k.Oynat(tel && k == o.Oyuncu.K ? "telefon" : oturan ? (a.anim == "otur_cay" ? "otur_cay" : "otur") : string.IsNullOrEmpty(a.anim) ? "konus1" : a.anim); }
                 Arayuz.I.KonusmaGoster(Veri.Ad(a.k), a.m, a.alt); float sure = SesYonetici.I.Soyle(a.ses, k, a.m, uzaktan) + .18f; if (o.Hizli) sure = .05f; for (float t = 0; t < sure; t += Time.deltaTime) { yield return null; if (Arayuz.I.AtlaAl() && t > .15f) break; } SesYonetici.I.Sus(); if (k) { onceki = k; } oncekiKim = a.k;
@@ -51,9 +51,17 @@ public class SohbetYonetici : MonoBehaviour
     static Vector3 Duz(Vector3 v) { v.y = 0; return v.sqrMagnitude < .001f ? Vector3.forward : v; }
     void Don(Karakter k, Vector3 p) { if (Oturuyor(k) || k.Kim == "mujgan" || Oyun.I.Araba.Iceride) return; var t = k == Oyun.I.Oyuncu.K ? Oyun.I.Oyuncu.transform : k.transform; StartCoroutine(Donus(t, Quaternion.LookRotation(Duz(p - t.position)))); }
     IEnumerator Donus(Transform t, Quaternion h) { for (float a = 0; a < .3f && t; a += Time.deltaTime) { t.rotation = Quaternion.Slerp(t.rotation, h, a / .3f); yield return null; } }
+    /// <summary>Oyuncu konuştuğu kişinin dibindeyse bir adım geri alınır; omuz üstü çekimde üst üste binmesinler.</summary>
+    static void AraAc(Karakter k)
+    {
+        var o = Oyun.I; if (o.Araba.Iceride || o.IcMekan != "" || !k.gameObject.activeInHierarchy) return; var f = o.Oyuncu.transform.position - k.transform.position; f.y = 0; if (f.magnitude > 1.05f) return;
+        var y0 = f.magnitude > .15f ? f.normalized : k.transform.forward;
+        foreach (var a in new[] { 0, 45, -45, 90, -90, 180 }) { var y = Quaternion.Euler(0, a, 0) * y0; var p = Oyun.Zemin(k.transform.position + y * 1.3f); if (Mathf.Abs(p.y - k.transform.position.y) > .5f || Physics.CheckCapsule(p + Vector3.up * .5f, p + Vector3.up * 1.5f, .28f, Kamera.MaskeCekim)) continue; o.Oyuncu.Isinla(p, Quaternion.LookRotation(-y)); return; }
+    }
     void KameraKur(Karakter k, Karakter d, bool ilk)
     {
         var o = Oyun.I; var kon = k ? k : o.Oyuncu.K; var kp = kon.Kafa.position; if (kon.Kim == "mujgan") { o.Kam.CekSabit(Vector3.Lerp(o.Oyuncu.transform.position + Vector3.up * 1.6f, kp, .35f) + kon.transform.right * .8f, kp, ilk, 40); return; }
+        if (Direksiyonda(kon)) { var at = o.Araba.transform; o.Kam.CekSabit(kp - at.right * 1.45f + at.forward * .8f - Vector3.up * .2f, kp - Vector3.up * .04f, true, 38); return; } // açık camdan
         var dp = d ? d.Kafa.position : kp + kon.transform.forward * 1.6f; o.Kam.Cek(kp, dp, ilk || true, kon.Kim.StartsWith("cocuk") ? 1.3f : 1.5f);
     }
 }

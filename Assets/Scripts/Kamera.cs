@@ -33,14 +33,16 @@ public class Kamera : MonoBehaviour
     /// <summary>Konuşanı, dinleyenin omuz hizasından gösterir. Araya duvar girerse öteki omza geçer.</summary>
     public void Cek(Vector3 konusan, Vector3 dinleyen, bool kes, float yakin = 1.55f)
     {
-        var d = konusan - dinleyen; d.y = 0; if (d.sqrMagnitude < .04f) d = Vector3.forward; d.Normalize(); var sag = Vector3.Cross(Vector3.up, d);
-        Vector3 en = konusan; float iyi = -1;
+        var d = konusan - dinleyen; d.y = 0; float ara = d.magnitude; if (ara < .2f) { d = Vector3.forward; ara = 9; } d.Normalize(); yakin = Mathf.Clamp(ara - .4f, .95f, yakin); // dinleyenin kafasının önünde kalır
+        var herkes = FindObjectsByType<Karakter>(FindObjectsSortMode.None); var sag = Vector3.Cross(Vector3.up, d);
+        Vector3 en = konusan; float iyi = -9;
         foreach (var yan in new[] { .62f, -.62f, 1.1f, -1.1f })
         {
             var p = konusan - d * yakin + sag * yan + Vector3.up * .08f; var y = p - konusan; float u = y.magnitude;
-            float s = Physics.SphereCast(konusan, .12f, y / u, out var h, u, Oyun.MaskeEngel) ? h.distance : u;
-            if (s > iyi + .1f) { iyi = s; en = konusan + y / u * Mathf.Max(.7f, s - .05f); }
-            if (s >= u - .01f) break;
+            float s = Physics.SphereCast(konusan, .12f, y / u, out var h, u, MaskeCekim) ? h.distance : u; bool acik = s >= u - .01f;
+            foreach (var k in herkes) { var b = k.Kafa.position - konusan; if (b.sqrMagnitude < .02f || b.sqrMagnitude > 9) continue; float t = Mathf.Clamp(Vector3.Dot(b, y / u), 0, u + .15f); if (t > .1f && (b - y / u * t).magnitude < .3f) { s -= 1; acik = false; break; } } // araya giren biri var mı
+            if (s > iyi + .1f) { iyi = s; en = konusan + y / u * Mathf.Max(.7f, (h.collider ? h.distance : u) - .05f); }
+            if (acik) break;
         }
         CekSabit(en, konusan + sag * .08f + Vector3.down * .06f, kes, 42);
     }
@@ -48,6 +50,8 @@ public class Kamera : MonoBehaviour
     {
         mod = Mod.Cekim; cekP = p; cekBak = bak; fovHedef = f; if (kes) { transform.position = p; odak = bak; fov = f; transform.LookAt(bak); }
     }
+    /// <summary>Çekimde duvarın yanında araba ve büyük eşya da engeldir.</summary>
+    public static int MaskeCekim => Oyun.MaskeEngel | LayerMask.GetMask("Araba", "Orta");
     Vector3 Hedef()
     {
         var o = Oyun.I; if (mod == Mod.Araba || donus == Mod.Araba && o.Araba.Iceride) return o.Araba.transform.position + Vector3.up * 1.5f;
@@ -76,6 +80,7 @@ public class Kamera : MonoBehaviour
                     var hedef = Hedef(); odak = mod == Mod.Araba ? hedef : Vector3.Lerp(odak, hedef, 1 - Mathf.Exp(-14 * dt)); if ((odak - hedef).sqrMagnitude > 25) odak = hedef;
                     var q = Quaternion.Euler(pit, yaw, 0); var geri = q * Vector3.back; float u = uzak;
                     if (Physics.SphereCast(odak, .22f, geri, out var h, uzak, Oyun.MaskeEngel)) u = Mathf.Max(.9f, h.distance);
+                    if (mod == Mod.Takip && Physics.CheckSphere(odak + geri * u, .2f, MaskeCekim) && Physics.SphereCast(odak, .18f, geri, out h, u, MaskeCekim)) u = Mathf.Max(.9f, h.distance); // tezgâhın, arabanın içine girmesin
                     mesafe = u < mesafe ? Mathf.Lerp(mesafe, u, 1 - Mathf.Exp(-22 * dt)) : Mathf.Lerp(mesafe, u, 1 - Mathf.Exp(-3.5f * dt));
                     transform.SetPositionAndRotation(odak + geri * mesafe + (mod == Mod.Araba ? Vector3.zero : q * Vector3.right * .38f * Mathf.Clamp01((mesafe - 1) / 2)), q); break;
                 }
