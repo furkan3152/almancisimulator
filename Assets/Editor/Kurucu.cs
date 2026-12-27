@@ -157,7 +157,7 @@ public class Ithalat : AssetPostprocessor
     void OnPreprocessModel()
     {
         if (!assetPath.StartsWith("Assets/Models")) return; var m = (ModelImporter)assetImporter; bool kar = assetPath.Contains("/Karakter/"), an = assetPath.EndsWith("animasyon.fbx"); m.importCameras = m.importLights = m.importVisibility = m.importBlendShapes = false; m.meshCompression = ModelImporterMeshCompression.Low; m.isReadable = false; m.importNormals = ModelImporterNormals.Import; m.importTangents = ModelImporterTangents.None; m.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription; m.materialLocation = ModelImporterMaterialLocation.InPrefab;
-        foreach (var p in Directory.GetFiles("Assets/Materials", "*.mat")) { string ad = Path.GetFileNameWithoutExtension(p); var mt = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/" + ad + ".mat"); if (mt) m.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), ad), mt); }
+        if (Directory.Exists("Assets/Materials")) foreach (var p in Directory.GetFiles("Assets/Materials", "*.mat")) { string ad = Path.GetFileNameWithoutExtension(p); var mt = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/" + ad + ".mat"); if (mt) m.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), ad), mt); }
         m.animationType = kar ? ModelImporterAnimationType.Generic : ModelImporterAnimationType.None; if (kar) { m.avatarSetup = ModelImporterAvatarSetup.NoAvatar; m.optimizeGameObjects = false; } m.importAnimation = an; if (an) { m.animationCompression = ModelImporterAnimationCompression.Optimal; m.resampleCurves = true; }
     }
     void OnPreprocessAnimation()
