@@ -9,6 +9,8 @@ public class Isler : MonoBehaviour
     void Awake() => I = this;
     public void ListeAc()
     {
+        if (O.D.hikaye && O.D.gorev == 11) { A.Bildir("Bugün olmaz", "Düğün var, iş beklesin."); return; }
+        if (!Var && O.Oyuncu.Kiyafet == "orhan_is") { A.Bildir("Elin dolu", "Önce elindeki işi bitir."); return; }
         if (Var) { Birak(); A.Bildir("İşi bıraktın", "Yarım kalan işin parası yok."); return; }
         A.Liste("Gizli işler", "İş kıyafeti giyersin. Tanıdıkların yanından geçme, seni tanırlar.", new List<Madde> { new("Turist gezdir", "Arabayla · 150 € civarı", () => Basla(Turist()), O.IcMekan == "", "ikon_araba"), new("Simit sat", "Yürüyerek · 3.500 TL civarı", () => Basla(Simit()), O.IcMekan == "" && O.D.enerji > 15, "ikon_simit"), new("Koli taşı", "Yürüyerek, süreli · koli başı 1.300 TL", () => Basla(Koli()), O.IcMekan == "" && O.D.enerji > 20, "ikon_canta"), new("Gelin arabası", "Arabayla · yavaş git, kornaya bas · 6.000 TL civarı", () => Basla(Gelin()), O.IcMekan == "", "ikon_korna") });
     }
@@ -71,10 +73,10 @@ public class Isler : MonoBehaviour
         if (O.Durumu != OyunDurumu.Oynuyor) return;
         if (O.IcMekan == "ic_kahvehane" && Random.value < Time.deltaTime * .08f) { string k = Random.value < .5f ? "rifat" : "nevzat"; if (O.KisiVar(k)) SesYonetici.I.LafAt("kahve", O.Kisi(k), k, 18); }
         if (O.IcMekan != "") return;
-        if (Var && Time.time > yakT && (tanidikT -= Time.deltaTime) < 0) { tanidikT = .4f; bool araba = O.Araba.Iceride; if (araba && O.Araba.Hiz > 4) return; foreach (var k in tanidik) { if (k == "emre" || k == isveren || !O.KisiVar(k)) continue; var t = O.Kisi(k); var p = O.Oyuncu.transform.position; float d = Vector3.Distance(t.transform.position, p); if (d > (araba ? 6 : 7.5f) || Physics.Linecast(t.Kafa.position, p + Vector3.up * 1.5f, Oyun.MaskeEngel)) continue; yakT = Time.time + 16; t.Oynat("sasir"); t.Bak(O.Oyuncu.K.Kafa); O.FoyaEkle(9); A.Bildir("Yakalanıyordun!", $"{Veri.Ad(k)} \"Bu adam Orhan'a ne kadar benziyor!\" dedi."); StartCoroutine(Toparla(k)); break; } }
-        else if (!Var && O.D.gorev > 4 && Random.value < Time.deltaTime * .05f) { Karakter en = null; string ek = null; float m = 81; foreach (var k in tanidik) { if (!O.KisiVar(k)) continue; var t = O.Kisi(k); float d = (t.transform.position - O.Oyuncu.transform.position).sqrMagnitude; if (d < m) { m = d; en = t; ek = k; } } if (en) { if (SesYonetici.I.LafAt("sokak", en, ek, 22)) { en.Bak(O.Oyuncu.K.Kafa); StartCoroutine(Toparla(ek)); } } }
+        if (Var && Time.time > yakT && (tanidikT -= Time.deltaTime) < 0) { tanidikT = .4f; bool araba = O.Araba.Iceride; if (araba && O.Araba.Hiz > 4) return; foreach (var k in tanidik) { if (k == "emre" || k == isveren || !O.KisiVar(k)) continue; var t = O.Kisi(k); var p = O.Oyuncu.transform.position; float d = Vector3.Distance(t.transform.position, p); if (d > (araba ? 6 : 7.5f) || Physics.Linecast(t.Kafa.position, p + Vector3.up * 1.5f, Oyun.MaskeEngel)) continue; yakT = Time.time + 16; string eski = t.Simdiki; t.Oynat(t.Oturuyor ? "otur_sasir" : "sasir"); t.Bak(O.Oyuncu.K.Kafa); O.FoyaEkle(9); A.Bildir("Yakalanıyordun!", $"{Veri.Ad(k)} \"Bu adam Orhan'a ne kadar benziyor!\" dedi."); StartCoroutine(Toparla(k, eski)); break; } }
+        else if (!Var && !O.Araba.Iceride && O.D.gorev > 4 && Random.value < Time.deltaTime * .05f) { Karakter en = null; string ek = null; float m = 81; foreach (var k in tanidik) { if (!O.KisiVar(k)) continue; var t = O.Kisi(k); float d = (t.transform.position - O.Oyuncu.transform.position).sqrMagnitude; if (d < m) { m = d; en = t; ek = k; } } if (en) { string eski = en.Simdiki; if (SesYonetici.I.LafAt("sokak", en, ek, 22)) { en.Bak(O.Oyuncu.K.Kafa); StartCoroutine(Toparla(ek, eski)); } } }
     }
-    IEnumerator Toparla(string k) { yield return new WaitForSeconds(4); if (O.KisiVar(k) && O.IcMekan == "" && O.Durumu == OyunDurumu.Oynuyor) { O.Kisi(k).Bak(null); O.Kisi(k).Oynat("idle"); } }
+    IEnumerator Toparla(string k, string anim) { yield return new WaitForSeconds(4); if (O.KisiVar(k) && O.IcMekan == "" && O.Durumu == OyunDurumu.Oynuyor) { O.Kisi(k).Bak(null); O.Kisi(k).Oynat(string.IsNullOrEmpty(anim) ? "idle" : anim); } }
 
     /// <summary>Gözlük düğmesi. Kalabalıkta etkili; aynı yerde tekrarı işe yaramaz.</summary>
     public void HavaAt()

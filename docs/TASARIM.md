@@ -9,7 +9,7 @@ Orhan Dönmez (48), Almanya'da fabrikada bantta çalışır ve **orada mutludur*
 
 **Hedef (tek cümle):** Alkışa dayanamayıp yeğeninin düğününü üstlendi; cebinde para yok, on günde altmış bin lira bulacak ve kimse çalıştığını görmeyecek.
 
-- **Düğün defteri** (0–60.000 TL): salon 20.000, takı 15.000, gelinlik 12.000, yemek 13.000. Ekranda hep durur. Gün dolarsa düğün üç gün ertelenir, hava düşer; oyun bitmez.
+- **Düğün defteri** (0–60.000 TL): salon 20.000, takı 15.000, gelinlik 12.000, yemek 13.000. Ekranda hep durur. Gün dolar ve para eksikse düğün üç gün ertelenir, hava düşer; oyun bitmez.
 - **Hava** (0–100): mahallenin gözündeki yerin. Yükseldikçe esnaf "gurbetçi tarifesi" uygular (1,0→1,9).
 - **Şüphe** (0–100): gizli işte tanıdığa görünmek artırır. 100 olunca foya çıkar: hava yarıya iner.
 - **Tokluk, Enerji**: hafif ihtiyaçlar, ceza değil ritim. **€ ve TL**: kur her gün oynar.
@@ -24,7 +24,7 @@ Etnik/dini aşağılama, küfür, gerçek kişi ve gerçek marka yok. Mahalleli 
 1. **Kornayla Giriş** – Boğaz, köprü, telefon; aile kapıda bekler.
 2. **Hediyeler** – herkese doğru hediyeyi ver.
 3. **Akşam Sofrası** – "Almanya nasıl?" "Kötü." "E dön." "Kurulu düzenim var." Emre, Elif'i istediğini söyler.
-4. **Mahalleyle Tanış** – bakkal Kadir, Elif, kıraathane, Hollandacı Rüstem ile zar.
+4. **Mahalleyle Tanış** – bakkal Kadir, Elif, kıraathane, Hollandalı Rüstem ile zar.
 5. **Kız İsteme** – berber, takım elbise, tuzlu kahve. Orhan gaza gelir: "Düğünü ben yapıyorum!" **Serbest gezinti burada açılır.**
 6. **Salon** – Tayfun'un hesabı, gizli işler, ilk 20.000.
 7. **Takılar** – kuyumcu; kiralama şirketi arar.
@@ -50,7 +50,7 @@ Belge sahteciliği, kaçak gidiş, kurum ya da ülke suçlaması yok. Şaka rand
 
 ## Hassasiyet ve hukuk
 - Başörtülü karakterler yalnız mahallenin doğal parçası: konuşmaz, laf atmaz, şakanın konusu olmaz. Cami de yalnız mekândır.
-- Orhan yolu, köprüyü, hizmeti genel sözlerle över ("devlet düşünüyor", "adamlar yapıyor"). Parti, kişi, kurum ve seçim adı geçmez; övgünün ardından yönetimle alay edilmez, şaka hep Orhan'a döner.
+- Orhan yolu, köprüyü, hizmeti genel sözlerle över. Parti, kişi, kurum ve seçim adı geçmez; övgünün ardından yönetimle alay edilmez, şaka hep Orhan'a döner.
 - Kız istemedeki geleneksel söz ("Allah'ın emri…") ciddi söylenir, şakası yapılmaz.
 - Din, siyaset, etnik köken, gerçek kişi, gerçek marka ve gerçek dükkân adı yok. Polis ve gümrük sahnesinde rüşvet yok.
 - Kumar yok: tavla ve zar çayına, yemeğine. Gerçek parayla satın alma yok.

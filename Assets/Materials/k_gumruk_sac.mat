@@ -43,6 +43,7 @@ Material:
     - _Kaynak: 1
     - _Kes: 1
     - _Parlak: 0
+    - _SisPay: 1
     - _ZYaz: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}

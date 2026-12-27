@@ -703,7 +703,7 @@
     },
     {
      "k": "orhan",
-     "m": "Siz burada cennettesiniz, haberiniz yok. Yol var, köprü var, hastaneler otel gibi.",
+     "m": "Siz burada cennettesiniz, haberiniz yok. Deniz var, güneş var, hastaneler otel gibi.",
      "ses": "q3_sofra_15",
      "anim": "otur_konus2"
     },
@@ -777,7 +777,7 @@
     },
     {
      "k": "orhan",
-     "m": "Hangi Rüstem? Hollandacı Rüstem mi?",
+     "m": "Hangi Rüstem? Hollandalı Rüstem mi?",
      "ses": "q3_emre_06",
      "anim": "otur_sasir"
     },
@@ -887,7 +887,7 @@
     },
     {
      "k": "elif",
-     "m": "Hoş geldiniz Orhan abi. Emre sizi çok anlattı.",
+     "m": "Hoş geldiniz Orhan amca. Emre sizi çok anlattı.",
      "ses": "q4_bakkal_08",
      "anim": "selam"
     },
@@ -960,7 +960,7 @@
     },
     {
      "k": "elif",
-     "m": "Olsun Orhan abi. Emre biraz abartmış demek ki.",
+     "m": "Olsun Orhan amca. Emre biraz abartmış demek ki.",
      "ses": "q4_bakkal_15",
      "anim": "gul"
     },
@@ -1341,7 +1341,7 @@
     },
     {
      "k": "elif",
-     "m": "Buyurun Orhan abi.",
+     "m": "Buyurun Orhan amca.",
      "ses": "q5_isteme_11",
      "anim": "cay_tasi"
     },
@@ -1385,7 +1385,7 @@
     },
     {
      "k": "elif",
-     "m": "Orhan abi, siz Emre'nin kahvesini içmişsiniz! Dört kaşık tuz vardı onda.",
+     "m": "Orhan amca, siz Emre'nin kahvesini içmişsiniz! Dört kaşık tuz vardı onda.",
      "ses": "q5_soz_03",
      "anim": "gul"
     },
@@ -1739,7 +1739,7 @@
    "adimlar": [
     {
      "k": "elif",
-     "m": "Orhan abi, ne olur masraf etmeyin. Bir yüzük, bir bilezik yeter bana.",
+     "m": "Orhan amca, ne olur masraf etmeyin. Bir yüzük, bir bilezik yeter bana.",
      "ses": "q7_kuyumcu_01",
      "anim": "konus1"
     },
@@ -2172,7 +2172,7 @@
      "k": "rustem",
      "m": "Kardeşim, şunun ucundan bir tutar mısın? Belim koptu.",
      "ses": "q9_rustem_01",
-     "anim": "tasi"
+     "anim": "konus2"
     },
     {
      "k": "orhan",
@@ -2904,7 +2904,8 @@
      "k": "orhan",
      "m": "Cebimde bir şey kalmadı Emre. Gel, bir sarılayım sana.",
      "ses": "q11_taki_06",
-     "anim": "saril"
+     "anim": "saril",
+     "kime": "emre"
     },
     {
      "k": "sercan",
@@ -2919,7 +2920,8 @@
      "k": "emre",
      "m": "Dayı, hakkını ödeyemem. Sen gerçekten büyük adamsın.",
      "ses": "q11_taki_08",
-     "anim": "saril"
+     "anim": "saril",
+     "kime": "orhan"
     },
     {
      "k": "orhan",
@@ -3057,7 +3059,7 @@
     },
     {
      "k": "orhan",
-     "m": "Kalıyorum. Gider arabayı teslim ederim, fabrikayla da konuşur dönerim.",
+     "m": "Kalıyorum. Arabayı götürüp teslim ederim, işten de ayrılır gelirim.",
      "ses": "q12_karar_07",
      "anim": "konus_heyecan"
     },
@@ -3266,7 +3268,7 @@
     },
     {
      "k": "orhan",
-     "m": "Yarın da söylerim. Almanya'da bizim oradaki ufacık köprü üç senedir tamirde.",
+     "m": "Yarın da söylerim. Bizim Almanya'daki ufacık köprü üç senedir tamirde.",
      "ses": "o_iskele_03",
      "anim": "gul"
     },
@@ -3292,7 +3294,7 @@
     },
     {
      "k": "orhan",
-     "m": "Nereden bileyim? Kim yaptıysa eline sağlık.",
+     "m": "Nereden bileyim? Üstünden geçiyorum ya, o bana yeter.",
      "ses": "o_yol_03",
      "anim": "omuz_silk"
     },
@@ -3338,13 +3340,13 @@
     },
     {
      "k": "dilara",
-     "m": "Ay evet abi. Köln'de tren hep geç kalıyor.",
+     "m": "Evet abi, dakikası dakikasına.",
      "ses": "o_vapur_02",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Sorma! Ben geçen kış bir saat bekledim, ayaklarım dondu.",
+     "m": "Ben Almanya'da geçen kış treni bir saat bekledim, ayaklarım dondu.",
      "ses": "o_vapur_03",
      "anim": "konus1"
     },
@@ -3370,7 +3372,7 @@
    "adimlar": [
     {
      "k": "orhan",
-     "m": "Merdivenleri bile boyamışlar, rengârenk! Adamlar yapıyor Cenk, yapıyor!",
+     "m": "Merdivenleri bile boyamışlar, rengârenk! Kim yaptıysa eline sağlık Cenk.",
      "ses": "o_merdiven_01",
      "anim": "anlat_buyuk"
     },
@@ -3408,7 +3410,7 @@
    "adimlar": [
     {
      "k": "orhan",
-     "m": "Sahili ne hâle getirmişler, cennet gibi! Almanlar görse kıskanır valla.",
+     "m": "Sahili ne hâle getirmişler, cennet gibi! Bizim oradakiler görse kıskanır valla.",
      "ses": "o_sahil_01",
      "anim": "konus_heyecan"
     },
@@ -3790,19 +3792,19 @@
     },
     {
      "k": "kadir",
-     "m": "Ne parası Orhan Bey?",
+     "m": "Ne parası Orhan Bey? Bunlar depozitolu değil ki.",
      "ses": "s_kadir_1_02",
      "anim": "sasir"
     },
     {
      "k": "orhan",
-     "m": "Almanya'da boş şişeyi markete götürüyorsun, para veriyorlar.",
+     "m": "Almanya'da her şişeye para veriyorlar Kadir.",
      "ses": "s_kadir_1_03",
      "anim": "konus2"
     },
     {
      "k": "kadir",
-     "m": "Bizde öyle bir şey yok Orhan Bey. Siz bırakın, ben atarım.",
+     "m": "Bunları almazlar Orhan Bey. Siz bırakın, ben atarım.",
      "ses": "s_kadir_1_04",
      "anim": "konus1"
     },
@@ -4588,7 +4590,7 @@
    "adimlar": [
     {
      "k": "elif",
-     "m": "Orhan abi, Emre \"Almanya'da yaşayalım\" diyor. Orası gerçekten kötü mü?",
+     "m": "Orhan amca, Emre \"Almanya'da yaşayalım\" diyor. Orası gerçekten kötü mü?",
      "ses": "s_elif_1_01",
      "anim": "konus1"
     },
@@ -4612,7 +4614,7 @@
     },
     {
      "k": "elif",
-     "m": "Abi bunlar o kadar kötü şeyler değil ki.",
+     "m": "Amca bunlar o kadar kötü şeyler değil ki.",
      "ses": "s_elif_1_05",
      "anim": "gul"
     },
@@ -4632,7 +4634,7 @@
    "adimlar": [
     {
      "k": "elif",
-     "m": "Orhan abi, babam evde hep sizden bahsediyor.",
+     "m": "Orhan amca, babam evde hep sizden bahsediyor.",
      "ses": "s_elif_2_01",
      "anim": "konus1"
     },
@@ -4932,6 +4934,41 @@
    "grup": "kornali",
    "m": "Orhan abi! Hoş geldin abi!",
    "ses": "laf_kornali_07"
+  },
+  {
+   "id": "laf_sokak_son_01",
+   "k": "kadir",
+   "grup": "sokak_son",
+   "m": "Orhan abi, kolay gelsin! Soğuk su vereyim mi?",
+   "ses": "laf_sokak_son_01"
+  },
+  {
+   "id": "laf_sokak_son_02",
+   "k": "bulent",
+   "grup": "sokak_son",
+   "m": "Orhan abi, kiralık mı arıyorsun? Benim taksi ne güne duruyor!",
+   "ses": "laf_sokak_son_02"
+  },
+  {
+   "id": "laf_esnaf_son_01",
+   "k": "kadir",
+   "grup": "esnaf_son",
+   "m": "Peynir taze geldi Orhan abi, bir tadına bak.",
+   "ses": "laf_esnaf_son_01"
+  },
+  {
+   "id": "laf_foya_son_01",
+   "k": "nevzat",
+   "grup": "foya_son",
+   "m": "Yine mi iş Orhan? Azıcık otur da dinlen oğlum.",
+   "ses": "laf_foya_son_01"
+  },
+  {
+   "id": "laf_foya_son_02",
+   "k": "bulent",
+   "grup": "foya_son",
+   "m": "Abi sen izinde değil miydin? Bizden çok çalışıyorsun!",
+   "ses": "laf_foya_son_02"
   },
   {
    "id": "laf_foya_01",

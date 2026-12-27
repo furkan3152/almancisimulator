@@ -26,8 +26,13 @@ public class Oyuncu : MonoBehaviour
     public void ArabadanIn()
     {
         var a = Oyun.I.Araba; a.Dur(); a.Iceride = false; transform.SetParent(null);
-        Vector3 p = a.transform.position - a.transform.right * 1.9f;
-        if (Physics.CheckCapsule(p + Vector3.up * .6f, p + Vector3.up * 1.5f, .3f, LayerMask.GetMask("Bina"))) p = a.transform.position + a.transform.right * 1.9f;
+        // Sol kapı, sağ kapı, arka, ön: duvarın ya da başka arabanın içine düşmeyen ilk yer
+        var at = a.transform; Vector3 p = at.position - at.right * 1.9f, bas = at.position + Vector3.up; int mk = LayerMask.GetMask("Bina", "Kucuk", "Orta", "Araba");
+        foreach (var d in new[] { -at.right * 1.9f, at.right * 1.9f, -at.forward * 3.2f, at.forward * 3.2f, (-at.right - at.forward) * 2.6f, (at.right - at.forward) * 2.6f })
+        {
+            var h = Oyun.Zemin(at.position + d); bool dolu = Physics.CheckCapsule(h + Vector3.up * .6f, h + Vector3.up * 1.5f, .3f, mk) || Physics.Linecast(bas, h + Vector3.up, LayerMask.GetMask("Bina", "Kucuk", "Orta")) || Mathf.Abs(h.y - at.position.y) > 1.2f;
+            if (!dolu) { p = h; break; }
+        }
         Isinla(Oyun.Zemin(p), a.transform.rotation); K.Oynat("idle", 0); SesYonetici.I.Efekt("kapi_araba"); Oyun.I.Kam.TakipModu();
     }
     void Update()

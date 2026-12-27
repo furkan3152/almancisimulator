@@ -733,7 +733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Karakter
   Kim: 
-  AnimKalca: {x: -0.0486051, y: 0.9659281, z: -0.0033367672}
+  AnimKalca: {x: -0.0263178, y: 0.9666185, z: -0.0033367672}
 --- !u!1 &6518854218206462350
 GameObject:
   m_ObjectHideFlags: 0

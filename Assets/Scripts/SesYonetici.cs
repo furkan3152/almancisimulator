@@ -79,7 +79,7 @@ public class SesYonetici : MonoBehaviour
     public bool LafAt(string grup, Karakter kim, string kisi = null, float ara = 9)
     {
         if (Konusuyor || Time.time - sonLaf < ara || Oyun.I.Durumu != OyunDurumu.Oynuyor) return false;
-        var l = LafCek(grup, kisi); if (l == null) return false;
+        Laf l = null; if (Oyun.I.D.Var("itiraf_bitti") && Oyun.I.D.gorev > 11) l = LafCek(grup + "_son", kisi); l ??= LafCek(grup, kisi); if (l == null) return false; // foya ortaya çıktıktan sonra mahallenin ağzı değişir
         sonLaf = Time.time; float s = Soyle(l.ses, kim, l.m); Arayuz.I.AltYazi(Veri.Ad(l.k), l.m, s + .4f); return true;
     }
 

@@ -30,6 +30,13 @@ public class Araba : MonoBehaviour
     float sahneT = -9, carpT = -9, keyifT = 40; string carpan = "orhan_carp";
     /// <summary>Neye çarptığımızı tutar: Orhan duvara başka, arabaya başka, insana başka söylenir.</summary>
     void OnCollisionEnter(Collision c) { if (c.collider.gameObject.layer == 8) return; carpT = Time.time; int k = c.collider.gameObject.layer; carpan = k == 11 ? "orhan_carp_araba" : k == 10 ? "orhan_carp_insan" : "orhan_carp"; }
+    /// <summary>Yayaya çarpınca araba durur, yaya kenara kaçar.</summary>
+    void OnTriggerEnter(Collider c)
+    {
+        if (c.gameObject.layer != 10 || !Iceride || Mathf.Abs(Hiz) < 2 || Oyun.I.Durumu != OyunDurumu.Oynuyor) return; carpT = Time.time; Hiz *= .12f; frenSes.volume = .5f * SesYonetici.I.EfektSes; frenSes.Play(); SesYonetici.I.LafAt("orhan_carp_insan", Oyun.I.Oyuncu.K, null, 5);
+        if (c.TryGetComponent<Karakter>(out var k) && !Yayalar.I.Kacir(k, transform) && !k.Oturuyor) k.Oynat("sasir");
+    }
+    static readonly Vector3[] kose = { new(-.75f, 0, 1.4f), new(.75f, 0, 1.4f), new(-.75f, 0, -1.4f), new(.75f, 0, -1.4f) }; readonly Vector3[] k = new Vector3[4];
     void FixedUpdate()
     {
         if (Time.time - sahneT < .3f) return; float dt = Time.fixedDeltaTime; bool sur = Iceride && Oyun.I.Durumu == OyunDurumu.Oynuyor; float gaz = 0, dir = 0;
@@ -43,7 +50,7 @@ public class Araba : MonoBehaviour
         don = Mathf.MoveTowards(don, dir, dt * (Mathf.Abs(dir) > .05f ? 3.2f : 5)); float aci = don * Mathf.Lerp(34, 13, Mathf.Abs(Hiz) / 17f);
         donus += Hiz / 2.75f * Mathf.Tan(aci * Mathf.Deg2Rad) * Mathf.Rad2Deg * dt;
         // Zemine oturma: dört köşeden ışın
-        Vector3 orta = rb.position; var yq = Quaternion.Euler(0, donus, 0); float y = 0; int n = 0; var k = new Vector3[4]; Vector3[] kose = { new(-.75f, 0, 1.4f), new(.75f, 0, 1.4f), new(-.75f, 0, -1.4f), new(.75f, 0, -1.4f) };
+        Vector3 orta = rb.position; var yq = Quaternion.Euler(0, donus, 0); float y = 0; int n = 0;
         for (int i = 0; i < 4; i++) { var b = orta + yq * kose[i] + Vector3.up * 1.4f; if (Physics.Raycast(b, Vector3.down, out var h, 5, Oyun.MaskeZemin)) { k[i] = h.point; y += h.point.y; n++; } else k[i] = b + Vector3.down * 1.4f; }
         var nn = Vector3.Cross(k[0] - k[3], k[1] - k[2]).normalized; if (nn.y < 0) nn = -nn; if (nn.y < .7f) nn = Vector3.up; normal = Vector3.Slerp(normal, nn, dt * 9);
         var rot = Quaternion.LookRotation(Vector3.ProjectOnPlane(yq * Vector3.forward, normal), normal); rb.MoveRotation(rot);

@@ -19,7 +19,7 @@ public class Oyun : MonoBehaviour
 
     void Awake()
     {
-        I = this; MaskeZemin = LayerMask.GetMask("Zemin", "Ic"); MaskeEngel = LayerMask.GetMask("Zemin", "Bina", "Ic");
+        Physics.queriesHitTriggers = false; I = this; MaskeZemin = LayerMask.GetMask("Zemin", "Ic"); MaskeEngel = LayerMask.GetMask("Zemin", "Bina", "Ic");
         System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("tr-TR"); // 1.500 TL, 55,30
         Application.targetFrameRate = PlayerPrefs.GetInt("fps", 60); QualitySettings.vSyncCount = 0; Screen.sleepTimeout = SleepTimeout.NeverSleep;
         Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Karakter"), LayerMask.NameToLayer("Karakter"));
@@ -43,7 +43,7 @@ public class Oyun : MonoBehaviour
         if (id == "orhan") return Oyuncu.K;
         if (kisiler.TryGetValue(id, out var k) && k) return k;
         var y = Veri.Nokta(SabitKisiler.TryGetValue(id, out var s) ? s.nokta : "meydan");
-        return kisiler[id] = Karakter.Yarat(id, y.P, y.Q, transform, kilik.TryGetValue(id, out var kl) ? kl : null);
+        k = kisiler[id] = Karakter.Yarat(id, y.P, y.Q, transform, kilik.TryGetValue(id, out var kl) ? kl : null); k.CarpanEkle(); return k;
     }
     readonly Dictionary<string, string> kilik = new();
     /// <summary>Kişinin kıyafetini değiştirir (damatlık, gelinlik). null: gündelik.</summary>
@@ -171,7 +171,7 @@ public class Oyun : MonoBehaviour
         GunDongusu.I.Uygula(true); if (kacti) { FoyaEkle(12); if (D.taksitKacti >= 2) { D.HavaEkle(-15); Arayuz.I.Bildir("Çekici geldi", "Arabayı herkesin önünde çektiler. 150 € verip geri aldın."); if (!D.EuroOde(150)) D.euro = 0; D.taksitKacti = 0; } }
         Kaydet(); yield return Arayuz.I.Karart(0); DurumAyarla(eski == OyunDurumu.Sahne ? OyunDurumu.Sahne : OyunDurumu.Oynuyor); uyuyor = false;
     }
-    string DugunNot() { int k = D.dugunGunu - D.gun; return k <= 0 ? "Düğün bugün!" : D.defter >= D.DefterHedef ? (k == 1 ? "Düğün yarın." : $"Düğüne {k} gün var. Defter tamam.") : $"Düğüne {k} gün var. Deftere daha {D.DefterHedef - D.defter:N0} TL lazım."; }
+    string DugunNot() { int k = D.dugunGunu - D.gun; return k <= 0 ? D.defter >= D.DefterHedef ? "Düğün bugün!" : $"Düğün için son gün! Deftere daha {D.DefterHedef - D.defter:N0} TL lazım." : D.defter >= D.DefterHedef ? (k == 1 ? "Düğün yarın." : $"Düğüne {k} gün var. Defter tamam.") : $"Düğüne {k} gün var. Deftere daha {D.DefterHedef - D.defter:N0} TL lazım."; }
     public void Kaydet() { var p = IcMekan == "" ? Oyuncu.transform.position : donusYeri; D.x = p.x; D.y = p.y; D.z = p.z; D.konumVar = true; D.Kaydet(); }
 
     void Update()
@@ -180,11 +180,13 @@ public class Oyun : MonoBehaviour
         if (Durumu != OyunDurumu.Oynuyor) return;
         float dt = Time.deltaTime; D.saat += dt / 60f;                       // 1 gerçek saniye = 1 oyun dakikası
         D.tok = Mathf.Max(0, D.tok - dt * .055f); D.enerji = Mathf.Max(0, D.enerji - dt * (Oyuncu.Kosuyor ? .22f : .05f));
-        if (D.saat >= 26 && !Isler.I.Var) StartCoroutine(Uyu(true));
+        if (D.saat >= 26 && !Isler.I.Var) { if (Oyuncu.Kiyafet == "orhan_is") D.saat = 25.9f; else StartCoroutine(Uyu(true)); } // hikâyedeki gece işi yarıda kesilmez
         kayitT += dt; if (kayitT > 45 && IcMekan == "" && !Isler.I.Var) { kayitT = 0; Kaydet(); }
     }
-    void OnApplicationPause(bool p) { if (!p) return; if (Durumu is OyunDurumu.Oynuyor or OyunDurumu.Duraklat) Kaydet(); if (Durumu != OyunDurumu.Menu && !Arayuz.I.PanelAcik) Duraklat(true); }
-    void OnApplicationQuit() { if (Durumu is OyunDurumu.Oynuyor or OyunDurumu.Duraklat) Kaydet(); }
+    /// <summary>Sahne ortasında alınan kayıt ödemeyi iki kez yaptırır; yalnız serbest andayken kaydedilir.</summary>
+    public bool KayitUygun => Durumu == OyunDurumu.Oynuyor || Durumu == OyunDurumu.Duraklat && onceki == OyunDurumu.Oynuyor;
+    void OnApplicationPause(bool p) { if (!p) return; if (KayitUygun) Kaydet(); if (Durumu != OyunDurumu.Menu && !Arayuz.I.PanelAcik) Duraklat(true); }
+    void OnApplicationQuit() { if (KayitUygun) Kaydet(); }
 }
 
 public static class Renk

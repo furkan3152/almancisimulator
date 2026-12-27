@@ -26,9 +26,12 @@ for n, ham in enumerate(open(os.path.join(B, 'senaryo.txt'), encoding='utf8'), 1
     if l == '.': s['adimlar'].append(dict(son=True)); continue
     if l.startswith(':'): s['adimlar'].append(dict(etiket=l[1:])); continue
     if l.startswith('> '): s['adimlar'].append(dict(git=l[2:])); continue
-    m = re.match(r'(\w+)(?: \[(\w+)\])?: (.+)', l)
+    m = re.match(r'(\w+)(?: \[(\w+)(?:>(\w+))?\])?: (.+)', l)
     if not m or m[1] not in KISI: h(n, l); continue
-    no += 1; t, _, alt = m[3].partition(' || '); a = dict(k=m[1], m=t.strip(), ses=f"{s['id']}_{no:02d}", anim=m[2] or 'konus1')
+    no += 1; t, _, alt = m[4].partition(' || '); a = dict(k=m[1], m=t.strip(), ses=f"{s['id']}_{no:02d}", anim=m[2] or 'konus1')
+    if m[3]:
+        if m[3] not in KISI: h(n, l)
+        a['kime'] = m[3]
     if alt: a['alt'] = alt.strip()
     if len(t) > 125: h(n, f'uzun söz ({len(t)}): {t}')
     s['adimlar'].append(a)

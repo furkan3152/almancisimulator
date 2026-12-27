@@ -28,7 +28,7 @@ public class Durum
     public int DefterOde(int t) { t = Mathf.Min(t, DefterHedef - defter); if (t <= 0 || !TlOde(t)) return 0; defter += t; return t; }
     public int Servet => tl + Mathf.FloorToInt(euro * kur * .92f);
     /// <summary>Gün doldu, para tamam değil: düğün üç gün ertelenir, mahalle konuşur.</summary>
-    public bool DugunErtele() { if (!DefterAcik || gun <= dugunGunu || defter >= DefterHedef) return false; dugunGunu = gun + 3; erteleme++; HavaEkle(-12); return true; }
+    public bool DugunErtele() { if (DefterAcik && gorev < 11 && gun >= dugunGunu && (defter >= DefterHedef || Var("bin_kisi")) && !Var("mahalle_yapti")) { dugunGunu = gun + 2; return false; } /* para tamam ya da son borcu mahalle kapatacak, ama hikâye düğüne gelmedi: ceza yok */ if (!DefterAcik || gun <= dugunGunu || defter >= DefterHedef) return false; dugunGunu = gun + 3; erteleme++; HavaEkle(-12); return true; }
     public float kir;              // arabanın tozu 0-100
     public List<string> bayrak = new();
     public int isSayisi, cayIsmarlama, zarGalibiyet, turMetre, bufeSeviye;
@@ -82,10 +82,10 @@ public class Durum
         if (gun > taksitGunu) { taksitKacti++; taksitGunu = gun + 2; return true; }
         return false;
     }
-    public bool TaksitOde() { if (!EuroOde(Taksit)) return false; taksitGunu = Mathf.Max(gun, taksitGunu) + 4; taksitKacti = 0; Isaretle("taksit_odendi"); return true; }
+    public bool TaksitOde() { if (!EuroOde(Taksit)) return false; taksitGunu = Mathf.Max(gun, taksitGunu) + 5; taksitKacti = 0; Isaretle("taksit_odendi"); return true; }
 
     static string Yol => Path.Combine(Application.persistentDataPath, "kayit.json");
-    public static bool KayitVar => File.Exists(Yol);
+    public static bool KayitVar => File.Exists(Yol) || File.Exists(Yol + ".tmp"); // taşıma yarıda kaldıysa kayıt .tmp dosyasındadır
     public void Kaydet()
     {
         try { var g = Yol + ".tmp"; File.WriteAllText(g, JsonUtility.ToJson(this)); if (File.Exists(Yol)) File.Delete(Yol); File.Move(g, Yol); }
@@ -93,7 +93,7 @@ public class Durum
     }
     public static Durum Yukle()
     {
-        try { var d = JsonUtility.FromJson<Durum>(File.ReadAllText(Yol)); if (d != null && d.surum < 2) { if (d.hikaye && d.gorev < 99) d = new Durum(); d.surum = 2; } return d; } // eski hikâyenin yarım kaydı yeni hikâyeye uymaz
-        catch (Exception e) { Debug.LogWarning("Kayıt okunamadı: " + e.Message); return null; }
+        try { var d = JsonUtility.FromJson<Durum>(File.ReadAllText(File.Exists(Yol) ? Yol : Yol + ".tmp")); if (d != null && d.surum < 2) { if (d.hikaye && d.gorev < 99) d = new Durum(); d.surum = 2; } return d; } // eski hikâyenin yarım kaydı yeni hikâyeye uymaz
+        catch (Exception e) { Debug.LogWarning("Kayıt okunamadı: " + e.Message); try { File.Copy(Yol, Yol + ".bozuk", true); } catch { } return null; }
     }
 }

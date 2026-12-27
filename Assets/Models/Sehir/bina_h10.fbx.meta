@@ -192,6 +192,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: k_elif
+    second: {fileID: 2100000, guid: 4e0bab5f04b9cb01d9cce0dfe9b0a7ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_elif_sac
+    second: {fileID: 2100000, guid: 9f4f90255983f7bd1afdf097f556b0c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: k_emre
     second: {fileID: 2100000, guid: 76ecc04c0ef826b98b7f4cf86dd1859a, type: 2}
   - first:
@@ -199,6 +209,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: k_emre_sac
     second: {fileID: 2100000, guid: c979c9a2e8c76dc3591ca23f096db373, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_emre_takim
+    second: {fileID: 2100000, guid: c4a1548d1fa5f5db58e90b68e7267ce2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_emre_takim_sac
+    second: {fileID: 2100000, guid: c95ef874a6ec6bd08be2a6ac62619498, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -259,6 +279,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: k_kadir_sac
     second: {fileID: 2100000, guid: a79d694b9b8e7c45c8a6dbb517292b19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_kadir_takim
+    second: {fileID: 2100000, guid: e06a150a1ff6f6b48b59ace0a8dd684b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_kadir_takim_sac
+    second: {fileID: 2100000, guid: f5e970cd1e528d632b61d0d63dc15df7, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -369,6 +399,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: k_rifat_sac
     second: {fileID: 2100000, guid: 40bd24e29bdb81b1fbccc9d6a5b849b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_rustem
+    second: {fileID: 2100000, guid: ac14208a69648edd0b97361744a95dff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_rustem_sac
+    second: {fileID: 2100000, guid: 5d725cdeaa1bb05e6a39f33cc2a0fdc3, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

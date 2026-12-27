@@ -33,6 +33,8 @@ public class Karakter : MonoBehaviour
         }
         kirpma = Random.Range(1f, 4f);
     }
+    /// <summary>Araba çarpınca fark edilsin diye gövdeye tetik ekler; oyuncunun yolunu kapatmaz.</summary>
+    public void CarpanEkle() { gameObject.layer = LayerMask.NameToLayer("Karakter"); var c = gameObject.AddComponent<CapsuleCollider>(); c.isTrigger = true; c.center = new Vector3(0, .9f, 0); c.height = 1.8f; c.radius = .32f; }
     public void Oynat(string ad, float gecis = .25f, float hiz = 1)
     {
         if (anim) anim.speed = hiz;

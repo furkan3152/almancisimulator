@@ -6,7 +6,7 @@ public class Kamera : MonoBehaviour
 {
     enum Mod { Takip, Araba, Ic, Cekim, Menu } Mod mod = Mod.Menu, donus = Mod.Takip;
     float yaw, pit = 14, uzak = 4.6f, mesafe = 4.6f, elleT, sarsinti; Vector3 menuP, cekP, cekBak, odak; Camera cam; string icAd = ""; float fov = 55, fovHedef = 55;
-    void Awake() => cam = GetComponent<Camera>();
+    Light dolgu; void Awake() { cam = GetComponent<Camera>(); dolgu = new GameObject("Dolgu").AddComponent<Light>(); dolgu.transform.SetParent(transform, false); dolgu.transform.localPosition = new Vector3(-.5f, .5f, 0); dolgu.type = LightType.Point; dolgu.range = 5; dolgu.intensity = 1.5f; dolgu.color = new Color(1, .84f, .66f); dolgu.shadows = LightShadows.None; dolgu.enabled = false; }
     float menuA; public void MenuModu(Vector3 p, float a) { mod = Mod.Menu; menuP = p; menuA = a; Arka(false); }
     public void TakipModu() { mod = donus = Mod.Takip; uzak = 4.4f; fovHedef = 56; Arka(false); Arkaya(); }
     public void ArabaModu() { mod = donus = Mod.Araba; uzak = 7.2f; fovHedef = 60; Arka(false); Arkaya(); }
@@ -82,10 +82,10 @@ public class Kamera : MonoBehaviour
                     if (Physics.SphereCast(odak, .22f, geri, out var h, uzak, Oyun.MaskeEngel)) u = Mathf.Max(.9f, h.distance);
                     if (mod == Mod.Takip && Physics.CheckSphere(odak + geri * u, .2f, MaskeCekim) && Physics.SphereCast(odak, .18f, geri, out h, u, MaskeCekim)) u = Mathf.Max(.9f, h.distance); // tezgâhın, arabanın içine girmesin
                     mesafe = u < mesafe ? Mathf.Lerp(mesafe, u, 1 - Mathf.Exp(-22 * dt)) : Mathf.Lerp(mesafe, u, 1 - Mathf.Exp(-3.5f * dt));
-                    transform.SetPositionAndRotation(odak + geri * mesafe + (mod == Mod.Araba ? Vector3.zero : q * Vector3.right * .38f * Mathf.Clamp01((mesafe - 1) / 2)), q); break;
+                    var pp = odak + geri * mesafe; float omuz = mod == Mod.Araba ? 0 : .38f * Mathf.Clamp01((mesafe - 1) / 2); if (omuz > .01f && Physics.SphereCast(pp, .16f, q * Vector3.right, out h, omuz, MaskeCekim)) omuz = h.distance; transform.SetPositionAndRotation(pp + q * Vector3.right * omuz, q); break;
                 }
         }
         if (sarsinti > 0) { sarsinti -= dt * 1.6f; transform.position += Random.insideUnitSphere * sarsinti * .12f; }
-        OdaGuncelle(); cam.fieldOfView = fov;
+        OdaGuncelle(); cam.fieldOfView = fov; dolgu.enabled = mod == Mod.Cekim && GunDongusu.I.Gece && Oyun.I.IcMekan == ""; // gece konuşurken yüz seçilsin
     }
 }

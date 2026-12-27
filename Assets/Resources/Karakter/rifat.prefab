@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Karakter
   Kim: 
-  AnimKalca: {x: -0.0486051, y: 0.9659281, z: -0.0033367672}
+  AnimKalca: {x: -0.0263178, y: 0.9666185, z: -0.0033367672}
 --- !u!1 &2155450740511968821
 GameObject:
   m_ObjectHideFlags: 0
@@ -503,8 +503,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 290768135348981983}
   m_AABB:
-    m_Center: {x: 0.0031698793, y: 0.86197215, z: 0.03937316}
-    m_Extent: {x: 0.83635193, y: 1.2138284, z: 0.5300255}
+    m_Center: {x: 0.0031698793, y: 0.86197215, z: 0.045462504}
+    m_Extent: {x: 0.8367363, y: 1.2142129, z: 0.5364992}
   m_DirtyAABB: 0
 --- !u!1 &3630209286596375796
 GameObject:
