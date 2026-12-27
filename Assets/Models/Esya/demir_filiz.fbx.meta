@@ -1,0 +1,696 @@
+fileFormatVersion: 2
+guid: 7772b4d076b0538c3bdbc90ede3bb96e
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gok
+    second: {fileID: 2100000, guid: 2ec9f8244d4c6df1685d195606f0579c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Su
+    second: {fileID: 2100000, guid: 4910c711f3d7267b7845b05c430ccbbb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tabela
+    second: {fileID: 2100000, guid: 95d56ead046d84af69dfe09989d23fd3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: arc_boya
+    second: {fileID: 2100000, guid: cb837f2c79c1da5c5a04dc690a2968de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: arc_cam
+    second: {fileID: 2100000, guid: 0ee1d81fb0f636aa7a18c6070a6cdf07, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: arc_parca
+    second: {fileID: 2100000, guid: dc92b2128f09d555a83d83dc07ec55aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: arc_vapur
+    second: {fileID: 2100000, guid: a8518405dbcc79f1abe1b0dd41e765e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: esy_atlas
+    second: {fileID: 2100000, guid: ebf0fc5f70397484ebff80232c1ad28c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: esy_baski
+    second: {fileID: 2100000, guid: 7f05bfe97f25a84d6a1deafa93eb3c81, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: esy_cam
+    second: {fileID: 2100000, guid: da19899244fc2f96eb3ac76d382a1f45, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: esy_isik
+    second: {fileID: 2100000, guid: c657eb0e9ef6190dea5b56f191f2e73d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: esy_ph
+    second: {fileID: 2100000, guid: e6b492be7e9bbef2480f9624f5956d1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: esy_soz
+    second: {fileID: 2100000, guid: 334cfda23323ebbeb94af921914aa55f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: esy_yaprak_kes
+    second: {fileID: 2100000, guid: afcd2eb3a53690124ab39bb812ab9ba3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_bakkal
+    second: {fileID: 2100000, guid: 92cfd1eaee86b9e7398f617ddd0b2a8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_dugun
+    second: {fileID: 2100000, guid: feefca663afbbdfdb957dc0659ceb69a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_esya
+    second: {fileID: 2100000, guid: 6388811972337d563a5b0e432c8e21ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_hala
+    second: {fileID: 2100000, guid: f8945a47618e86a78a0feaf943320258, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_isik
+    second: {fileID: 2100000, guid: dcfcc4a2e4e745a1880d2afb0386ec9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_kadir
+    second: {fileID: 2100000, guid: 31bec78fdffb197fea222f1073cab9c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_kahvehane
+    second: {fileID: 2100000, guid: 0beb43b2ea65e187e87846fd06ec5fb1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_kes
+    second: {fileID: 2100000, guid: 2455b819e961b6072a3d8f9c70f2b92f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ic_sinir
+    second: {fileID: 2100000, guid: 285f47a52823f2ec4bd89f29a43059d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_amca2
+    second: {fileID: 2100000, guid: 0e915e66d9997b9d1ab2c2ce6fdfdb25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_amca2_sac
+    second: {fileID: 2100000, guid: b373a74426b8f52a0acfb24092d23f7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_bulent
+    second: {fileID: 2100000, guid: f89a333f61a0bc75dacda06ca0e8b865, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_bulent_sac
+    second: {fileID: 2100000, guid: 6de017c257c860646aac530256120629, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_cenk
+    second: {fileID: 2100000, guid: 7bec39ea4c54d93818e79cdc990327ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_cenk_sac
+    second: {fileID: 2100000, guid: 3e1a510166621860b888a0b9e88f4607, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_cocuk_e
+    second: {fileID: 2100000, guid: c535d8f88caeb74f2b1dfcce8b974574, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_cocuk_e_sac
+    second: {fileID: 2100000, guid: 42005a4eda75d8294a43f23b59198049, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_cocuk_k
+    second: {fileID: 2100000, guid: c4ce3ce4762af34789701f0fa16035b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_cocuk_k_sac
+    second: {fileID: 2100000, guid: f27f4a8e5f4cb4cb9b3ae73e14434d80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_dayi2
+    second: {fileID: 2100000, guid: a61a7e068ea125ca3a37a9cc3e1f0b84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_dayi2_sac
+    second: {fileID: 2100000, guid: 092248724b87cb5d8808aa4d9efd945f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_dilara
+    second: {fileID: 2100000, guid: 3239c50ce51e2143d9f6375153dcc095, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_dilara_sac
+    second: {fileID: 2100000, guid: c97db17bff910fd3da9174f9cefbe6c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_elif
+    second: {fileID: 2100000, guid: 4e0bab5f04b9cb01d9cce0dfe9b0a7ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_elif_sac
+    second: {fileID: 2100000, guid: 9f4f90255983f7bd1afdf097f556b0c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_emre
+    second: {fileID: 2100000, guid: 76ecc04c0ef826b98b7f4cf86dd1859a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_emre_sac
+    second: {fileID: 2100000, guid: c979c9a2e8c76dc3591ca23f096db373, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_emre_takim
+    second: {fileID: 2100000, guid: c4a1548d1fa5f5db58e90b68e7267ce2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_emre_takim_sac
+    second: {fileID: 2100000, guid: c95ef874a6ec6bd08be2a6ac62619498, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_gelin
+    second: {fileID: 2100000, guid: ed2bccfcc98a60e36854a15a2178ee36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_gelin_sac
+    second: {fileID: 2100000, guid: cccc5da0e2d63b5beb2a989e622ffe2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_genc_e
+    second: {fileID: 2100000, guid: 1021767077285157094846138104290a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_genc_e_sac
+    second: {fileID: 2100000, guid: 6c55787bddaa509bca832be6c2328243, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_genc_k
+    second: {fileID: 2100000, guid: aa3c05db4e4f1d84381cac72a6ee760d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_genc_k_sac
+    second: {fileID: 2100000, guid: 36a4c4a5db9199802a4b6396ec76f2b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_gumruk
+    second: {fileID: 2100000, guid: 89850c13f95bc142b9fa95368fa0cb23, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_gumruk_sac
+    second: {fileID: 2100000, guid: 54ef0be037286ea9faad6afdb61932d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_halime
+    second: {fileID: 2100000, guid: 00ba1516daa90e9eaa71ed2125d0e395, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_halime_sac
+    second: {fileID: 2100000, guid: c7e3f9e7b72c7634fb2cd779d0ce4a3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_kadir
+    second: {fileID: 2100000, guid: 5e4218a3bc8c5ac41a190699cfe99f22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_kadir_sac
+    second: {fileID: 2100000, guid: a79d694b9b8e7c45c8a6dbb517292b19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_kadir_takim
+    second: {fileID: 2100000, guid: e06a150a1ff6f6b48b59ace0a8dd684b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_kadir_takim_sac
+    second: {fileID: 2100000, guid: f5e970cd1e528d632b61d0d63dc15df7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_krueger
+    second: {fileID: 2100000, guid: dbd89958548c8b7c893f07623ddb2a1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_krueger_sac
+    second: {fileID: 2100000, guid: b854d5b804b73b797808f129bfab6bf7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_melisa
+    second: {fileID: 2100000, guid: 47203d3a709ba793daef08e95df50b22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_melisa_sac
+    second: {fileID: 2100000, guid: 4394f44b25533065caf4ecdb01fe9538, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_mujgan
+    second: {fileID: 2100000, guid: 5ee8b916e87a00a9ea55e1e2a9354fb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_mujgan_sac
+    second: {fileID: 2100000, guid: 11e16e089b977d2c8aee170e5e9cc0b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_nevzat
+    second: {fileID: 2100000, guid: 1e85a851c1bd0c0fe9f4c29ef8705830, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_nevzat_sac
+    second: {fileID: 2100000, guid: 175f5f1553c08c58ba5fbccc4a8bf110, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_nurten
+    second: {fileID: 2100000, guid: 801d667edce05b35bbfac58f8dea28c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_nurten_sac
+    second: {fileID: 2100000, guid: f9d726228c649f283a08d60727d0c7c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_orhan
+    second: {fileID: 2100000, guid: 00a9a6ed2d69aff4eb4c80f519d10eea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_orhan_is
+    second: {fileID: 2100000, guid: 71da088fde8e134429ef9c865a84ce86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_orhan_is_sac
+    second: {fileID: 2100000, guid: 8836c83439bd2936ebced45cd4122cc9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_orhan_sac
+    second: {fileID: 2100000, guid: 97e553e1299690339ad37a4c7af6998b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_orhan_takim
+    second: {fileID: 2100000, guid: 60d2772acb4c64bd899db644051bdc86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_orhan_takim_sac
+    second: {fileID: 2100000, guid: 0e7a5c659f8a406ec8be4c6ca6a42f36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_ozan
+    second: {fileID: 2100000, guid: 9b285ba032874723d88bf4123e929383, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_ozan_sac
+    second: {fileID: 2100000, guid: c56c3ebfefa54ba8292f19a9cf3236e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_polis
+    second: {fileID: 2100000, guid: d42de619537ae6464aee83a3d0133bc8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_polis_sac
+    second: {fileID: 2100000, guid: 12b9a11518a9ee87e80486d30f52a960, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_rifat
+    second: {fileID: 2100000, guid: 0ddf3e02534e3c0bc94b91ba8401313e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_rifat_sac
+    second: {fileID: 2100000, guid: 40bd24e29bdb81b1fbccc9d6a5b849b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_rustem
+    second: {fileID: 2100000, guid: ac14208a69648edd0b97361744a95dff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_rustem_sac
+    second: {fileID: 2100000, guid: 5d725cdeaa1bb05e6a39f33cc2a0fdc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_saban
+    second: {fileID: 2100000, guid: 055d19b12696ba579b68546b20de1bc5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_saban_sac
+    second: {fileID: 2100000, guid: c3f522991a19c1075bdfcfbddceb9fbb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_sercan
+    second: {fileID: 2100000, guid: 2ceac6e51f035e7288b161c0236e6c36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_sercan_sac
+    second: {fileID: 2100000, guid: 52dc4e3d0a05c6d0483597b137907e2b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_simitci
+    second: {fileID: 2100000, guid: 3d86f235b91e142c6a9a30ef644c5dad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_simitci_sac
+    second: {fileID: 2100000, guid: e81d790c2285f49bc83264e42acffa6a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_tayfun
+    second: {fileID: 2100000, guid: cf086e9f4d8a7d604a4cb14287004bbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_tayfun_sac
+    second: {fileID: 2100000, guid: 9d88f60e001c567e0bcf24509b21335b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_teyze2
+    second: {fileID: 2100000, guid: 43f7b178b74b43940bdb1604f8146407, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_teyze2_sac
+    second: {fileID: 2100000, guid: b1ae513857742a94aa0b68fe47c42b05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_turist_e
+    second: {fileID: 2100000, guid: 07ade7447820f4ca3a70be9837bddba9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_turist_e_sac
+    second: {fileID: 2100000, guid: ddc779c94959b7a9d8636720c6ab9086, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_turist_k
+    second: {fileID: 2100000, guid: a915dc9535aea570cb994312906c9054, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: k_turist_k_sac
+    second: {fileID: 2100000, guid: b2e4fe8294714a14e8b9f622f2da0f63, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_ahsap
+    second: {fileID: 2100000, guid: ebdd5729fad3bd3aa9484d547aa5c0a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_atlas
+    second: {fileID: 2100000, guid: c04deb20ed233add2b5712b3db13d6f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_beton
+    second: {fileID: 2100000, guid: c15172f531d47828e886ec0961fbe701, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_mozaik
+    second: {fileID: 2100000, guid: 25b694c241561bbcab52e8936dc75c3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_siva
+    second: {fileID: 2100000, guid: 6905a8e6a03b0f4df92ae269dd5b6fc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_tas
+    second: {fileID: 2100000, guid: 3d41e73728b459a5b9ae2bf5b547ae51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_tugla
+    second: {fileID: 2100000, guid: bb782fe6b75e5283a9e959658c043040, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_vitrin_isik
+    second: {fileID: 2100000, guid: 7e6c3402051c5912fb8491a7f031dfd2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ozl_yaprak_kes
+    second: {fileID: 2100000, guid: c5d28638afb381963981f1a3a87801b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_asfalt
+    second: {fileID: 2100000, guid: 22ae375ff54de7de9b058e84f73e2912, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_avlu
+    second: {fileID: 2100000, guid: d50e8d0bc57e3e2e7bb91e70b76ae97d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_cephe
+    second: {fileID: 2100000, guid: e9b0fb8da5bab624b90f50f244cb1221, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_cim
+    second: {fileID: 2100000, guid: 7dc40916b1d202ff488ce8b6248b34f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_demir_kes
+    second: {fileID: 2100000, guid: 82b4423cc758bf3e9a916587971b5151, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_duvar
+    second: {fileID: 2100000, guid: f01a667c124aa97a1a4fe44b035e008f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_kaldirim
+    second: {fileID: 2100000, guid: d8cf3c19b7c751566b314246fce5318d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_kopru_isik
+    second: {fileID: 2100000, guid: 99af4684da7fe8f0f9fa58b837d717fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_parke
+    second: {fileID: 2100000, guid: fbbd1b235d61bc548bc255aa797e235d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_ufuk
+    second: {fileID: 2100000, guid: 4a9aec0fac181a29cb5f3bd103cee2e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_ufuk_kes
+    second: {fileID: 2100000, guid: 8150e5bf11f9b73e390708f8ea2f3a82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_vitrin_isik
+    second: {fileID: 2100000, guid: 6476e1f3860e1a048a2285f54b8d4748, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seh_yesil_kes
+    second: {fileID: 2100000, guid: b9639f451d9cfb644a7b58961528cf15, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 1
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 0
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 2
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

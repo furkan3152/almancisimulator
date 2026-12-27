@@ -1,0 +1,982 @@
+// Oyunun bütün konuşmaları. Derle: python3 Tools/senaryo/derle.py
+// # sohbet_adı | kişi [hareket]: söz || altyazı | ? seçim başlar, - söz > etiket h+3 f+2 e-50 t-900 b=bayrak | :etiket | > etiket (atla) | .  (bitir) | = grup kişi: laf
+// Kural: herkes günlük Türkçe konuşur, cümle yarım bırakılmaz, Almanca söz varsa Türkçesi altta yazar.
+
+# q0_telefon
+melisa: Alo baba, vardın mı?
+orhan: Daha sınırdayım kızım, Kapıkule'de. Çok sıra var.
+melisa: İyi misin, yoruldun mu?
+orhan: İyiyim iyiyim. Belim tuttu biraz, geçer. Annen nasıl?
+melisa: İyi, selamı var. Baba arabaya dikkat et, kiralık o.
+orhan: Kızım bağırma, duyacaklar!
+melisa: Kim duyacak baba, telefondayız. Çizersen iki bin euro depozito yanıyor, haberin olsun.
+orhan: Tamam kızım, çizmem. Sen de kimseye kiralık deme, mahalle benim sansın.
+melisa: Geçen sene de bana sordular, "araba kimin" diye.
+orhan: Eee, ne dedin?
+melisa: "Babama sorun" dedim.
+orhan: Aferin benim kızıma.
+melisa: Hadi yavaş git baba, varınca ara.
+orhan: Ararım kızım. Hadi öptüm.
+.
+
+# q0_gumruk
+gumruk [konus1]: Hoş geldiniz. Yolculuk nereden?
+orhan: Hoş bulduk memur bey, kolay gelsin. Almanya'dan geliyorum.
+gumruk [konus2]: Bagaj epey dolu. Ne var içinde?
+orhan: Hediye memur bey. Çikolata, krem, kahve... Eli boş gidilmez şimdi.
+gumruk [sasir]: Kaç kilo çikolata bu?
+orhan: On dört. Yetmez diye de korkuyorum.
+gumruk [konus2]: Kaç akrabanız var?
+?
+- Ben gelince çoğalıyorlar. > cogal h+2
+- Kırk kişi. Hepsi bekliyor. > kirk h+3
+:cogal
+orhan: Normalde beş altı kişi. Ben gelince çoğalıyorlar memur bey.
+> araba
+:kirk
+orhan: Kırk kişi var memur bey. Yarısını ben de tanımıyorum.
+:araba
+gumruk [konus1]: Maşallah, Allah ayırmasın. Araba sizin mi?
+?
+- Benim tabii. Peşin aldım. > pesin h+4 f+4
+- Aile arabası. > aile
+:pesin
+orhan: Benim tabii. Peşin aldım.
+gumruk [konus2]: Ruhsatta araba kiralama şirketi yazıyor ama.
+orhan: Onlar yakın arkadaşım memur bey. Üstlerine yaptım.
+> gec
+:aile
+orhan: Aile arabası memur bey.
+gumruk [konus2]: Ruhsatta araba kiralama şirketi yazıyor ama.
+orhan: E onlar da aile şirketi memur bey. Baba oğul, çok iyi insanlar.
+:gec
+gumruk [selam]: İyi, geçin bakalım. Memlekete hoş geldiniz.
+orhan: Hoş bulduk! Oh be, şu yola bak. Almanya'da yok böyle yol!
+gumruk [omuz_silk]: Beyefendi, daha otoparktasınız.
+.
+
+# q1_emre_telefon
+emre: Dayı neredesin ya? Herkes kapıya çıktı, seni bekliyor!
+orhan: Geldim yeğenim, Boğaz'dayım. Şu köprüye bak be... Almanya'da yok böyle köprü!
+emre: Dayı her sene gördüğün köprü işte.
+orhan: Olsun, her sene ayrı güzel. Kapıda kimler var?
+emre: Halime hala, babam, bir de ben. Annem mutfakta, yemek yapıyor.
+orhan: Ah canım ablam. Müjgan teyze balkonda mı?
+emre: Sabahtan beri balkonda dayı.
+orhan: İyi iyi. O gördü mü bütün mahalle duyar.
+emre: Sokağa girince kornaya bas dayı, geldiğin belli olsun.
+orhan: Basmaz mıyım yeğenim? Bütün yol bunu bekledim ben.
+.
+
+# q1_karsilama
+halime [saril]: Orhan'ım! Hoş geldin oğlum. Gel, bir sarılayım sana.
+orhan [saril]: Hoş bulduk hala. Nasılsın, iyi misin?
+halime [konus1]: Şükür oğlum, seni gördüm daha iyi oldum. Ama sen zayıflamışsın.
+orhan [gul]: Hala yüz dört kiloyum, neresi zayıf bunun?
+halime [konus2]: Yüzün çökmüş, yüzün. Bakmıyorlar sana orada.
+saban [el_sikis]: Hoş geldin kayınço. Yol nasıldı, yoruldun mu?
+orhan [el_sikis]: Hoş bulduk enişte. Yok ya, araba rahat, hiç yormadı.
+emre [sevin]: Dayı bu araba ne böyle! Yeni mi aldın?
+orhan [anlat_buyuk]: Yeni yeğenim. Öbüründen sıkıldım.
+saban [dinle]: Maşallah, hayırlı olsun. Kaç basıyor?
+orhan [hava_at]: İki yüz yirmiyle geldim enişte. Uçtum resmen.
+saban [konus2]: Sınırdan burası üç saat kayınço. Sen dokuz saatte geldin.
+halime [konus1]: Aman kapıda tutmayın çocuğu, yoldan geldi. Aç mısın oğlum?
+mujgan: Hoş geldin Orhan! Ne zaman gidiyorsun?
+orhan [sasir]: Müjgan teyze, daha arabadan yeni indim!
+.
+
+# q2_bagaj
+saban [konus1]: Dur kayınço, yardım edeyim. Epey dolu bu bagaj.
+orhan [konus1]: Sağ ol enişte, zahmet olmasın.
+saban [omuz_silk]: Ne zahmeti ya. ...Bana da bir şey var mı içinde?
+orhan [gul]: Var enişte, olmaz mı? Seni unutur muyum?
+emre [konus1]: Dayı, benim telefon geldi mi? Hani yazmıştım ya sana.
+orhan [konus2]: Yeğenim o telefon benim bir maaşım. Sana başka bir şey aldım.
+emre [omuz_silk]: Canın sağ olsun dayı. ...Seneye bakarız artık.
+orhan [parmak_salla]: Durun, kendiniz almayın! Ben vereceğim, karışırsa bir sene dilinizden kurtulamam.
+.
+
+# q2_hediye_iyi
+nurten [saril]: Hoş geldin kardeşim! Niye zahmet ettin, ne gerek vardı?
+orhan [saril]: Hoş bulduk abla. Ne zahmeti, beğendin mi?
+nurten [sevin]: Beğenmez miyim, tam istediğim! Geçen sene bana tıraş köpüğü getirmiştin.
+orhan [gul]: Karışmıştı o abla. Bu sene liste yaptım.
+saban [gul]: Liste yapmış adam. Alman olmuş bu, Alman.
+.
+
+# q2_hediye_kotu
+saban [konus1]: Kayınço, sen bu paketleri karıştırdın galiba.
+orhan [omuz_silk]: Yol yorgunluğu enişte, kusura bakma.
+saban [konus2]: Canın sağ olsun. Etiketi de üstünde kalmış bunun, doksan dokuz sent.
+orhan [konus2]: İndirimdeydi enişte. Normali çok pahalı onun.
+nurten [gul]: Boş ver hediyeyi, hoş geldin kardeşim. Geçen sene de bana tıraş köpüğü getirmiştin.
+.
+
+# q3_sofra
+halime [konus1]: Otur oğlum, soğutma. Dolma yaptık, köfte var, börek var.
+orhan [otur_konus]: Ellerinize sağlık hala. Bu ne kadar yemek, misafir mi gelecek?
+halime [konus2]: Kim gelecek oğlum, sen yiyeceksin.
+nurten [otur_konus]: Gelin nasıl, Melisa nasıl? Niye gelmediler?
+orhan [otur_konus]: İyiler abla, çok selamları var. Hanım izin alamadı bu sene.
+saban [otur_konus]: Eee Orhan, anlat bakalım. Almanya nasıl?
+?
+- Kötü enişte, çok kötü. > kotu
+- Valla güzel, düzen var. > guzel f+4
+:kotu
+orhan [otur_konus2]: Kötü enişte, hiç sorma. Hava soğuk, her şey pahalı, komşu selam vermiyor.
+saban [otur_konus]: E madem o kadar kötü, niye dönmüyorsun?
+orhan [otur_konus]: Dönemem enişte. Kurulu düzenim var.
+> cennet
+:guzel
+orhan [otur_konus2]: Valla güzel enişte. İşim belli, bahçem var, maaş ayın birinde yatıyor...
+saban [otur_gul]: Maşallah, ne güzel! Bizim Emre'yi de al yanına, bir iş bulursun.
+orhan [otur_sasir]: Yok yok! Güzel dediysem... Kötü enişte, çok kötü!
+nurten [otur_gul]: Daha demin güzeldi.
+orhan [otur_konus]: Bahçesi güzel abla. Gerisi kötü.
+:cennet
+orhan [otur_konus2]: Siz burada cennettesiniz, haberiniz yok. Deniz var, güneş var, hastaneler otel gibi.
+nurten [otur_sasir]: Hastaneye mi gittin? Bir şeyin mi var Orhan?
+orhan [otur_konus]: Yok abla, önünden geçtim. Dışı çok güzel.
+halime [el_uzat]: Bırakın çocuğu, yemeğini yesin. Uzat tabağını oğlum, biraz daha koyayım.
+orhan [otur_konus]: Hala valla doydum.
+halime [konus2]: Ne yedin ki doydun?
+.
+
+# q3_emre
+emre [otur_konus]: Dayı, ben sana bir şey diyeceğim. Ama kızma, olur mu?
+orhan [otur_konus]: Para istemiyorsan kızmam yeğenim. De bakalım.
+emre [otur_konus2]: Ben evlenmek istiyorum. Elif'le... Bakkal Kadir amcanın kızı.
+orhan [otur_gul]: Oo, maşallah! Büyümüş de evleniyor bizim oğlan. İsteyelim o zaman.
+nurten [otur_konus]: Dur, hemen sevinme. Rüstem de Elif'i kendi oğluna isteyecekmiş.
+orhan [otur_sasir]: Hangi Rüstem? Hollandalı Rüstem mi?
+saban [otur_konus2]: O işte. Geçen hafta geldi, altında kocaman bir araba. Kapısı kendi kapanıyor.
+orhan [otur_sasir]: Nasıl yani, kendi kendine mi?
+emre [otur_konus]: Dayı bırak şimdi arabayı! Sen yanımda olursan Kadir amca beni ciddiye alır.
+orhan [otur_konus]: Niye, ne diyor benim için?
+emre [otur_konus2]: "Orhan Bey büyük adam" diyor.
+orhan [otur_gul]: Bir daha söyle.
+emre [otur_konus]: Büyük adam diyor dayı, büyük adam.
+nurten [otur_konus]: Orhan, çocuk ciddi. Yarın Kadir'in dükkâna bir uğra, selam ver.
+orhan [otur_konus2]: Uğrarım abla. Sen merak etme yeğenim, o kızı beraber isteyeceğiz.
+.
+
+# q4_bakkal
+kadir [selam]: Orhan Bey! Hoş geldiniz, şeref verdiniz.
+orhan [gul]: Hoş bulduk Kadir. Bey deme ya, ayıp oluyor.
+kadir [konus1]: Estağfurullah, olur mu öyle şey Orhan Bey?
+orhan [gul]: ...Bir daha desene.
+kadir [gul]: Orhan Bey! Nasılsınız, çoluk çocuk iyi mi?
+orhan [konus1]: Şükür, iyiler. Sizde işler nasıl?
+kadir [omuz_silk]: İdare ediyoruz işte. Herkes veresiye alıyor.
+elif [selam]: Hoş geldiniz Orhan amca. Emre sizi çok anlattı.
+orhan [konus1]: Hoş bulduk kızım. Ne anlattı bakayım?
+elif [konus1]: Almanya'da müdürmüşsünüz.
+?
+- Müdürüm tabii. > mudur h+6 f+5
+- Müdür değilim, işçiyim. > isci h-1 f-3
+:mudur
+orhan [hava_at]: Müdürüm tabii. Herkes gelip bana soruyor.
+elif [konus2]: Ne soruyorlar?
+orhan [omuz_silk]: "Çay hazır mı" diye.
+> rustem
+:isci
+orhan [konus1]: Yok kızım, müdür değilim, fabrikada işçiyim. Ama müdür beni çok sever.
+elif [gul]: Olsun Orhan amca. Emre biraz abartmış demek ki.
+:rustem
+kadir [konus1]: Kahveye de uğrayın, herkes sizi soruyor. Rüstem Bey de gelir birazdan.
+orhan [sasir]: Ona da mı "Bey" diyorsun?
+kadir [omuz_silk]: E o da gurbetçi sonuçta, ayıp olur.
+orhan [parmak_salla]: Kadir, o Hollanda'dan geliyor. Küçücük yer, gurbet mi orası?
+.
+
+# q4_kahve
+nevzat [otur_gul]: Ooo Orhan! Hoş geldin, gel otur şöyle.
+orhan [otur_konus]: Hoş bulduk Nevzat amca. Nasılsın, iyisin inşallah?
+nevzat [otur_konus]: Dizler ağrıyor, gerisi iyi şükür. Sen anlat, Almanya nasıl?
+orhan [otur_konus2]: Oralar kötü Nevzat amca. Güneş yüzü görmüyoruz.
+nevzat [otur_konus]: E dön o zaman.
+orhan [otur_konus]: Dönemem. Kurulu düzenim var.
+nevzat [otur_gul]: On senedir aynı şeyi söylüyorsun be Orhan.
+rifat [cay_tasi]: Hoş geldin Orhan. Çayın geldi, sıcak sıcak iç.
+orhan [otur_konus2]: Eline sağlık Rıfat abi. Şu çayı Almanya'da bin euro versen bulamazsın.
+rifat [konus1]: Burada yirmi lira.
+.
+
+# q4_rustem
+rustem [anlat_buyuk]: Selam beyler! Nasılsınız, iyi misiniz?
+nevzat [otur_gul]: Vay, Rüstem Bey! Hoş geldin, gel, baş köşeye otur.
+orhan [otur_sasir]: Nevzat amca, orada hep ben otururum ya!
+rustem [selam]: Ooo Orhan, hoş geldin! Sen hâlâ Almanya'da mısın?
+orhan [otur_konus]: Hoş bulduk. Oradayım, nerede olacağım?
+rustem [konus2]: Allah kolaylık versin. Oralar kötüymüş, herkese öyle diyormuşsun.
+orhan [otur_konus2]: Kötü dediysem... Hollanda'dan iyidir!
+rustem [konus1]: Lafla olmaz Orhan. İki zar atalım, kaybeden bütün kahvenin çayını öder.
+orhan [otur_konus]: Atalım. Rıfat abi, zarları getir.
+emre [otur_konus]: Dayı, herkes bakıyor. Sakın kaybetme!
+.
+
+# q4_iyi
+nevzat [otur_gul]: Orhan kazandı! Çaylar Rüstem'den.
+orhan [otur_gul]: Sağ ol Rüstem. Rıfat abi, bana bir çay daha.
+rustem [otur_konus]: Afiyet olsun, çayın lafı mı olur? Biz yarın Kadir'in evindeyiz, haberin olsun.
+orhan [otur_konus]: Hayırdır, ne var Kadir'in evinde?
+rustem [otur_konus2]: Elif'i bizim oğlana istiyoruz. Buyurun, siz de gelin.
+emre [otur_sasir]: Dayı!
+orhan [otur_konus2]: Geliriz Rüstem. Biz de Emre'ye istiyoruz. Kadir'e söyle, sandalye ayarlasın.
+.
+
+# q4_kotu
+nevzat [otur_konus]: Kusura bakma Orhan, Rüstem kazandı. Çaylar senden.
+orhan [otur_konus]: Canınız sağ olsun, afiyet olsun. ...Kaç kişiyiz biz ya?
+rustem [otur_gul]: Sağ ol Orhan. Yarın Kadir'in evindeyiz, Elif'i bizim oğlana istiyoruz. Siz de gelin.
+emre [otur_sasir]: Dayı!
+orhan [otur_konus2]: Geliriz Rüstem. Biz de Emre'ye istiyoruz. Kadir'e söyle, sandalye ayarlasın.
+.
+
+# q5_berber
+sercan [selam]: Orhan abi, hoş geldin! Çay söyleyeyim mi?
+orhan [konus1]: Sağ ol Sercan, vakit yok. Akşama Emre'ye kız istemeye gidiyoruz.
+sercan [gul]: Ooo, hayırlı olsun! Bakkal Kadir'in kızı, değil mi?
+orhan [konus2]: Evet, Elif. Rüstem de orada olacak, beni şöyle güzel bir tıraş et.
+sercan [gul]: Rüstem abi sabah geldi. O da "Orhan orada olacak" dedi.
+orhan [sasir]: Öyle mi? Ne yaptırdı?
+sercan [konus1]: Saçını boyattı. Aman abi, benden duymuş olma.
+orhan [gul]: Yok canım, kime söyleyeceğim?
+.
+
+# q5_isteme
+kadir [otur_konus]: Hoş geldiniz, hoş geldiniz. Şöyle buyurun, rahat oturun.
+halime [otur_konus]: Hoş bulduk Kadir oğlum. Nasılsınız, iyi misiniz?
+kadir [otur_konus]: Allah'a şükür Halime teyze, iyiyiz. Sizler nasılsınız?
+orhan [otur_konus]: İyiyiz, çok şükür. Havalar da iyice ısındı.
+rustem [otur_konus]: Isındı, ısındı. Gece uyunmuyor sıcaktan.
+kadir [otur_konus2]: Öyle valla. ...Ee, daha daha nasılsınız?
+orhan [otur_gul]: İyiyiz Kadir, iyiyiz.
+halime [otur_konus]: Kadir oğlum, biz buraya hayırlı bir iş için geldik.
+rustem [otur_konus2]: Biz de hayırlı bir iş için geldik. Hem de önce geldik.
+kadir [otur_gul]: Durun, acelesi yok. Önce kahvelerimizi içelim. Elif, kızım!
+elif [cay_tasi]: Buyurun Orhan amca.
+emre [otur_sasir]: Dayı, içme! O benim fincanım. Elif benimkine tuz koydu.
+orhan [otur_konus]: Herkes bana bakıyor yeğenim. Şimdi geri versem ayıp olur.
+emre [otur_konus]: O zaman yüzünü ekşitme dayı. Bir dikişte iç.
+.
+
+# q5_soz
+kadir [otur_konus]: Afiyet olsun Orhan Bey. Kahve nasıl olmuş?
+orhan [otur_konus]: Çok güzel olmuş, eline sağlık kızım. ...Bir su alabilir miyim?
+elif [gul]: Orhan amca, siz Emre'nin kahvesini içmişsiniz! Dört kaşık tuz vardı onda.
+halime [otur_konus]: Kadir oğlum, gençler birbirini görmüş, sevmiş. Bize de istemek düşer.
+halime [otur_konus]: Allah'ın emri, Peygamber'in kavliyle kızımız Elif'i oğlumuz Emre'ye istiyoruz.
+rustem [otur_konus]: Biz de oğlumuz Ozan'a istiyoruz Kadir. Evi hazır, arabası hazır.
+ozan [otur_konus]: Baba, ben istemiyorum dedim ya sana. Benim Rotterdam'da kız arkadaşım var.
+rustem [otur_konus2]: Sus oğlum, evde konuşuruz.
+kadir [otur_konus]: Kızım, sen ne diyorsun?
+elif [konus1]: Ben Emre'yle evlenmek istiyorum baba.
+kadir [otur_gul]: E hayırlı olsun o zaman. Emre'yi ben de severim, iyi çocuk.
+kadir [otur_konus2]: Yalnız düğün çok masraflı. Benim dükkânın hâlini biliyorsunuz.
+saban [otur_konus]: Valla bizim de elimiz dar Kadir. Küçük bir salon tutarız, olur biter.
+nurten [otur_konus]: Olur tabii. Yeter ki çocuklar mutlu olsun.
+rustem [otur_konus2]: Ben olsam Boğaz'a karşı yapardım. Neyse, Orhan'ı zorlamayalım şimdi.
+orhan [otur_sasir]: Ne demek zorlamayalım? Benim gücüm mü yetmiyor?
+nurten [otur_konus]: Orhan, sakın.
+orhan [anlat_buyuk]: Düğünü ben yapıyorum! Boğaz'a karşı, orkestralı, beş yüz kişilik!
+.
+
+# q5_alkis
+kadir [otur_konus2]: Orhan Bey, ne diyeceğimi bilemedim. Siz gerçekten büyük adamsınız!
+orhan [otur_gul]: Estağfurullah Kadir, ne demek. ...Bir daha söyle.
+kadir [otur_gul]: Büyük adamsınız!
+emre [otur_konus]: Dayı, sağ ol da... Senin o kadar paran var mı?
+orhan [otur_konus]: Yok.
+.
+
+# q6_melisa
+melisa: Baba, nasılsın? Emre abi yazdı, düğünün parasını sen veriyormuşsun.
+orhan: Öyle oldu kızım. Herkes bana bakınca kendimi tutamadım.
+melisa: Baba hangi parayla? Cebindeki ancak dönüş benzinine yeter.
+orhan: Buluruz kızım, hallederiz. Sen kafana takma.
+melisa: Sen öyle deyince daha çok takıyorum baba.
+orhan: Annene söyleme ama. Ben sonra kendim anlatırım.
+melisa: Annem yanımda baba. Seni duyuyor.
+orhan: ...Selam söyle.
+.
+
+# q6_tayfun
+tayfun [selam]: Orhan abi, hoş geldin! Düğünü sen yapıyormuşsun, hayırlı olsun.
+orhan [konus1]: Sağ ol Tayfun. Sen emlakçı değil miydin, düğün işine de mi bakıyorsun?
+tayfun [omuz_silk]: Bir tek emlakla geçinilmiyor abi. Düğün de yapıyoruz, nakliye de.
+orhan [konus2]: İyi, kolay gelsin. Ne kadar tutar bu iş?
+tayfun [konus1]: Peşin altmış bin lira abi. Kalanını düğünde takılanlarla ödersiniz.
+orhan [sasir]: Altmış bin mi? Euro olarak ne ediyor o?
+tayfun [konus2]: Bin yüz euro civarı.
+orhan [konus1]: Ha, öyle deyince az geldi. ...Ama bende o da yok.
+tayfun [dinle]: Efendim abi?
+orhan [hava_at]: Yok bir şey! Yaz sen, hallederiz.
+tayfun [konus1]: Yazıyorum abi. Dört kalem var: salon, takı, gelinlik, yemek.
+tayfun [konus2]: Önce salonu öde ama, yirmi bin lira. Beklersek başkası tutar.
+.
+
+# q6_emre_is
+emre [konus1]: Dayı, gece gözüme uyku girmedi. Nereden bulacağız bu parayı?
+orhan [konus2]: Çalışacağız yeğenim, başka yolu yok. Ama kimse görmesin, rezil oluruz.
+emre [konus1]: İş var aslında. Simit satmak var, koli taşımak var, turist gezdirmek var.
+orhan [parmak_salla]: Simit olmaz, mahalle görür. Turist işi nasıl?
+emre [konus2]: Almanca bilen arıyorlar. Tur başına yüz elli euro, bahşiş de senin.
+orhan [konus_heyecan]: Yüz elli mi? Şapkamı getir, gidiyorum!
+.
+
+# q6_salon
+tayfun [konus1]: Salonu tuttum abi, hayırlı olsun. Boğaz manzaralı, tam istediğin gibi.
+orhan [konus2]: Eline sağlık Tayfun. Masalardan Boğaz görünüyor mu?
+tayfun [omuz_silk]: Masalardan görünmüyor da... Çatıya çıkınca görünüyor abi.
+orhan [sasir]: E düğünü çatıda mı yapacağız Tayfun?
+.
+
+# q7_kuyumcu
+elif [konus1]: Orhan amca, ne olur masraf etmeyin. Bir yüzük, bir bilezik yeter bana.
+orhan [anlat_buyuk]: Olur mu öyle şey kızım? Rüstem ne der sonra?
+emre [omuz_silk]: Dayı, takıyı Rüstem'e mi alıyoruz?
+?
+- İnce bilezik olsun. > ince h-2 b=bilezik_ince
+- Kalın olsun, uzaktan görünsün. > kalin h+8 t-4000 b=bilezik_kalin
+:ince
+orhan [konus1]: Peki kızım, ince olsun. Hem daha kibar durur.
+elif [gul]: Çok güzel bu. Ben de incesini istiyordum zaten, sağ olun.
+> bitis
+:kalin
+orhan [konus_heyecan]: Kalın olsun. Uzaktan bakan da görsün.
+emre [konus1]: Dayı, bu dört bin lira daha pahalı. Emin misin?
+orhan [hava_at]: Eminim tabii. ...Kaç bin dedin?
+:bitis
+kadir [selam]: Allah razı olsun Orhan Bey. Siz büyük adamsınız.
+orhan [konus2]: Estağfurullah Kadir. ...Sen bunu her söylediğinde bana masraf çıkıyor.
+.
+
+# q7_krueger
+krueger: Guten Tag, Herr Dönmez, Krüger von der Autovermietung. Sie wissen ja: Der Wagen darf nur in Deutschland fahren. || İyi günler Bay Dönmez, araba kiralamadan Krüger. Araba Almanya'dan çıkmayacak, biliyorsunuz.
+orhan: Ja, natürlich. Ich bin in Deutschland. || Tabii, tabii. Almanya'dayım ben.
+krueger: Moment mal, da ruft doch jemand "Simit"! || Bir dakika, orada biri "Simit" diye bağırıyor!
+orhan: Das ist mein Nachbar. Er heißt Simit. || O benim komşum. Adı Simit.
+krueger: Dann grüßen Sie Herrn Simit von mir. Und bitte keinen einzigen Kratzer! || O zaman Bay Simit'e selam söyleyin. Arabada da tek çizik olmasın lütfen!
+orhan: Tek çizik olmasın diyor. İstanbul'da nasıl olacak o iş?
+.
+
+# q8_tur
+emre [konus1]: Dayı, bir şey isteyeceğim ama kızma. Arabayla bir tur atabilir miyim?
+orhan [parmak_salla]: Olmaz yeğenim. Yabancı plaka bu, sen kullanamazsın.
+emre [konus2]: Köşeye kadar dayı, ne olur. Elif'e söz verdim.
+?
+- Köşeye kadar. Yavaş git. > ver h+2
+- Olmaz dedim. > verme h-1
+:ver
+orhan [konus1]: İyi, hadi. Ama köşeye kadar, yavaş git. Çizersen ikimiz de yanarız.
+emre [sevin]: Sağ ol dayı! Beş dakikaya gelirim.
+> bitis
+:verme
+orhan [konus2]: Olmaz dedim. Çok istiyorsan içine otur, fotoğraf çek.
+emre [foto_cek]: Tamam dayı, sadece oturuyorum. ...Dayı, bu niye gidiyor?
+orhan [sasir]: Oğlum, el frenini mi indirdin?!
+:bitis
+.
+
+# q8_polis
+polis [konus1]: İyi günler. Bu arabayı kim kullanıyordu?
+?
+- Yeğenim. Hata bende. > dogru f-3
+- Tanımıyorum. > yalan f+5
+:dogru
+orhan [konus1]: Yeğenim kullanıyordu memur bey. Kusura bakmayın, hata bende.
+> ruhsat
+:yalan
+orhan [omuz_silk]: Tanımıyorum memur bey.
+emre [sasir]: Dayı!
+polis [konus2]: Size "dayı" dedi.
+orhan [konus1]: ...Yeğenim memur bey. Kusura bakmayın.
+:ruhsat
+polis [konus1]: Ruhsatı göreyim. ...Bu araba kiralık görünüyor.
+orhan [konus2]: Memur bey, biraz alçak sesle söyleseniz? Duyan olur.
+emre [sasir]: Kiralık mı? Dayı, bu araba senin değil mi?
+orhan [konus1]: Sonra anlatırım yeğenim. Sakın kimseye söyleme.
+emre [konus_heyecan]: E hani yeni almıştın? Hani öbüründen sıkılmıştın?
+orhan [omuz_silk]: Yeni kiraladım işte. Öbürü de kiralıktı.
+polis [parmak_salla]: Bu seferlik uyarıyorum. Arabayı siz kullanın, başkasına vermeyin.
+.
+
+# q8_soz
+emre [konus1]: Merak etme dayı, kimseye söylemem.
+orhan [konus2]: Sağ ol yeğenim. Annen duyarsa bir sene dilinden kurtulamam.
+emre [konus1]: Bir şey soracağım ama. Evin de mi kiralık?
+orhan [omuz_silk]: Ev de kiralık. Ama televizyon benim.
+emre [omuz_vur]: Olsun dayı, o da bir şey.
+.
+
+# q9_emre
+emre [konus1]: Dayı, bu gece iskeleye yük geliyormuş. Koli taşıyacak adam arıyorlar, parası iyi.
+orhan [konus2]: Gece mi? İyi, karanlıkta kimse tanımaz.
+emre [konus1]: Yanında bir kişi daha olacakmış. O da "kimse görmesin" demiş.
+orhan [omuz_silk]: Niye utanıyor ki? Çalışmak ayıp mı? ...Şapkam nerede benim?
+.
+
+# q9_rustem
+rustem [konus2]: Kardeşim, şunun ucundan bir tutar mısın? Belim koptu.
+orhan [konus1]: Tutarım abi, ver... Rüstem?!
+rustem [sasir]: Orhan?!
+orhan [konus2]: Senin ne işin var burada?
+rustem [konus1]: Hiç... Spor yapıyorum. Sen?
+orhan [omuz_silk]: Ben de spor yapıyorum.
+rustem [konus2]: Ne sporu ya... Para lazım Orhan. Araba bile kiralık, kimseye söyleme.
+orhan [gul]: Benimki de kiralık.
+rustem [gul]: Yapma ya! Ben de seninkine bakıp bakıp imreniyordum.
+orhan [omuz_vur]: Ben de seninkini kıskanıyordum. Kapısı kendi kapanıyor diye.
+orhan [konus1]: Sen Hollanda'da ne iş yapıyorsun aslında?
+rustem [konus1]: Serada domates topluyorum. Sen?
+orhan [konus2]: Fabrikada banttayım. Ama rahatım iyi. Evim sıcak, pazar günü mangal yakıyoruz.
+rustem [konus_heyecan]: Biz de! Güzel yer valla. Niye herkese "oralar kötü" diyoruz biz?
+orhan [parmak_salla]: Güzel dersek herkes gelir Rüstem.
+rustem [konus2]: Doğru. Ben bir kere "güzel" dedim, yedi akraba geldi. Üç ay kaldılar.
+orhan [el_sikis]: Tamam o zaman. Sen beni görmedin, ben seni görmedim.
+rustem [el_sikis]: Kahvede yine atışırız ama, değil mi?
+orhan [omuz_vur]: Atışırız tabii. Hadi tut şunu, sabah olacak.
+.
+
+# q9_bitti
+rustem [konus1]: Oh be, bitti! Hollanda'da bile bu kadar yorulmuyorum ben.
+orhan [gul]: Bir de tatile geldik diyoruz.
+rustem [para_ver]: Al, bu senin paran. Üstüne biraz da ben koydum, düğüne lazım olur.
+orhan [parmak_salla]: Olmaz Rüstem, alamam. Sana da lazım.
+rustem [omuz_vur]: Al, ayıp ediyorsun. Bizim oğlanın Elif'te gözü yoktu zaten. Kimseye söyleme yeter.
+orhan [saril]: Allah razı olsun Rüstem.
+.
+
+# q10_tayfun
+tayfun: Orhan abi, nasılsın? Bir dakikan var mı? Ufak bir sorun çıktı.
+orhan: İyiyim Tayfun, hayırdır?
+tayfun: Abi düğüne bin kişi geliyor.
+orhan: Ne bini ya? Biz beş yüz demedik mi?
+tayfun: Dedik abi. Ama Müjgan teyze balkondan "herkes davetli" demiş. Bütün semt geliyor.
+orhan: Ah Müjgan teyze, ah! Ee, ne olacak şimdi?
+tayfun: Yemek parası yetmiyor abi. Otuz bin lira daha lazım, öbür güne kadar.
+orhan: Otuz bin mi?! ...Yani, tamam. Hallederiz.
+tayfun: Büyük adamsın abi, valla!
+orhan: Deme şunu Tayfun. Sen öyle dedikçe para gidiyor benden.
+.
+
+# q10_sofra
+halime [konus1]: Ye oğlum. Öbür gün düğün var, hiçbir şey yemedin.
+orhan [otur_konus]: Yedim hala, valla doydum. Eline sağlık.
+nurten [otur_konus]: Orhan, telefonun çalıyor. Melisa görüntülü arıyor. Dur, açayım da hepimiz görelim.
+orhan [otur_sasir]: Abla dur, açma! Ben sonra ararım!
+melisa: Baba! Aa, herkes oradaymış. Merhaba, nasılsınız?
+halime [gul]: Melisa'm! İyiyiz kızım, çok şükür. Siz ne yapıyorsunuz?
+melisa: Biz de iyiyiz hala. Bahçedeyiz, mangal yakıyoruz. Havuzu da kurduk.
+saban [otur_sasir]: Havuz mu?
+melisa: Baba, maaşına zam gelmiş. Kâğıdı bugün geldi eve.
+saban [otur_sasir]: Bir de zam mı?
+melisa: Ha, bir de araba kiralama şirketi aradı. "Baban arabayı Türkiye'ye mi götürdü" diyorlar.
+nurten [otur_sasir]: Ne kiralaması? Araba kiralık mı?
+melisa: ...Baba, ben bunu söylemeyecektim, değil mi?
+orhan [otur_konus]: Kapat kızım, hadi. Sonra konuşuruz.
+saban [otur_konus]: Orhan... Hani oralar kötüydü?
+?
+- Size yalan söyledim. > itiraf f-20
+- Melisa şaka yapıyor. > saka
+:saka
+orhan [otur_konus]: Melisa şaka yapıyor ya. Takılıyor işte babasına.
+emre [otur_konus]: Dayı, yeter artık. Söyle de rahatla.
+:itiraf
+orhan [otur_konus]: Size yalan söyledim. Araba kiralık. Orası da kötü değil, rahatım yerinde.
+saban [otur_konus]: E niye her sene "kötü" diyorsun be Orhan?
+orhan [otur_konus2]: Güzel desem hepiniz gelirsiniz diye enişte. Ev dediğin iki oda.
+orhan [otur_konus]: Amcamlar altı kişi geldi ya hani... Ben üç hafta küvette uyudum.
+nurten [otur_sasir]: Ay kardeşim! Niye söylemedin bize?
+orhan [otur_konus]: Ne diyeyim abla? Misafire "git" denir mi?
+nurten [otur_konus]: Peki düğün parası? O da mı yok?
+orhan [otur_konus]: Yoktu abla. Alkışladınız, coştum. Gizli gizli koli taşıdım, turist gezdirdim.
+halime [konus1]: Küçükken de böyleydin sen. "Dondurmalar benden" derdin, parasını ben öderdim.
+orhan [otur_konus]: Ben gelince hepiniz kapıya çıkıyorsunuz ya... Param yok desem çıkmazsınız sandım.
+halime [el_uzat]: Oğlum, biz kapıya araba için mi çıkıyoruz? Seni özlüyoruz, seni.
+orhan [otur_konus]: ...Ben de sizi çok özlüyorum hala.
+halime [konus2]: Hadi, ye şimdi yemeğini. Soğudu.
+.
+
+# q10_para
+saban [otur_konus]: Orhan, sen onu bunu bırak. Ne kadar eksik?
+orhan [otur_konus]: Otuz bin lira enişte. Düğüne bin kişi geliyormuş, yemek parası yetmiyor.
+saban [otur_konus]: Bende üç bin lira var. Kenara koymuştum, onu vereyim.
+nurten [otur_sasir]: Hangi kenara? Benim niye haberim yok Şaban?
+saban [otur_sasir]: Orhan, sen yine bir yalan söylesene, konu değişsin.
+.
+
+# q10_kahve
+nevzat [otur_konus]: Gel Orhan, otur. Duyduk, araba kiralıkmış.
+orhan [otur_konus]: Kim söyledi?
+rifat [konus1]: Müjgan. Dün gece balkondan söyledi, duymayan kalmadı.
+kadir [konus1]: Orhan Bey...
+orhan [otur_konus]: Bey deme artık Kadir, ne olur. Utanıyorum.
+kadir [konus2]: Niye utanıyorsun? Benim kızımın düğünü için gece koli taşımışsın sen.
+kadir [konus1]: Sana Bey demeyeyim de kime diyeyim?
+nevzat [otur_konus2]: Rıfat, herkese çay ver. Bu sefer benden.
+rifat [sasir]: Senden mi? Emin misin?
+rustem [anlat_buyuk]: Yemekler de benden!
+orhan [otur_konus]: Rüstem, o kadar paran var mı senin?
+rustem [omuz_silk]: Yok. Nevzat amca çay ısmarlayınca ben de coştum.
+kadir [gul]: Yemeği dert etmeyin. Malzeme benim dükkândan, hep beraber pişiririz.
+nevzat [otur_konus]: Eskiden bütün düğünler öyleydi zaten. Pilavı ben yaparım.
+orhan [otur_konus2]: Ne diyeyim, sağ olun, var olun. Almanya'da yok böyle insan.
+nevzat [otur_gul]: Bak bu sefer doğru söyledi.
+.
+
+# q11_konvoy
+emre [konus_heyecan]: Dayı, elim ayağım titriyor. Kravatım düzgün mü?
+orhan [omuz_vur]: Düzgün, düzgün. Aslan gibisin maşallah. Hadi, atlayın arabaya.
+elif [gul]: Dayı, korna çalacak mıyız? ...Dayı diyebilirim artık, değil mi?
+orhan [sevin]: Dersin tabii kızım! Çalmaz mıyız hiç? Bugün düğünümüz var!
+.
+
+# q11_giris
+saban [konus1]: Orhan, gel bir dakika. Takıda önce sen çık, ben arkandan gelirim.
+orhan [konus1]: Niye enişte?
+saban [omuz_silk]: Ne takacağını bir göreyim. Ben ondan biraz az takarım.
+orhan [gul]: Enişte, ben de senden az takacaktım.
+.
+
+# q11_taki
+sercan [konus_heyecan]: Şimdi sıra dayıda! Almanya'dan Orhan abi geliyor, bir alkış alalım!
+?
+- Elli euro takıyorum. > elli h+4 e-50
+- İki yüz euro takıyorum! > ikiyuz h+12 e-200
+- Param bitti, sarılacağım. > saril h+8 f-5
+:elli
+orhan [para_ver]: Elli euro takıyorum yeğenim. Az ama alnımın teri, güle güle harcayın.
+sercan [konus1]: Damadın dayısından elli euro! Allah bereket versin!
+> bitis
+:ikiyuz
+orhan [para_ver]: İki yüz euro! Sercan, bir daha söyle, arkadakiler duymadı.
+sercan [konus_heyecan]: Damadın dayısından iki yüz euro! Arkadakiler, duydunuz mu?
+> bitis
+:saril
+orhan [saril>emre]: Cebimde bir şey kalmadı Emre. Gel, bir sarılayım sana.
+sercan [konus1]: Dayısı damada sarılıyor! Alkışlayalım, bundan güzel takı mı olur?
+:bitis
+emre [saril>orhan]: Dayı, hakkını ödeyemem. Sen gerçekten büyük adamsın.
+orhan [gul]: ...Bu sefer "bir daha söyle" demeyeceğim yeğenim. Bir kere yetti.
+.
+
+# q11_sonra
+kadir [konus1]: Orhan abi, eline sağlık. Çok güzel düğün oldu.
+orhan [sasir]: Sen bana "abi" mi dedin Kadir?
+kadir [gul]: Dedim. Akraba olduk artık, Bey olmaz.
+orhan [omuz_vur]: Olmaz tabii. Böylesi daha güzel.
+mujgan [konus1]: Orhan! Ne zaman gidiyorsun?
+orhan [gul]: Müjgan teyze, dur, düğün bitsin bari!
+.
+
+# q12_karar
+orhan [anlat_buyuk]: Şu Boğaz'a bak yeğenim. İnsan bakmaya doyamıyor.
+emre [konus1]: Dayı, izin de bitiyor. Ne yapacaksın?
+?
+- Almanya'ya dönüyorum. > don b=karar_don
+- Kalıyorum, tostçu açacağım. > kal b=karar_kal
+- Altı ay orada, altı ay burada. > alti b=karar_alti
+:don
+orhan [konus1]: Döneceğim. Evim orada, işim orada, kızım orada.
+orhan [konus2]: Hem orası güzel yeğenim. Artık saklamıyorum.
+emre [konus2]: O zaman Elif'le biz de bir gelelim mi?
+orhan [omuz_vur]: Gelin tabii. Ama küvette siz yatarsınız.
+> bitis
+:kal
+orhan [konus_heyecan]: Kalıyorum. Arabayı götürüp teslim ederim, işten de ayrılır gelirim.
+orhan [konus1]: Şu boş dükkânı da tutarım, tostçu açarım.
+emre [konus1]: Yengem ne diyecek buna?
+orhan [omuz_silk]: Yengen zaten her sene "sen orada kal" diyor.
+> bitis
+:alti
+orhan [konus1]: Altı ay orada, altı ay burada. Ne orayı bırakabiliyorum ne burayı.
+emre [gul]: Yani senede iki kere kapıda karşılanacaksın.
+orhan [gul]: E fena mı yeğenim?
+:bitis
+.
+
+# son_don
+nurten [konus1]: Salça bagajda. Turşu ön koltukta, devrilmesin diye kemerini taktım.
+orhan [gul]: Abla, bu kadar şeyi kim yiyecek?
+nurten [konus2]: Yersiniz, yersiniz. Melisa'ya da çok selam söyle.
+halime [saril]: Varınca ara oğlum. Saat kaç olursa olsun ara, ben uyumam.
+orhan [saril]: Ararım hala. Söz.
+saban [el_sikis]: Yolun açık olsun kayınço. Seneye yazın biz geliyoruz. Altı kişi.
+orhan [sasir]: Enişte... Oralar çok kötü!
+saban [gul]: Duyamıyorum, araba çalışıyor!
+.
+
+# son_kal
+nevzat [konus1]: Kolay gelsin Orhan. Nasıl gidiyor tostçu?
+orhan [konus2]: Kötü Nevzat amca, çok kötü. Kaşar pahalı, müşteri az.
+nevzat [konus1]: E dön o zaman Almanya'ya.
+orhan [omuz_silk]: Dönemem. Kurulu düzenim var.
+emre [gul]: Yine başladı!
+.
+
+# son_alti
+halime [konus1]: Terliklerini kaldırmıyorum oğlum. Kapıda dursun.
+orhan [saril]: Dursun hala. Altı ay sonra buradayım inşallah.
+nevzat [konus1]: Orhan, doğru söyle. Oralar nasıl?
+orhan [konus1]: Güzel Nevzat amca. Valla güzel.
+nevzat [gul]: E gelelim o zaman!
+orhan [omuz_silk]: Gelin tabii. Ama... gelmeden bir arayın.
+.
+
+// ================= MEMLEKETİ ÖV =================
+# o_iskele
+orhan [anlat_buyuk]: Şu köprüye bak yeğenim, maşallah! Ne güzel yapmışlar be.
+emre [konus1]: Dayı, dün de aynısını söyledin.
+orhan [gul]: Yarın da söylerim. Bizim Almanya'daki ufacık köprü üç senedir tamirde.
+.
+# o_yol
+orhan [konus_heyecan]: Yola bak yola! Tertemiz, dümdüz. Devlet çalışıyor yeğenim, çalışıyor!
+emre [konus1]: Kim yaptı bu yolu dayı, biliyor musun?
+orhan [omuz_silk]: Nereden bileyim? Üstünden geçiyorum ya, o bana yeter.
+.
+# o_meydan
+orhan [anlat_buyuk]: Meydana ne güzel bank koymuşlar! Vatandaş otursun, dinlensin diye.
+nevzat [konus1]: Orhan, sakın oturma. Yeni boyadılar, daha yaş.
+orhan [omuz_silk]: Oturdum bile Nevzat amca. Olsun, rengi de güzelmiş.
+.
+# o_vapur
+orhan [konus_heyecan]: Şu vapurlara bak kızım, ne güzel! Hem de tam saatinde kalkıyor.
+dilara [konus1]: Evet abi, dakikası dakikasına.
+orhan [konus1]: Ben Almanya'da geçen kış treni bir saat bekledim, ayaklarım dondu.
+dilara [gul]: Abi, sen bu vapura mı binecektin? Kalktı da.
+orhan [sasir]: Hani nerede? ...Dedim ya, tam saatinde!
+.
+# o_merdiven
+orhan [anlat_buyuk]: Merdivenleri bile boyamışlar, rengârenk! Kim yaptıysa eline sağlık Cenk.
+cenk [konus1]: Boyayı verdiler abi, biz de pazar günü mahallece boyadık.
+orhan [omuz_vur]: Elinize sağlık, çok güzel olmuş. Keşke ben de burada olsaydım.
+cenk [gul]: Üst taraf kaldı abi. Fırça da var.
+orhan [sasir]: ...Benim belim tutuluyor Cenk.
+.
+# o_sahil
+orhan [konus_heyecan]: Sahili ne hâle getirmişler, cennet gibi! Bizim oradakiler görse kıskanır valla.
+emre [konus1]: Kıskanan var mı dayı, gördün mü hiç?
+orhan [konus1]: Ben varım ya. Her sene dönerken içim gidiyor.
+.
+# o_insaat
+orhan [anlat_buyuk]: Her yer inşaat, maşallah! Memleket büyüyor enişte!
+saban [konus1]: Orhan, bu senin daire. On senedir bitmedi.
+orhan [sasir]: ...Bu benimki mi?
+orhan [omuz_silk]: Olsun enişte. Acele etmiyorlar, demek ki sağlam yapıyorlar.
+.
+# o_cay
+orhan [konus2]: Oh be! Şu manzaraya karşı bir çay... Orada en çok bunu özlüyorum.
+emre [konus1]: Yirmi beş lira olmuş çay, dayı.
+orhan [gul]: Olsun yeğenim. Boğaz'a bakıyoruz, bedava sayılır!
+.
+
+// ================= AYAKÜSTÜ SOHBET =================
+# s_rifat_1
+rifat [konus1]: Hoş geldin Orhan. Nasılsın, iyi misin?
+orhan [konus1]: İyiyim Rıfat abi, şükür. Sen nasılsın?
+rifat [konus2]: Koşturuyoruz işte. Üç şeker attım çayına, sen öyle içerdin.
+orhan [omuz_silk]: Abi doktor şekeri yasakladı bana.
+rifat [konus1]: Karıştırma o zaman, dibinde kalsın.
+.
+# s_rifat_2
+orhan [konus1]: Kolay gelsin Rıfat abi. Kaçta kapatıyorsun sen burayı?
+rifat [omuz_silk]: Belli olmaz. Son müşteri ne zaman kalkarsa.
+orhan [konus2]: Bizim orada saat beş dedin mi herkes evinde abi.
+rifat [konus1]: Onu Nevzat amcaya söyle. Gece on ikide "bir çay daha" diyor.
+.
+# s_rifat_3
+rifat [konus1]: Orhan, dünkü hesabın duruyor, haberin olsun. On iki çay.
+orhan [sasir]: Abi ben iki tane içtim ya!
+rifat [omuz_silk]: Gerisini "Orhan ödüyor" diye içtiler. Ben de sen söyledin sandım.
+orhan [konus2]: Neyse, afiyet olsun. ...Kim içti ama, onu bir söyle.
+.
+# s_nevzat_1
+nevzat [otur_konus]: Gel Orhan, gel. Çoluk çocuk nasıl, iyiler mi?
+orhan [konus1]: İyiler Nevzat amca, ellerinden öperler.
+nevzat [otur_konus]: Sağ olsunlar. Kaç para maaş veriyorlar sana orada?
+orhan [omuz_silk]: Sorma amca ya. Kira, fatura derken elde bir şey kalmıyor.
+nevzat [otur_konus2]: Her sene öyle diyorsun, her sene başka arabayla geliyorsun.
+.
+# s_nevzat_2
+nevzat [otur_konus]: Ben de gidecektim Almanya'ya, biliyor musun? Kâğıdım bile çıkmıştı.
+orhan [konus1]: Ee, niye gitmedin Nevzat amca?
+nevzat [otur_konus2]: Sabah uyuyakalmışım. Tren kaçtı.
+orhan [gul]: Öbür trene binseydin ya.
+nevzat [otur_konus]: O da sabah erkendi oğlum.
+.
+# s_nevzat_3
+nevzat [otur_konus]: Orhan, bizim torun boşta geziyor. Yanına alsan, bir işe soksan?
+orhan [sasir]: Aman Nevzat amca! Oralar kötü, çocuğa yazık olur.
+nevzat [otur_konus2]: Burada da yazık oluyor oğlum. Öğlene kadar yatıyor.
+orhan [konus2]: Söz vermeyeyim ama bir sorarım amca.
+nevzat [otur_gul]: Geçen sene de soracaktın.
+.
+# s_mujgan_1
+mujgan: Orhan! Nereden böyle?
+orhan [konus1]: Şöyle bir dolaşıyorum Müjgan teyze. Sen nasılsın?
+mujgan: İyiyim oğlum, dizlerim ağrıyor biraz. Sen dün gece eve kaçta girdin?
+orhan [omuz_silk]: Erken girdim ya. On gibi.
+mujgan: On bire çeyrek vardı. Merakımdan değil, gözüme takıldı.
+.
+# s_mujgan_2
+mujgan: Orhan, hanım gelmedi mi bu sene? Hayırdır?
+orhan [konus1]: İzin alamadı Müjgan teyze. Çok selamı var sana.
+mujgan: Sağ olsun. Aranız iyi, değil mi?
+orhan [sasir]: İyi tabii. Niye sordun?
+mujgan: Hiç. Ben iki kişiye "ayrılmışlar galiba" demiştim, düzeltirim.
+.
+# s_kadir_1
+orhan [konus1]: Kolay gelsin Kadir. Şu boş şişeleri getirdim, parasını alayım.
+kadir [sasir]: Ne parası Orhan Bey? Bunlar depozitolu değil ki.
+orhan [konus2]: Almanya'da her şişeye para veriyorlar Kadir.
+kadir [konus1]: Bunları almazlar Orhan Bey. Siz bırakın, ben atarım.
+.
+# s_kadir_2
+kadir [selam]: Orhan Bey, nasılsınız? Yengem, çocuklar iyi mi?
+orhan [konus1]: İyiler Kadir, şükür. Senin işler nasıl?
+kadir [konus2]: Valla veresiye defteri doldu. Herkes "Orhan gelsin, o öder" diyor.
+orhan [sasir]: Ben mi? Kim diyor onu?
+kadir [omuz_silk]: En çok Şaban abi diyor.
+orhan [konus2]: Ben bir arabaya bakayım Kadir. Kapısını açık bıraktım galiba.
+.
+# s_sercan_1
+orhan [konus1]: Kolay gelsin Sercan. Randevum yok ama müsait misin?
+sercan [gul]: Ne randevusu abi? Sabahtan beri boş oturuyorum, gel.
+orhan [konus2]: Almanya'da berbere üç hafta önceden yazılıyorsun.
+sercan [sasir]: Yok artık! E saç uzuyor o arada abi.
+orhan [omuz_vur]: Uzuyor tabii. Ben de bütün sene seni bekliyorum.
+.
+# s_sercan_2
+sercan [konus1]: Abi kusura bakma da, tepe biraz açılmış. Ektirelim mi?
+orhan [sasir]: Neresi açılmış? Işıktan öyle görünüyor.
+sercan [gul]: Geçen sene de ışıktandı abi.
+orhan [parmak_salla]: Sen yanları al Sercan, tepeye karışma.
+.
+# s_bulent_1
+bulent [selam]: Orhan abi, hoş geldin! Gel, gideceğin yere bırakayım.
+orhan [konus1]: Sağ ol Bülent, arabam var. Sen bu taksiyi hiç yıkamıyor musun ya?
+bulent [konus1]: Dün yıkadım abi valla. Yarım saat sonra yağmur yağdı.
+orhan [gul]: Geçen sene de öyle demiştin.
+bulent [omuz_silk]: Geçen sene de yağdı abi.
+.
+# s_bulent_2
+orhan [konus1]: Kolay gelsin Bülent. Buradan karşıya kaça gidiyorsun?
+bulent [konus1]: Senden para mı alacağım abi? Ayıp ediyorsun.
+orhan [parmak_salla]: Olmaz öyle şey. Taksimetreyi aç sen.
+bulent [konus2]: Tamam abi, açarım. Sahilden gideriz, manzara görürsün.
+orhan [konus2]: Sahil yolu uzun değil mi?
+bulent [omuz_silk]: Biraz uzun abi. Ama manzarası güzel.
+.
+# s_halime_1
+halime [konus1]: Orhan, karnın aç mı oğlum? Bir çorba koyayım.
+orhan [konus1]: Yok hala, sağ ol. Tıka basa doydum.
+halime [konus2]: Bir tabak iç, bir şey olmaz. Sıcak sıcak iyi gelir.
+orhan [sasir]: Hala, dışarısı otuz beş derece!
+halime [el_uzat]: Terlemişsin bak. Dur, sırtına bir havlu koyayım.
+.
+# s_halime_2
+halime [konus1]: Sen giderken sekiz yaşındaydın. Trenin camından bana el salladın.
+orhan [konus2]: Hatırlıyorum hala. Sen de arkamdan koştun.
+halime [gul]: Koştum tabii. Terliğim çıktı ayağımdan, orada kaldı.
+orhan [saril]: E gözün doldu hala. Ağlama ya, bak geldim işte.
+halime [konus2]: Ağlamıyorum oğlum. Hadi gel, çay koyayım.
+.
+# s_emre_1
+emre [konus1]: Dayı, ben de gelsem Almanya'ya? Bir iş bulursun bana.
+orhan [konus2]: Oralar kötü yeğenim. Sabah beşte kalkıyorsun, hava karanlık.
+emre [konus1]: Kalkarım dayı, ne olacak?
+orhan [gul]: Oğlum sen dün öğlen ikide kahvaltı yaptın.
+emre [konus2]: Boş ver onu dayı. Geçen gün mangal fotoğrafı gösterdin, gayet güzeldi orası.
+orhan [omuz_silk]: O iş yemeğiydi.
+.
+# s_emre_2
+emre [konus1]: Dayı, Elif'e Almanca güzel bir şey yazacağım. Ne yazayım?
+orhan [konus1]: "Schatz" yaz. "Canım" demek. Ben yengene öyle diyorum.
+emre [konus2]: Kısa oldu dayı. Daha uzun bir şey yok mu?
+orhan [konus2]: "Krankenversicherung" yaz o zaman.
+emre [konus1]: O ne demek?
+orhan [omuz_silk]: Sağlık sigortası. Uzun olsun dedin ya.
+.
+# s_tayfun_1
+tayfun [selam]: Orhan abi, tam sana göre bir daire var elimde. Deniz manzaralı!
+orhan [konus2]: Deniz neresinden görünüyor?
+tayfun [konus1]: Balkona çıkıp biraz sola eğiliyorsun abi.
+orhan [sasir]: Ne kadar eğiliyorum?
+tayfun [omuz_silk]: Ben seni belinden tutarım abi.
+.
+# s_dilara_1
+dilara [konus1]: Abi pardon, bir saniye kenara geçer misin? Fotoğraf çekiyorum da.
+orhan [konus1]: Çek kızım, çek. Sen de mi Almanya'dan geldin?
+dilara [sasir]: Evet, Köln'den. Nereden anladın ya?
+orhan [gul]: Belli oluyor kızım. Ben de oradanım. Kime geldin sen?
+dilara [konus2]: Anneanneme. Gelir gelmez "zayıflamışsın" dedi.
+orhan [omuz_silk]: Bana da dediler. Yüz dört kiloyum ben.
+.
+# s_dilara_2
+dilara [konus2]: Abi burada kuaföre gittim, benden iki kat para aldılar ya!
+orhan [konus1]: Almanya'dan geldiğini anlamışlardır. Ne dedin sen?
+dilara [omuz_silk]: Bir şey demedim. "Randevum vardı" dedim sadece.
+orhan [gul]: Ha, oradan anlamışlar. Burada "abla müsait misin" diyeceksin.
+.
+# s_dilara_3
+dilara [konus1]: Abi sana da oluyor mu? Orada "Türk" diyorlar, burada "Almancı".
+orhan [konus2]: Olmaz mı kızım? Senelerdir oluyor.
+dilara [konus2]: İnsan nereli olduğunu şaşırıyor ya.
+orhan [konus1]: Boş ver. İki yerde de evin var, öyle düşün.
+dilara [gul]: Doğru. Ama iki yerde de akraba var abi.
+orhan [omuz_silk]: İşte o biraz yoruyor.
+.
+# s_cenk_1
+cenk [selam]: Orhan abi hoş geldin! Ben de Almanya'ya gidiyorum, duydun mu?
+orhan [konus1]: Hayırlı olsun Cenk! Geçen sene de gidiyordun ama.
+cenk [konus2]: Vize randevusu bekliyorum abi. Dört sene oldu.
+orhan [omuz_vur]: Sabret, az kalmıştır artık.
+cenk [omuz_silk]: Ben de anneme öyle diyorum abi.
+.
+# s_cenk_2
+cenk [konus1]: Abi senden bir şey isteyeceğim ama çekiniyorum.
+orhan [konus1]: Söyle Cenk, ne çekinmesi?
+cenk [konus2]: Bana bir davet mektubu yazar mısın? Senin yanına geleceğim diye.
+?
+- Yazarım tabii. > yaz h+6 f+4
+- Oralar kötü Cenk, gelme. > kotu f+2
+:yaz
+orhan [konus1]: Yazarım tabii, lafı mı olur? Hele bir döneyim.
+cenk [gul]: Çok sağ ol abi. Adresini biliyorum zaten, ezberledim.
+orhan [sasir]: Niye ezberledin ya?
+> bitis
+:kotu
+orhan [konus2]: Oralar kötü Cenk, gelme bak. Hava soğuk, herkes asık suratlı.
+cenk [konus1]: Abi o kadar kötüyse sen niye dönmüyorsun?
+orhan [omuz_silk]: Ben alıştım artık Cenk. Bizden geçti.
+:bitis
+.
+# s_cenk_3
+cenk [konus1]: Abi ben evde çöpleri ayırmaya başladım. Almanya'ya alışayım diye.
+orhan [gul]: Aferin. Kâğıt ayrı, plastik ayrı, değil mi?
+cenk [konus1]: Evet abi. Dört tane kova aldım.
+orhan [konus2]: Annen ne diyor bu işe?
+cenk [omuz_silk]: Hepsini tek poşete doldurup atıyor. Bir de bana kızıyor.
+.
+# s_cenk_4
+cenk [konus1]: Abi, araba kiralıkmış. Müjgan teyze söyledi.
+orhan [konus2]: Öyle Cenk. Kızdın mı bana?
+cenk [gul]: Yok be abi. Ben de dört senedir "haftaya gidiyorum" diyorum.
+orhan [omuz_vur]: Benden davet mektubu istemiştin ya, yazacağım onu. Bak, söz.
+cenk [konus1]: Acele etme abi. Randevu daha çıkmadı zaten.
+.
+# s_cenk_5
+cenk [konus_heyecan]: Abi! Randevu çıktı, randevu!
+orhan [sevin]: Ne diyorsun! Gözün aydın be Cenk! Ne zaman?
+cenk [konus1]: Çarşamba günü abi.
+orhan [konus_heyecan]: Bu çarşamba mı?
+cenk [omuz_silk]: Yok abi, seneye. Ama çarşamba.
+orhan [omuz_vur]: Olsun be oğlum, çıktı ya. Gerisi kolay.
+.
+# s_elif_1
+elif [konus1]: Orhan amca, Emre "Almanya'da yaşayalım" diyor. Orası gerçekten kötü mü?
+orhan [konus2]: Kötü kızım. Yani havası kötü, hep yağmur.
+elif [konus1]: Başka?
+orhan [omuz_silk]: Ekmeği de bizimki gibi değil.
+elif [gul]: Amca bunlar o kadar kötü şeyler değil ki.
+orhan [parmak_salla]: Sen Emre'ye "çok kötüymüş" de, olur mu?
+.
+# s_elif_2
+elif [konus1]: Orhan amca, babam evde hep sizden bahsediyor.
+orhan [konus_heyecan]: Hadi ya? Ne diyor?
+elif [gul]: "Orhan Bey gibi insan az bulunur" diyor.
+orhan [selam]: Estağfurullah kızım, mahcup oluyorum. ...Başka ne diyor?
+.
+# s_rustem_1
+rustem [konus1]: Orhan, benim araba yolda kendi gidiyor. Direksiyonu tutmuyorsun bile.
+orhan [konus1]: İyiymiş, güle güle kullan. Benimki de gidiyor zaten.
+rustem [sasir]: Seninkinde de mi var? Göster bakayım.
+orhan [omuz_silk]: Şimdi acelem var Rüstem. Sonra gösteririm.
+rustem [gul]: Tamam, ben buradayım. Beklerim.
+.
+# s_rustem_2
+rustem [konus1]: Sana kaç gün izin verdiler Orhan?
+orhan [hava_at]: Üç hafta. Sana?
+rustem [hava_at]: Bana dört hafta. Hollanda rahat bu konuda.
+orhan [konus2]: Benim yol iznim de var. Onu da sayarsan dört hafta eder.
+rustem [gul]: Yolu sayarsan bende de beş hafta Orhan.
+.
+
+// ================= LAF ATMALAR =================
+// sokak: yanından yürüyerek geçerken | kahve: kahvede | kornali: korna çalınca | foya: gizli iş ortaya çıkınca | esnaf: dükkânda
+// orhan_ic: boşta dururken | orhan_araba: sakin sürerken | orhan_carp: duvara, direğe, eşyaya çarpınca | orhan_carp_araba: başka arabaya çarpınca | orhan_carp_insan: yayaya hafif değince
+= sokak emre: Dayı, nereye böyle? Bir şey lazım olursa ara beni.
+= sokak emre: Dayı, annem yemeğe bekliyor seni, unutma.
+= sokak emre: Dayım bu benim! Almanya'dan geldi.
+= sokak nevzat: Orhan! Nereye koşuyorsun? Gel, bir çay iç.
+= sokak nevzat: Maşallah Orhan, iyi gördüm seni.
+= sokak mujgan: Orhan, dün gece ışığın geç söndü. Hasta mısın?
+= sokak mujgan: Orhan! Nereye gidiyorsun oğlum? Merakımdan sormuyorum ha.
+= sokak kadir: Orhan Bey, hoş geldiniz! Soğuk su vereyim mi?
+= sokak kadir: Kolay gelsin Orhan Bey! Bir emriniz var mı?
+= sokak bulent: Orhan abi, arabayı satarsan önce bana haber ver!
+= sokak bulent: Orhan abi, bırakayım mı bir yere?
+= sokak dilara: Ay bu yokuşlar beni bitirdi ya!
+= sokak cenk: Orhan abi, Almanya'da hava nasıl şimdi?
+= sokak cenk: Abi, dönmeden önce bana bir uğra, tamam mı?
+= sokak sercan: Orhan abi, ensen uzamış! Gel, bir düzeltelim.
+= kahve nevzat: Rıfat, bana bir çay daha getir. Açık olsun.
+= kahve nevzat: Ben de gidecektim zamanında Almanya'ya. Kısmet olmadı.
+= kahve nevzat: Bu dizler yağmuru iki gün önceden haber veriyor.
+= kahve rifat: Çay taze, yeni demledim. İsteyen var mı?
+= kahve rifat: Boşları uzatın arkadaşlar, elim yetişmiyor.
+= kahve rifat: Nevzat amca, beşinci çay bu. Tansiyonun çıkacak.
+= kornali emre: Bir daha bas dayı! Öbür sokak duymadı!
+= kornali mujgan: Orhan geldi! Koşun, Orhan geldi!
+= kornali nevzat: Tamam Orhan, duyduk! Çayı üstüme döktüm!
+= kornali bulent: Orhan abi, korna da kornaymış ha!
+= kornali sercan: Abi basma, elimde ustura var!
+= kornali dilara: Ay ödüm koptu! Kim basıyor ya?
+= kornali cenk: Orhan abi! Hoş geldin abi!
+= sokak_son kadir: Orhan abi, kolay gelsin! Soğuk su vereyim mi?
+= sokak_son bulent: Orhan abi, kiralık mı arıyorsun? Benim taksi ne güne duruyor!
+= esnaf_son kadir: Peynir taze geldi Orhan abi, bir tadına bak.
+= foya_son nevzat: Yine mi iş Orhan? Azıcık otur da dinlen oğlum.
+= foya_son bulent: Abi sen izinde değil miydin? Bizden çok çalışıyorsun!
+= foya nevzat: Orhan, gizli gizli çalışıyormuşsun diyorlar. Doğru mu oğlum?
+= foya mujgan: Ben kimseye söylemedim Orhan. Bir tek karşı apartmana söyledim.
+= foya kadir: Orhan Bey, sizi çalışırken görmüşler. Benzettiler herhalde.
+= foya bulent: Abi sıkıntın varsa söyleseydin ya. Ayıp ettin.
+= foya sercan: Boş ver abi. Çalışmak ayıp değil ki.
+= foya tayfun: Abi iş arıyorsan bana niye söylemiyorsun?
+= foya dilara: Takma kafana abi. Köln'de herkes ek iş yapıyor.
+= foya cenk: Üzülme abi. Sen yine bizim Orhan abimizsin.
+= esnaf kadir: Peynir taze geldi Orhan Bey, bir tadına bakın.
+= esnaf sercan: Tıraş olmasan da otur abi, laflarız.
+= esnaf tayfun: Otur abi, bir çay söyleyeyim. Acelen ne?
+= esnaf rifat: Geç otur Orhan, çayını getiriyorum.
+= orhan_ic orhan: Oh be, memleket havası! İnsanın içi açılıyor.
+= orhan_ic orhan: Nereye gidiyordum ben ya? Dur, aklıma gelecek.
+= orhan_ic orhan: Arabayı kilitledim mi ben? Kilitledim, kilitledim.
+= orhan_ic orhan: Hanımı aramayı unutmayayım. Sonra kızıyor.
+= orhan_ic orhan: Halam bir tabak daha derse bu sefer hayır diyeceğim.
+= orhan_ic orhan: Euroya çevirince her şey ucuz geliyor. Çevirmeyeyim en iyisi.
+= orhan_ic orhan: Ne güzel memleket be! Kıymetini bilmek lazım.
+= orhan_araba orhan: Şu asfalta bak, kaymak gibi. Almanya'da yok böyle yol!
+= orhan_araba orhan: Bakıyorlar mı? Bakıyorlar. Güzel.
+= orhan_araba orhan: Yavaş yavaş gidelim. Acelemiz yok, izindeyiz.
+= orhan_araba orhan: Yağ gibi gidiyor maşallah. Ne araba be!
+= orhan_araba orhan: Dikkatli git Orhan. Aman bir yeri çizilmesin.
+= orhan_carp orhan: Eyvah, tampon!
+= orhan_carp orhan: Of ya, görmedim! Gitti bizim depozito!
+= orhan_carp orhan: Hay Allah! Bir şey olmamıştır inşallah.
+= orhan_carp orhan: Ah be Orhan, önüne baksana!
+= orhan_carp orhan: Çizildi mi? Yok yok, silince çıkar o.
+= orhan_carp orhan: Tüh! Kimse görmedi inşallah.
+= orhan_carp_araba orhan: Kusura bakma kardeşim, fark etmedim!
+= orhan_carp_araba orhan: Pardon, pardon! Hata bende.
+= orhan_carp_araba orhan: Eyvah, elin arabasına vurdum!
+= orhan_carp_araba orhan: Çok özür dilerim, frene geç bastım!
+= orhan_carp_araba orhan: Geçmiş olsun! Sizde bir şey var mı?
+= orhan_carp_insan orhan: Çok özür dilerim, görmedim valla!
+= orhan_carp_insan orhan: Eyvah! İyi misin, bir şeyin var mı?
+= orhan_carp_insan orhan: Kusura bakma kardeşim! Bir yerin acıdı mı?
+= orhan_carp_insan orhan: Pardon, pardon! Benim hatam, affedersin.
