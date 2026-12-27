@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>Sohbet akışı: sıra sıra konuşma, kamera açısı, seçim ve sonuçları.</summary>
 public class SohbetYonetici : MonoBehaviour
 {
-    public static SohbetYonetici I; public string SonGit; public string SonBayrak; public bool Surer { get; private set; }
+    public static SohbetYonetici I; public string SonGit; public string SonBayrak; public bool Surer { get; private set; } public int SozSayisi { get; private set; }
     void Awake() => I = this;
     public void Kes() { StopAllCoroutines(); Surer = false; geriC = temasC = null; if (temasK) temasK.transform.position = temasYer; temasK = null; Arayuz.I.SohbetModu(false); SesYonetici.I.Sus(); }
     static readonly HashSet<string> telefonda = new() { "melisa", "krueger" };
@@ -28,7 +28,7 @@ public class SohbetYonetici : MonoBehaviour
                 if (k && k != o.Oyuncu.K && hazir.Add(a.k)) { AraAc(k); bool balkon = a.k == "mujgan" && o.IcMekan == "" && k.gameObject.activeInHierarchy; if (!balkon && Vector3.Distance(k.transform.position, o.Oyuncu.transform.position) > 9 || !k.gameObject.activeInHierarchy) Yanastir(k, hazir.Count); if (!eskiAnim.ContainsKey(k)) eskiAnim[k] = k.Simdiki; }
                 if (a.k != oncekiKim) { if (!(o.Araba.Iceride && Mathf.Abs(o.Araba.Hiz) > 1)) KameraKur(k, dinleyen, onceki == null); if (k && dinleyen) { Don(k, dinleyen.transform.position); k.Bak(dinleyen.Kafa); dinleyen.Bak(k.Kafa); } }
                 if (onceki && onceki != k && !Direksiyonda(onceki)) onceki.Oynat(Dinle(onceki, tel)); if (k && !(k == o.Oyuncu.K && o.Araba.Iceride)) { k.Oynat(Hareket(k, a.anim, tel)); if (temas.Contains(a.anim) && dinleyen) Temas(k, dinleyen, a.anim); }
-                Arayuz.I.KonusmaGoster(Veri.Ad(a.k), a.m, a.alt); float sure = SesYonetici.I.Soyle(a.ses, k, a.m, uzaktan) + .18f; if (o.Hizli) sure = .7f; for (float t = 0; t < sure; t += Time.deltaTime) { yield return null; if (Arayuz.I.AtlaAl() && t > .15f) break; } SesYonetici.I.Sus(); TemasBitir(); if (k) { onceki = k; } oncekiKim = a.k;
+                SozSayisi++; Arayuz.I.KonusmaGoster(Veri.Ad(a.k), a.m, a.alt); float sure = SesYonetici.I.Soyle(a.ses, k, a.m, uzaktan) + .18f; if (o.Hizli) sure = .45f; for (float t = 0; t < sure; t += Time.deltaTime) { yield return null; if (Arayuz.I.AtlaAl() && t > .15f) break; } SesYonetici.I.Sus(); TemasBitir(); if (k) { onceki = k; } oncekiKim = a.k;
             }
             if (a.secim != null && a.secim.Length > 0)
             {

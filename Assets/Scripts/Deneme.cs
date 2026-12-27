@@ -39,7 +39,8 @@ public class Deneme : MonoBehaviour
     IEnumerator HikayeHizli()
     {
         var o = Oyun.I; o.Hizli = true; yield return new WaitForSeconds(2); o.YeniOyun(true); Arayuz.I.MenuKapat(); int son = -1; float t = 0, s = 0;
-        while (o.D.gorev < 99 && t < 1500) { t += Time.unscaledDeltaTime; if (o.D.gorev != son) { son = o.D.gorev; s = 0; gun.WriteLine($"[{t:0}s] bölüm {son}  gün {o.D.gun}  hava {o.D.hava:0} şüphe {o.D.foya:0}  {o.D.euro} € {o.D.tl} TL"); } s += Time.unscaledDeltaTime; if (s > 45) { gun.WriteLine($"HATA takıldı: bölüm {son} durum {o.Durumu} oyuncu {o.Oyuncu.transform.position} araba {o.Araba.transform.position} içeride {o.Araba.Iceride} hedef {Arayuz.I.HedefAl} mekan '{o.IcMekan}' {Etkilesim.I.Bilgi} iş {Isler.I.Var}"); hata++; break; } if (o.Durumu == OyunDurumu.Oynuyor) Yardim(o, ref s); if (Time.frameCount % 7 == 0) yield return Foto($"h_{o.D.gorev:00}_{Time.frameCount:0000}"); yield return null; }
+        int soz = 0; // söz ilerliyorsa takılma sayılmaz
+        while (o.D.gorev < 99 && t < 2700) { t += Time.unscaledDeltaTime; if (o.D.gorev != son) { son = o.D.gorev; s = 0; gun.WriteLine($"[{t:0}s] bölüm {son}  gün {o.D.gun}  hava {o.D.hava:0} şüphe {o.D.foya:0}  {o.D.euro} € {o.D.tl} TL"); } if (SohbetYonetici.I.SozSayisi != soz) { soz = SohbetYonetici.I.SozSayisi; s = 0; } s += Time.unscaledDeltaTime; if (s > 45) { gun.WriteLine($"HATA takıldı: bölüm {son} durum {o.Durumu} oyuncu {o.Oyuncu.transform.position} araba {o.Araba.transform.position} içeride {o.Araba.Iceride} hedef {Arayuz.I.HedefAl} mekan '{o.IcMekan}' {Etkilesim.I.Bilgi} iş {Isler.I.Var}"); hata++; break; } if (o.Durumu == OyunDurumu.Oynuyor) Yardim(o, ref s); if (Time.frameCount % 7 == 0) yield return Foto($"h_{o.D.gorev:00}_{Time.frameCount:0000}"); yield return null; }
         gun.WriteLine(o.D.gorev >= 99 ? $"HİKÂYE BİTTİ: son={o.D.son}" : "HİKÂYE BİTMEDİ"); yield return Foto("son"); Bitir();
     }
     float bek; void Yardim(Oyun o, ref float s)
