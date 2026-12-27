@@ -107,8 +107,24 @@ public static class Kurucu
             Vector3 on = Z(Vector3.forward * 1.4f), arka = Z(Vector3.back * 1.4f), sag = Z(Vector3.right * .75f), sol = Z(Vector3.left * .75f); var n = Vector3.Cross(on - arka, sag - sol).normalized;
             if (n.y > .7f) t.SetPositionAndRotation((on + arka) / 2, Quaternion.LookRotation(Vector3.ProjectOnPlane(e.Q * Vector3.forward, n), n));
         }
-        int eksik = 0; foreach (var e in H.esya.Concat(H.park)) { bool par = H.park.Contains(e); var pf = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Resources/{(par ? "Arac" : "Esya")}/{e.m}.prefab"); if (!pf) { eksik++; Debug.LogWarning("Eşya yok: " + e.m); continue; } var g = (GameObject)PrefabUtility.InstantiatePrefab(pf, esyaK); g.transform.SetPositionAndRotation(e.P, e.Q); if (par) Yatir(g.transform, e); if (e.s > 0) g.transform.localScale = Vector3.one * e.s; KatmanVer(g, Sinir(g).size.magnitude < 3.2f ? 13 : 9, StaticEditorFlags.OccludeeStatic); if (g.layer == 9) foreach (var r in g.GetComponentsInChildren<Renderer>()) if (r.gameObject != g) r.gameObject.layer = 14; foreach (var r in g.GetComponentsInChildren<Renderer>()) if (Sinir(g).size.y < 1.3f) r.shadowCastingMode = ShadowCastingMode.Off; }
-        Tabelalar(H, sehir);
+        // Eşya yere basar: ayak izinin dört köşesinden zemin ölçülür. Alçak eşya eğime yatar, uzun olan dik kalıp en alçak köşeye iner.
+        var asili = new HashSet<string> { "klima", "canak_anten", "camasir_ipi", "camasir_ipi_2", "camasir_balkon", "saksi", "saksi_kil", "kahve_sandalye", "kayik", "marti", "balikci_olta" }; int duzelen = 0, havada = 0; float enBuyuk = 0;
+        bool Yer1(Vector3 o, out RaycastHit h) => Physics.Raycast(o + Vector3.up * .9f, Vector3.down, out h, 4, 1 << 8);
+        void Oturt(Transform t, Yer e)
+        {
+            if (asili.Contains(e.m)) return; t.SetPositionAndRotation(Vector3.zero, Quaternion.identity); var b = Sinir(t.gameObject); t.SetPositionAndRotation(e.P, e.Q);
+            if (Physics.Raycast(e.P + Vector3.up * .5f, Vector3.down, out var tk, .48f, 1 << 9) && tk.collider is MeshCollider) return; // iskele, teras gibi yapı döşemesi
+            bool uzun = b.size.y > 1.7f || e.m.StartsWith("agac"); float gx = uzun ? Mathf.Min(b.extents.x, .3f) : b.extents.x * .8f, gz = uzun ? Mathf.Min(b.extents.z, .3f) : b.extents.z * .8f; var k = new Vector3[4]; float al = 1e9f, or = 0; int n = 0;
+            foreach (var (x, z) in new[] { (-1, -1), (1, 1), (-1, 1), (1, -1) }) { if (!Yer1(e.P + e.Q * new Vector3(b.center.x * (uzun ? 0 : 1) + x * gx, 0, b.center.z * (uzun ? 0 : 1) + z * gz), out var h)) { havada++; Debug.LogWarning($"HAVADA {e.m} {e.P}: altında zemin yok"); return; } k[n++] = h.point; al = Mathf.Min(al, h.point.y); or += h.point.y / 4; }
+            float fark = Mathf.Max(Mathf.Abs(e.y - al), Mathf.Abs(e.y - or)); if (fark > .04f) duzelen++; if (fark > .15f) { Yer1(e.P, out var orta); Debug.Log($"KAYDI {e.m} {e.P}: dosyada {e.y:0.00}, altındaki zemin {orta.point.y:0.00}, en alçak köşe {al:0.00}"); } enBuyuk = Mathf.Max(enBuyuk, fark); var nn = Vector3.Cross(k[1] - k[0], k[3] - k[2]).normalized; if (nn.y < 0) nn = -nn;
+            if (uzun || nn.y < (e.m == "bariyer" ? .85f : .97f)) t.position = new Vector3(e.x, al, e.z); else { t.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(e.Q * Vector3.forward, nn), nn); t.position = new Vector3(e.x, or, e.z); }
+            // Denetim: ayak uçları (en alttaki köşe noktaları) yerden ne kadar yukarıda?
+            float Bosluk() { float bos = 0; foreach (var mf in t.GetComponentsInChildren<MeshFilter>()) { var v = mf.sharedMesh.vertices; for (int i = 0; i < v.Length; i += 1 + v.Length / 400) { var w = mf.transform.TransformPoint(v[i]); if (t.InverseTransformPoint(w).y < b.min.y + .04f && Yer1(w, out var h)) bos = Mathf.Max(bos, w.y - h.point.y); } } return bos; }
+            float bosluk = Bosluk(); if (bosluk > .09f) { t.SetPositionAndRotation(new Vector3(e.x, al, e.z), e.Q); bosluk = Bosluk(); if (bosluk > .09f && bosluk < .5f) { t.position += Vector3.down * bosluk; bosluk = 0; } }
+            if (bosluk > .09f) { havada++; Debug.LogWarning($"HAVADA {e.m} {e.P}: {bosluk * 100:0} cm"); }
+        }
+        int eksik = 0; foreach (var e in H.esya.Concat(H.park)) { bool par = H.park.Contains(e); var pf = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Resources/{(par ? "Arac" : "Esya")}/{e.m}.prefab"); if (!pf) { eksik++; Debug.LogWarning("Eşya yok: " + e.m); continue; } var g = (GameObject)PrefabUtility.InstantiatePrefab(pf, esyaK); g.transform.SetPositionAndRotation(e.P, e.Q); if (par) Yatir(g.transform, e); else Oturt(g.transform, e); if (e.s > 0) g.transform.localScale = Vector3.one * e.s; KatmanVer(g, Sinir(g).size.magnitude < 3.2f ? 13 : 9, StaticEditorFlags.OccludeeStatic); if (g.layer == 9) foreach (var r in g.GetComponentsInChildren<Renderer>()) if (r.gameObject != g) r.gameObject.layer = 14; foreach (var r in g.GetComponentsInChildren<Renderer>()) if (Sinir(g).size.y < 1.3f) r.shadowCastingMode = ShadowCastingMode.Off; }
+        Debug.Log($"ZEMİN: {duzelen} eşya yere oturtuldu (en çok {enBuyuk * 100:0} cm), {havada} eşya havada"); Tabelalar(H, sehir);
         // Harita sınırı: görünmez duvarlar
         if (H.sinir != null && H.sinir.Length > 2) { var sk = new GameObject("Sinir").transform; sk.SetParent(sehir); for (int i = 0; i < H.sinir.Length; i++) { var a = H.sinir[i].P; var b = H.sinir[(i + 1) % H.sinir.Length].P; a.y = b.y = 0; var g = new GameObject("Duvar"); g.transform.SetParent(sk); g.layer = 2; g.transform.SetPositionAndRotation((a + b) / 2 + Vector3.up * 14, Quaternion.LookRotation(b - a)); var bc = g.AddComponent<BoxCollider>(); bc.size = new Vector3(.6f, 60, Vector3.Distance(a, b)); } }
         // İç mekânlar
@@ -153,7 +169,7 @@ public static class Kurucu
 /// <summary>Model, ses ve arayüz görsellerinin içe aktarma ayarları.</summary>
 public class Ithalat : AssetPostprocessor
 {
-    static readonly HashSet<string> dongu = new() { "idle", "yuru", "kos", "otur", "otur_cay", "konus1", "konus2", "konus_heyecan", "telefon", "el_salla", "halay", "tasi", "yaslan", "direksiyon", "alkis", "gul", "hava_at" };
+    static readonly HashSet<string> dongu = new() { "idle", "yuru", "kos", "otur", "otur_cay", "konus1", "konus2", "konus_heyecan", "telefon", "el_salla", "halay", "tasi", "yaslan", "direksiyon", "alkis", "gul", "hava_at", "dinle", "anlat_buyuk", "kol_bagla", "cay_tasi", "otur_konus", "otur_konus2", "otur_gul", "otur_dinle" };
     void OnPreprocessModel()
     {
         if (!assetPath.StartsWith("Assets/Models")) return; var m = (ModelImporter)assetImporter; bool kar = assetPath.Contains("/Karakter/"), an = assetPath.EndsWith("animasyon.fbx"); m.importCameras = m.importLights = m.importVisibility = m.importBlendShapes = false; m.meshCompression = ModelImporterMeshCompression.Low; m.isReadable = false; m.importNormals = ModelImporterNormals.Import; m.importTangents = ModelImporterTangents.None; m.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription; m.materialLocation = ModelImporterMaterialLocation.InPrefab;

@@ -64,7 +64,7 @@ public static class Veri
         ["orhan"] = "Orhan", ["emre"] = "Yeğen Emre", ["halime"] = "Halime Hala", ["nurten"] = "Nurten Abla", ["saban"] = "Şaban Enişte",
         ["rifat"] = "Kahveci Rıfat", ["nevzat"] = "Nevzat Amca", ["kadir"] = "Bakkal Kadir", ["tayfun"] = "Emlakçı Tayfun", ["bulent"] = "Taksici Bülent",
         ["mujgan"] = "Müjgan Teyze", ["sercan"] = "Berber Sercan", ["dilara"] = "Dilara (Köln)", ["cenk"] = "Kuzen Cenk", ["polis"] = "Trafik Polisi", ["gumruk"] = "Gümrük Memuru",
-        ["melisa"] = "Melisa (kızın)", ["krueger"] = "Frau Krüger", ["ozan"] = "Damat Ozan", ["turist_e"] = "Turist", ["turist_k"] = "Turist"
+        ["melisa"] = "Melisa (kızın)", ["krueger"] = "Frau Krüger", ["ozan"] = "Ozan", ["elif"] = "Elif", ["rustem"] = "Hollandacı Rüstem", ["turist_e"] = "Turist", ["turist_k"] = "Turist"
     };
     public static string Ad(string id) => id != null && adlar.TryGetValue(id, out var a) ? a : id;
 }

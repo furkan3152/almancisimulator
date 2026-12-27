@@ -7,7 +7,7 @@ public class SohbetYonetici : MonoBehaviour
 {
     public static SohbetYonetici I; public string SonGit; public string SonBayrak; public bool Surer { get; private set; }
     void Awake() => I = this;
-    public void Kes() { StopAllCoroutines(); Surer = false; Arayuz.I.SohbetModu(false); SesYonetici.I.Sus(); }
+    public void Kes() { StopAllCoroutines(); Surer = false; TemasBitir(); Arayuz.I.SohbetModu(false); SesYonetici.I.Sus(); }
     static readonly HashSet<string> telefonda = new() { "melisa", "krueger" };
 
     /// <param name="durumDonus">Bitince oyuna dönülsün mü; sahne ardışıksa false.</param>
@@ -17,7 +17,7 @@ public class SohbetYonetici : MonoBehaviour
         while (Surer) yield return null; Surer = true; SonGit = SonBayrak = null; var o = Oyun.I; o.DurumAyarla(OyunDurumu.Sohbet); Arayuz.I.SohbetModu(true);
         var et = new Dictionary<string, int>(); for (int j = 0; j < s.adimlar.Length; j++) if (!string.IsNullOrEmpty(s.adimlar[j].etiket)) et[s.adimlar[j].etiket] = j;
         var hazir = new HashSet<string>(); Karakter onceki = null; string oncekiKim = null; var eskiAnim = new Dictionary<Karakter, string>(); bool tel = telefon; foreach (var a in s.adimlar) if (a.k != null && telefonda.Contains(a.k)) tel = true;
-        if (o.Araba.Iceride == false) o.Oyuncu.K.Oynat(tel ? "telefon" : o.Oyuncu.K.Simdiki is "otur" or "otur_cay" ? "otur" : "idle");
+        if (o.Araba.Iceride == false) o.Oyuncu.K.Oynat(o.Oyuncu.K.Oturuyor ? "otur_dinle" : tel ? "telefon" : "dinle");
         int i = 0, guv = 0;
         while (i < s.adimlar.Length && guv++ < 400)
         {
@@ -27,8 +27,8 @@ public class SohbetYonetici : MonoBehaviour
                 bool uzaktan = telefonda.Contains(a.k) || telefon && a.k != "orhan"; Karakter k = uzaktan ? null : o.Kisi(a.k); Karakter dinleyen = k == null || k == o.Oyuncu.K ? (tel ? null : onceki && onceki != o.Oyuncu.K ? onceki : EnYakin(s, a.k)) : (onceki && onceki != k ? onceki : o.Oyuncu.K);
                 if (k && k != o.Oyuncu.K && hazir.Add(a.k)) { AraAc(k); bool balkon = a.k == "mujgan" && o.IcMekan == "" && k.gameObject.activeInHierarchy; if (!balkon && Vector3.Distance(k.transform.position, o.Oyuncu.transform.position) > 9 || !k.gameObject.activeInHierarchy) Yanastir(k, hazir.Count); if (!eskiAnim.ContainsKey(k)) eskiAnim[k] = k.Simdiki; }
                 if (a.k != oncekiKim) { if (!(o.Araba.Iceride && Mathf.Abs(o.Araba.Hiz) > 1)) KameraKur(k, dinleyen, onceki == null); if (k && dinleyen) { Don(k, dinleyen.transform.position); k.Bak(dinleyen.Kafa); dinleyen.Bak(k.Kafa); } }
-                if (onceki && onceki != k && !Direksiyonda(onceki)) onceki.Oynat(Dinle(onceki, tel)); if (k && !(k == o.Oyuncu.K && o.Araba.Iceride)) { bool oturan = Oturuyor(k); k.Oynat(tel && k == o.Oyuncu.K ? "telefon" : oturan ? (a.anim == "otur_cay" ? "otur_cay" : "otur") : string.IsNullOrEmpty(a.anim) ? "konus1" : a.anim); }
-                Arayuz.I.KonusmaGoster(Veri.Ad(a.k), a.m, a.alt); float sure = SesYonetici.I.Soyle(a.ses, k, a.m, uzaktan) + .18f; if (o.Hizli) sure = .05f; for (float t = 0; t < sure; t += Time.deltaTime) { yield return null; if (Arayuz.I.AtlaAl() && t > .15f) break; } SesYonetici.I.Sus(); if (k) { onceki = k; } oncekiKim = a.k;
+                if (onceki && onceki != k && !Direksiyonda(onceki)) onceki.Oynat(Dinle(onceki, tel)); if (k && !(k == o.Oyuncu.K && o.Araba.Iceride)) { k.Oynat(Hareket(k, a.anim, tel)); if (temas.Contains(a.anim) && dinleyen) Temas(k, dinleyen, a.anim); }
+                Arayuz.I.KonusmaGoster(Veri.Ad(a.k), a.m, a.alt); float sure = SesYonetici.I.Soyle(a.ses, k, a.m, uzaktan) + .18f; if (o.Hizli) sure = .05f; for (float t = 0; t < sure; t += Time.deltaTime) { yield return null; if (Arayuz.I.AtlaAl() && t > .15f) break; } SesYonetici.I.Sus(); TemasBitir(); if (k) { onceki = k; } oncekiKim = a.k;
             }
             if (a.secim != null && a.secim.Length > 0)
             {
@@ -41,7 +41,24 @@ public class SohbetYonetici : MonoBehaviour
         Arayuz.I.SohbetModu(false); o.Kam.CekimBitir(); Surer = false; if (durumDonus) o.DurumAyarla(OyunDurumu.Oynuyor); else o.DurumAyarla(OyunDurumu.Sahne);
     }
     static bool Direksiyonda(Karakter k) => k == Oyun.I.Oyuncu.K && Oyun.I.Araba.Iceride;
-    static bool Oturuyor(Karakter k) => k.Simdiki is "otur" or "otur_cay"; static string Dinle(Karakter k, bool tel) => Oturuyor(k) ? "otur" : tel && k == Oyun.I.Oyuncu.K ? "telefon" : "idle";
+    static bool Oturuyor(Karakter k) => k.Oturuyor; static string Dinle(Karakter k, bool tel) => Oturuyor(k) ? "otur_dinle" : tel && k == Oyun.I.Oyuncu.K ? "telefon" : k.Simdiki == "cay_tasi" ? "cay_tasi" : "dinle";
+    /// <summary>Senaryodaki hareketi kişinin duruşuna çevirir: oturan kalkmaz, ayaktaki oturmaz.</summary>
+    static string Hareket(Karakter k, string a, bool tel)
+    {
+        if (string.IsNullOrEmpty(a)) a = "konus1"; bool o = a.StartsWith("otur");
+        if (Oturuyor(k)) return o ? a : a switch { "gul" or "sevin" or "alkis" => "otur_gul", "sasir" => "otur_sasir", "konus2" or "konus_heyecan" or "anlat_buyuk" or "parmak_salla" => "otur_konus2", _ => "otur_konus" };
+        if (tel && k == Oyun.I.Oyuncu.K) return "telefon"; if (!o) return a; return a switch { "otur_gul" => "gul", "otur_sasir" => "sasir", "otur_konus2" => "konus2", _ => "konus1" };
+    }
+    // Sarılma ve tokalaşmada iki kişi birbirine yaklaşır, söz bitince yerine döner.
+    static readonly HashSet<string> temas = new() { "saril", "el_sikis", "omuz_vur", "el_op" }; Karakter temasK; Vector3 temasYer; Coroutine temasC;
+    void Temas(Karakter k, Karakter d, string anim)
+    {
+        TemasBitir(); var o = Oyun.I; if (o.Araba.Iceride || Oturuyor(k) || Oturuyor(d) || k.Kim == "mujgan" || d.Kim == "mujgan") return; var g = k == o.Oyuncu.K ? d : k; var s = g == k ? d : k; if (g == o.Oyuncu.K) return;
+        temasK = g; temasYer = g.transform.position; var y = Duz(g.transform.position - s.transform.position).normalized; float u = anim switch { "saril" => .55f, "el_sikis" => .95f, _ => .75f }; temasC = StartCoroutine(Kaydir(g, s.transform.position + y * u, .35f)); if (anim is "saril" or "el_sikis") d.Oynat(anim);
+        if (anim == "saril") { var orta = (g.Kafa.position + s.Kafa.position) / 2; var yan = Vector3.Cross(Vector3.up, y); foreach (var a in new[] { 1, -1 }) { var p = orta + yan * a * 1.9f + Vector3.up * .1f; if (a == 1 && Physics.Linecast(orta, p, Kamera.MaskeCekim)) continue; o.Kam.CekSabit(p, s.transform.position + y * u / 2 + Vector3.up * 1.35f, true, 44); break; } }
+    }
+    void TemasBitir() { if (temasC != null) StopCoroutine(temasC); temasC = null; if (temasK) StartCoroutine(Kaydir(temasK, temasYer, .4f)); temasK = null; }
+    static IEnumerator Kaydir(Karakter k, Vector3 h, float s) { var b = k.transform.position; for (float t = 0; t < s && k; t += Time.deltaTime) { k.transform.position = Vector3.Lerp(b, h, Mathf.SmoothStep(0, 1, t / s)); yield return null; } if (k) k.transform.position = h; }
     static bool Git(string e, Dictionary<string, int> et, ref int i) { if (string.IsNullOrEmpty(e)) return false; if (et.TryGetValue(e, out int j)) { i = j; return true; } Debug.LogError("Etiket yok: " + e); return false; }
     Karakter EnYakin(SohbetVeri s, string k) { foreach (var a in s.adimlar) if (!string.IsNullOrEmpty(a.k) && a.k != k && a.k != "orhan" && !telefonda.Contains(a.k)) return Oyun.I.KisiVar(a.k) ? Oyun.I.Kisi(a.k) : null; return null; }
     void Yanastir(Karakter k, int n)

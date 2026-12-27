@@ -1,65 +1,183 @@
 {
  "sohbetler": [
   {
-   "id": "q0_sinir",
+   "id": "q0_telefon",
+   "adimlar": [
+    {
+     "k": "melisa",
+     "m": "Alo baba, vardın mı?",
+     "ses": "q0_telefon_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Daha sınırdayım kızım, Kapıkule'de. Çok sıra var.",
+     "ses": "q0_telefon_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "İyi misin, yoruldun mu?",
+     "ses": "q0_telefon_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "İyiyim iyiyim. Belim tuttu biraz, geçer. Annen nasıl?",
+     "ses": "q0_telefon_04",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "İyi, selamı var. Baba arabaya dikkat et, kiralık o.",
+     "ses": "q0_telefon_05",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Kızım bağırma, duyacaklar!",
+     "ses": "q0_telefon_06",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "Kim duyacak baba, telefondayız. Çizersen iki bin euro depozito yanıyor, haberin olsun.",
+     "ses": "q0_telefon_07",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Tamam kızım, çizmem. Sen de kimseye kiralık deme, mahalle benim sansın.",
+     "ses": "q0_telefon_08",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "Geçen sene de bana sordular, \"araba kimin\" diye.",
+     "ses": "q0_telefon_09",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Eee, ne dedin?",
+     "ses": "q0_telefon_10",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "\"Babama sorun\" dedim.",
+     "ses": "q0_telefon_11",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Aferin benim kızıma.",
+     "ses": "q0_telefon_12",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "Hadi yavaş git baba, varınca ara.",
+     "ses": "q0_telefon_13",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Ararım kızım. Hadi öptüm.",
+     "ses": "q0_telefon_14",
+     "anim": "konus1"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q0_gumruk",
    "adimlar": [
     {
      "k": "gumruk",
-     "m": "Hoş geldin. Aç bakalım bagajı... Bu kadar çikolata kime?",
-     "ses": "q0_sinir_01",
-     "duygu": "bored border officer, end of a long shift, flat and dry",
+     "m": "Hoş geldiniz. Yolculuk nereden?",
+     "ses": "q0_gumruk_01",
      "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Hoş bulduk memur bey, kolay gelsin. Almanya'dan geliyorum.",
+     "ses": "q0_gumruk_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "gumruk",
+     "m": "Bagaj epey dolu. Ne var içinde?",
+     "ses": "q0_gumruk_03",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Hediye memur bey. Çikolata, krem, kahve... Eli boş gidilmez şimdi.",
+     "ses": "q0_gumruk_04",
+     "anim": "konus1"
+    },
+    {
+     "k": "gumruk",
+     "m": "Kaç kilo çikolata bu?",
+     "ses": "q0_gumruk_05",
+     "anim": "sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "On dört. Yetmez diye de korkuyorum.",
+     "ses": "q0_gumruk_06",
+     "anim": "konus1"
+    },
+    {
+     "k": "gumruk",
+     "m": "Kaç akrabanız var?",
+     "ses": "q0_gumruk_07",
+     "anim": "konus2"
     },
     {
      "secim": [
       {
-       "m": "Akrabaya, liste var.",
-       "git": "liste",
+       "m": "Ben gelince çoğalıyorlar.",
+       "git": "cogal",
+       "bayrak": "",
        "hava": 2,
        "foya": 0,
        "euro": 0,
-       "tl": 0,
-       "bayrak": ""
+       "tl": 0
       },
       {
-       "m": "Kendim yiyorum.",
-       "git": "kendim",
-       "hava": 0,
-       "foya": 3,
+       "m": "Kırk kişi. Hepsi bekliyor.",
+       "git": "kirk",
+       "bayrak": "",
+       "hava": 3,
+       "foya": 0,
        "euro": 0,
-       "tl": 0,
-       "bayrak": ""
+       "tl": 0
       }
      ]
     },
     {
-     "etiket": "liste"
+     "etiket": "cogal"
     },
     {
      "k": "orhan",
-     "m": "Akrabaya. Liste var bende. Bi sene birini unuttum, hâlâ selam vermiyo.",
-     "ses": "q0_sinir_02",
-     "duygu": "exhausted from the road, explaining too much, half laughing",
-     "anim": "konus2"
+     "m": "Normalde beş altı kişi. Ben gelince çoğalıyorlar memur bey.",
+     "ses": "q0_gumruk_08",
+     "anim": "konus1"
     },
     {
      "git": "araba"
     },
     {
-     "etiket": "kendim"
+     "etiket": "kirk"
     },
     {
      "k": "orhan",
-     "m": "Kendim yiyom ya. Yol uzun.",
-     "ses": "q0_sinir_03",
-     "duygu": "very tired, trying to sound casual, not convincing",
-     "anim": "omuz_silk"
-    },
-    {
-     "k": "gumruk",
-     "m": "On dört kilo var burda.",
-     "ses": "q0_sinir_04",
-     "duygu": "deadpan, unimpressed",
+     "m": "Kırk kişi var memur bey. Yarısını ben de tanımıyorum.",
+     "ses": "q0_gumruk_09",
      "anim": "konus1"
     },
     {
@@ -67,31 +185,97 @@
     },
     {
      "k": "gumruk",
-     "m": "İyi. Araba senin mi?",
-     "ses": "q0_sinir_05",
-     "duygu": "routine question, not even looking up",
-     "anim": "konus2"
+     "m": "Maşallah, Allah ayırmasın. Araba sizin mi?",
+     "ses": "q0_gumruk_10",
+     "anim": "konus1"
+    },
+    {
+     "secim": [
+      {
+       "m": "Benim tabii. Peşin aldım.",
+       "git": "pesin",
+       "bayrak": "",
+       "hava": 4,
+       "foya": 4,
+       "euro": 0,
+       "tl": 0
+      },
+      {
+       "m": "Aile arabası.",
+       "git": "aile",
+       "bayrak": "",
+       "hava": 0,
+       "foya": 0,
+       "euro": 0,
+       "tl": 0
+      }
+     ]
+    },
+    {
+     "etiket": "pesin"
     },
     {
      "k": "orhan",
-     "m": "Benim tabi. ...Yani, benim.",
-     "ses": "q0_sinir_06",
-     "duygu": "answers too quickly, then again more quietly",
+     "m": "Benim tabii. Peşin aldım.",
+     "ses": "q0_gumruk_11",
      "anim": "konus1"
     },
     {
      "k": "gumruk",
-     "m": "Hadi geç. Ağlayacaksan ileride sağda ağla, orası müsait.",
-     "ses": "q0_sinir_07",
-     "duygu": "softens a little, matter of fact, waving him through",
-     "anim": "el_salla"
+     "m": "Ruhsatta araba kiralama şirketi yazıyor ama.",
+     "ses": "q0_gumruk_12",
+     "anim": "konus2"
     },
     {
      "k": "orhan",
-     "m": "Yok, uykusuzluktan o.",
-     "ses": "q0_sinir_08",
-     "duygu": "voice cracking slightly, sniffing, denying it",
+     "m": "Onlar yakın arkadaşım memur bey. Üstlerine yaptım.",
+     "ses": "q0_gumruk_13",
      "anim": "konus1"
+    },
+    {
+     "git": "gec"
+    },
+    {
+     "etiket": "aile"
+    },
+    {
+     "k": "orhan",
+     "m": "Aile arabası memur bey.",
+     "ses": "q0_gumruk_14",
+     "anim": "konus1"
+    },
+    {
+     "k": "gumruk",
+     "m": "Ruhsatta araba kiralama şirketi yazıyor ama.",
+     "ses": "q0_gumruk_15",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "E onlar da aile şirketi memur bey. Baba oğul, çok iyi insanlar.",
+     "ses": "q0_gumruk_16",
+     "anim": "konus1"
+    },
+    {
+     "etiket": "gec"
+    },
+    {
+     "k": "gumruk",
+     "m": "İyi, geçin bakalım. Memlekete hoş geldiniz.",
+     "ses": "q0_gumruk_17",
+     "anim": "selam"
+    },
+    {
+     "k": "orhan",
+     "m": "Hoş bulduk! Oh be, şu yola bak. Almanya'da yok böyle yol!",
+     "ses": "q0_gumruk_18",
+     "anim": "konus1"
+    },
+    {
+     "k": "gumruk",
+     "m": "Beyefendi, daha otoparktasınız.",
+     "ses": "q0_gumruk_19",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -103,31 +287,63 @@
    "adimlar": [
     {
      "k": "emre",
-     "m": "Dayı nerdesin? Millet kahvede bak, sokağa girince bi kornaya bas.",
+     "m": "Dayı neredesin ya? Herkes kapıya çıktı, seni bekliyor!",
      "ses": "q1_emre_telefon_01",
-     "duygu": "excited teenager on the phone, talking fast, slightly out of breath",
-     "anim": "telefon"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Ayıp olur oğlum, uyuyan vardır.",
+     "m": "Geldim yeğenim, Boğaz'dayım. Şu köprüye bak be... Almanya'da yok böyle köprü!",
      "ses": "q1_emre_telefon_02",
-     "duygu": "driving, tired, mildly scolding",
-     "anim": "telefon"
+     "anim": "konus1"
     },
     {
      "k": "emre",
-     "m": "Dayı saat üç. Öğlen üç.",
+     "m": "Dayı her sene gördüğün köprü işte.",
      "ses": "q1_emre_telefon_03",
-     "duygu": "puzzled, plain",
-     "anim": "telefon"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "He... Uzun mu basayım, kısa mı?",
+     "m": "Olsun, her sene ayrı güzel. Kapıda kimler var?",
      "ses": "q1_emre_telefon_04",
-     "duygu": "thinks for a moment, then lowers his voice, genuinely asking",
-     "anim": "telefon"
+     "anim": "konus1"
+    },
+    {
+     "k": "emre",
+     "m": "Halime hala, babam, bir de ben. Annem mutfakta, yemek yapıyor.",
+     "ses": "q1_emre_telefon_05",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Ah canım ablam. Müjgan teyze balkonda mı?",
+     "ses": "q1_emre_telefon_06",
+     "anim": "konus1"
+    },
+    {
+     "k": "emre",
+     "m": "Sabahtan beri balkonda dayı.",
+     "ses": "q1_emre_telefon_07",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "İyi iyi. O gördü mü bütün mahalle duyar.",
+     "ses": "q1_emre_telefon_08",
+     "anim": "konus1"
+    },
+    {
+     "k": "emre",
+     "m": "Sokağa girince kornaya bas dayı, geldiğin belli olsun.",
+     "ses": "q1_emre_telefon_09",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Basmaz mıyım yeğenim? Bütün yol bunu bekledim ben.",
+     "ses": "q1_emre_telefon_10",
+     "anim": "konus1"
     },
     {
      "son": true
@@ -139,45 +355,93 @@
    "adimlar": [
     {
      "k": "halime",
-     "m": "Gel, gel bi sarılayım... Ay sen zayıflamışsın Orhan.",
+     "m": "Orhan'ım! Hoş geldin oğlum. Gel, bir sarılayım sana.",
      "ses": "q1_karsilama_01",
-     "duygu": "old aunt, overjoyed, breathless, about to cry, warm",
-     "anim": "konus_heyecan"
+     "anim": "saril"
     },
     {
      "k": "orhan",
-     "m": "Hala yüz dört kiloyum ben.",
+     "m": "Hoş bulduk hala. Nasılsın, iyi misin?",
      "ses": "q1_karsilama_02",
-     "duygu": "laughing into the hug, muffled",
-     "anim": "gul"
+     "anim": "saril"
     },
     {
-     "k": "saban",
-     "m": "Şimdi... geçen seneki araba gri değil miydi ya?",
+     "k": "halime",
+     "m": "Şükür oğlum, seni gördüm daha iyi oldum. Ama sen zayıflamışsın.",
      "ses": "q1_karsilama_03",
-     "duygu": "circling the car, pretending only mild interest",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Değiştirdim ya enişte. Öbürü dar geliyodu.",
+     "m": "Hala yüz dört kiloyum, neresi zayıf bunun?",
      "ses": "q1_karsilama_04",
-     "duygu": "casual, a bit too casual",
-     "anim": "hava_at"
+     "anim": "gul"
     },
     {
-     "k": "mujgan",
-     "m": "Hoş geldin Orhan! Ne zaman gidiyosun?",
+     "k": "halime",
+     "m": "Yüzün çökmüş, yüzün. Bakmıyorlar sana orada.",
      "ses": "q1_karsilama_05",
-     "duygu": "nosy neighbour calling from her balcony, sweet",
      "anim": "konus2"
     },
     {
-     "k": "orhan",
-     "m": "Müjgan abla, daha kapıyı kapatmadım.",
+     "k": "saban",
+     "m": "Hoş geldin kayınço. Yol nasıldı, yoruldun mu?",
      "ses": "q1_karsilama_06",
-     "duygu": "looking up, tired, amused",
-     "anim": "el_salla"
+     "anim": "el_sikis"
+    },
+    {
+     "k": "orhan",
+     "m": "Hoş bulduk enişte. Yok ya, araba rahat, hiç yormadı.",
+     "ses": "q1_karsilama_07",
+     "anim": "el_sikis"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı bu araba ne böyle! Yeni mi aldın?",
+     "ses": "q1_karsilama_08",
+     "anim": "sevin"
+    },
+    {
+     "k": "orhan",
+     "m": "Yeni yeğenim. Öbüründen sıkıldım.",
+     "ses": "q1_karsilama_09",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "k": "saban",
+     "m": "Maşallah, hayırlı olsun. Kaç basıyor?",
+     "ses": "q1_karsilama_10",
+     "anim": "dinle"
+    },
+    {
+     "k": "orhan",
+     "m": "İki yüz yirmiyle geldim enişte. Uçtum resmen.",
+     "ses": "q1_karsilama_11",
+     "anim": "hava_at"
+    },
+    {
+     "k": "saban",
+     "m": "Sınırdan burası üç saat kayınço. Sen dokuz saatte geldin.",
+     "ses": "q1_karsilama_12",
+     "anim": "konus2"
+    },
+    {
+     "k": "halime",
+     "m": "Aman kapıda tutmayın çocuğu, yoldan geldi. Aç mısın oğlum?",
+     "ses": "q1_karsilama_13",
+     "anim": "konus1"
+    },
+    {
+     "k": "mujgan",
+     "m": "Hoş geldin Orhan! Ne zaman gidiyorsun?",
+     "ses": "q1_karsilama_14",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Müjgan teyze, daha arabadan yeni indim!",
+     "ses": "q1_karsilama_15",
+     "anim": "sasir"
     },
     {
      "son": true
@@ -189,31 +453,51 @@
    "adimlar": [
     {
      "k": "saban",
-     "m": "Yardım edeyim mi? Bakmıyom ben, yardım ediyom.",
+     "m": "Dur kayınço, yardım edeyim. Epey dolu bu bagaj.",
      "ses": "q2_bagaj_01",
-     "duygu": "innocent tone, already leaning into the trunk",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Enişte dur, sıralı onlar. Losyon üstte, krem altta... çikolataya basma!",
+     "m": "Sağ ol enişte, zahmet olmasın.",
      "ses": "q2_bagaj_02",
-     "duygu": "a little panicked, protective of his careful packing",
+     "anim": "konus1"
+    },
+    {
+     "k": "saban",
+     "m": "Ne zahmeti ya. ...Bana da bir şey var mı içinde?",
+     "ses": "q2_bagaj_03",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "Var enişte, olmaz mı? Seni unutur muyum?",
+     "ses": "q2_bagaj_04",
+     "anim": "gul"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı, benim telefon geldi mi? Hani yazmıştım ya sana.",
+     "ses": "q2_bagaj_05",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Yeğenim o telefon benim bir maaşım. Sana başka bir şey aldım.",
+     "ses": "q2_bagaj_06",
      "anim": "konus2"
     },
     {
      "k": "emre",
-     "m": "Dayı, benim telefon? Linkini atmıştım hani.",
-     "ses": "q2_bagaj_03",
-     "duygu": "hopeful, trying to sound like he just remembered",
-     "anim": "konus1"
+     "m": "Canın sağ olsun dayı. ...Seneye bakarız artık.",
+     "ses": "q2_bagaj_07",
+     "anim": "omuz_silk"
     },
     {
      "k": "orhan",
-     "m": "Link miydi o? Virüs sandım ben onu, sildim.",
-     "ses": "q2_bagaj_04",
-     "duygu": "genuinely surprised, then guilty",
-     "anim": "sasir"
+     "m": "Durun, kendiniz almayın! Ben vereceğim, karışırsa bir sene dilinizden kurtulamam.",
+     "ses": "q2_bagaj_08",
+     "anim": "parmak_salla"
     },
     {
      "son": true
@@ -225,17 +509,33 @@
    "adimlar": [
     {
      "k": "nurten",
-     "m": "Aa, bu sefer tutturmuşsun. Geçen sene tıraş köpüğü getirdiydin bana.",
+     "m": "Hoş geldin kardeşim! Niye zahmet ettin, ne gerek vardı?",
      "ses": "q2_hediye_iyi_01",
-     "duygu": "pleasantly surprised older sister, teasing",
-     "anim": "gul"
+     "anim": "saril"
     },
     {
      "k": "orhan",
-     "m": "Liste yaptım bu sene abla. Laminieren yaptım hatta. Kaplattım yani.",
+     "m": "Hoş bulduk abla. Ne zahmeti, beğendin mi?",
      "ses": "q2_hediye_iyi_02",
-     "duygu": "quietly proud, reaches for the Turkish word a second late",
-     "anim": "hava_at"
+     "anim": "saril"
+    },
+    {
+     "k": "nurten",
+     "m": "Beğenmez miyim, tam istediğim! Geçen sene bana tıraş köpüğü getirmiştin.",
+     "ses": "q2_hediye_iyi_03",
+     "anim": "sevin"
+    },
+    {
+     "k": "orhan",
+     "m": "Karışmıştı o abla. Bu sene liste yaptım.",
+     "ses": "q2_hediye_iyi_04",
+     "anim": "gul"
+    },
+    {
+     "k": "saban",
+     "m": "Liste yapmış adam. Alman olmuş bu, Alman.",
+     "ses": "q2_hediye_iyi_05",
+     "anim": "gul"
     },
     {
      "son": true
@@ -247,17 +547,33 @@
    "adimlar": [
     {
      "k": "saban",
-     "m": "Eyvallah da Orhan... etiketi kalmış bunun. Doksan dokuz sent.",
+     "m": "Kayınço, sen bu paketleri karıştırdın galiba.",
      "ses": "q2_hediye_kotu_01",
-     "duygu": "polite but squinting at a small label",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Yol yorgunluğu enişte, kusura bakma.",
+     "ses": "q2_hediye_kotu_02",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "saban",
+     "m": "Canın sağ olsun. Etiketi de üstünde kalmış bunun, doksan dokuz sent.",
+     "ses": "q2_hediye_kotu_03",
      "anim": "konus2"
     },
     {
      "k": "orhan",
-     "m": "O... gramajı onun enişte.",
-     "ses": "q2_hediye_kotu_02",
-     "duygu": "caught, improvising badly",
-     "anim": "omuz_silk"
+     "m": "İndirimdeydi enişte. Normali çok pahalı onun.",
+     "ses": "q2_hediye_kotu_04",
+     "anim": "konus2"
+    },
+    {
+     "k": "nurten",
+     "m": "Boş ver hediyeyi, hoş geldin kardeşim. Geçen sene de bana tıraş köpüğü getirmiştin.",
+     "ses": "q2_hediye_kotu_05",
+     "anim": "gul"
     },
     {
      "son": true
@@ -269,31 +585,157 @@
    "adimlar": [
     {
      "k": "halime",
-     "m": "Otur, soğuyo. Çorbayı iç, dolma var. Börekten yemezsen darılırım, demedi deme.",
+     "m": "Otur oğlum, soğutma. Dolma yaptık, köfte var, börek var.",
      "ses": "q3_sofra_01",
-     "duygu": "bustling, putting plates down, warm and bossy",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Hala yolda yedim ben. Vallahi doydum.",
+     "m": "Ellerinize sağlık hala. Bu ne kadar yemek, misafir mi gelecek?",
      "ses": "q3_sofra_02",
-     "duygu": "pleading, hand on belly",
-     "anim": "konus2"
+     "anim": "otur_konus"
     },
     {
      "k": "halime",
-     "m": "O yemek mi oğlum? Haziranda bi sabah aradın hani... sesin de zayıftı.",
+     "m": "Kim gelecek oğlum, sen yiyeceksin.",
      "ses": "q3_sofra_03",
-     "duygu": "dismissive at first, then a bit quieter and worried",
      "anim": "konus2"
     },
     {
-     "k": "orhan",
-     "m": "Hattandır o hala. Hat kötüydü.",
+     "k": "nurten",
+     "m": "Gelin nasıl, Melisa nasıl? Niye gelmediler?",
      "ses": "q3_sofra_04",
-     "duygu": "avoids it, mumbling, reaching for bread",
-     "anim": "omuz_silk"
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "İyiler abla, çok selamları var. Hanım izin alamadı bu sene.",
+     "ses": "q3_sofra_05",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "saban",
+     "m": "Eee Orhan, anlat bakalım. Almanya nasıl?",
+     "ses": "q3_sofra_06",
+     "anim": "otur_konus"
+    },
+    {
+     "secim": [
+      {
+       "m": "Kötü enişte, çok kötü.",
+       "git": "kotu",
+       "bayrak": "",
+       "hava": 0,
+       "foya": 0,
+       "euro": 0,
+       "tl": 0
+      },
+      {
+       "m": "Valla güzel, düzen var.",
+       "git": "guzel",
+       "bayrak": "",
+       "hava": 0,
+       "foya": 4,
+       "euro": 0,
+       "tl": 0
+      }
+     ]
+    },
+    {
+     "etiket": "kotu"
+    },
+    {
+     "k": "orhan",
+     "m": "Kötü enişte, hiç sorma. Hava soğuk, her şey pahalı, komşu selam vermiyor.",
+     "ses": "q3_sofra_07",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "saban",
+     "m": "E madem o kadar kötü, niye dönmüyorsun?",
+     "ses": "q3_sofra_08",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Dönemem enişte. Kurulu düzenim var.",
+     "ses": "q3_sofra_09",
+     "anim": "otur_konus"
+    },
+    {
+     "git": "cennet"
+    },
+    {
+     "etiket": "guzel"
+    },
+    {
+     "k": "orhan",
+     "m": "Valla güzel enişte. İşim belli, bahçem var, maaş ayın birinde yatıyor...",
+     "ses": "q3_sofra_10",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "saban",
+     "m": "Maşallah, ne güzel! Bizim Emre'yi de al yanına, bir iş bulursun.",
+     "ses": "q3_sofra_11",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Yok yok! Güzel dediysem... Kötü enişte, çok kötü!",
+     "ses": "q3_sofra_12",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "nurten",
+     "m": "Daha demin güzeldi.",
+     "ses": "q3_sofra_13",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Bahçesi güzel abla. Gerisi kötü.",
+     "ses": "q3_sofra_14",
+     "anim": "otur_konus"
+    },
+    {
+     "etiket": "cennet"
+    },
+    {
+     "k": "orhan",
+     "m": "Siz burada cennettesiniz, haberiniz yok. Yol var, köprü var, hastaneler otel gibi.",
+     "ses": "q3_sofra_15",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "nurten",
+     "m": "Hastaneye mi gittin? Bir şeyin mi var Orhan?",
+     "ses": "q3_sofra_16",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Yok abla, önünden geçtim. Dışı çok güzel.",
+     "ses": "q3_sofra_17",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "halime",
+     "m": "Bırakın çocuğu, yemeğini yesin. Uzat tabağını oğlum, biraz daha koyayım.",
+     "ses": "q3_sofra_18",
+     "anim": "el_uzat"
+    },
+    {
+     "k": "orhan",
+     "m": "Hala valla doydum.",
+     "ses": "q3_sofra_19",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "halime",
+     "m": "Ne yedin ki doydun?",
+     "ses": "q3_sofra_20",
+     "anim": "konus2"
     },
     {
      "son": true
@@ -301,14 +743,253 @@
    ]
   },
   {
-   "id": "q3_ikram_bitti",
+   "id": "q3_emre",
    "adimlar": [
     {
-     "k": "halime",
-     "m": "Kuş kadar yedin. Neyse, kaba koydum kalanı, gece kalkar yersin.",
-     "ses": "q3_ikram_bitti_01",
-     "duygu": "a bit disappointed, then practical, no room for argument",
+     "k": "emre",
+     "m": "Dayı, ben sana bir şey diyeceğim. Ama kızma, olur mu?",
+     "ses": "q3_emre_01",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Para istemiyorsan kızmam yeğenim. De bakalım.",
+     "ses": "q3_emre_02",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "emre",
+     "m": "Ben evlenmek istiyorum. Elif'le... Bakkal Kadir amcanın kızı.",
+     "ses": "q3_emre_03",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Oo, maşallah! Büyümüş de evleniyor bizim oğlan. İsteyelim o zaman.",
+     "ses": "q3_emre_04",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "nurten",
+     "m": "Dur, hemen sevinme. Rüstem de Elif'i kendi oğluna isteyecekmiş.",
+     "ses": "q3_emre_05",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Hangi Rüstem? Hollandacı Rüstem mi?",
+     "ses": "q3_emre_06",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "saban",
+     "m": "O işte. Geçen hafta geldi, altında kocaman bir araba. Kapısı kendi kapanıyor.",
+     "ses": "q3_emre_07",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Nasıl yani, kendi kendine mi?",
+     "ses": "q3_emre_08",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı bırak şimdi arabayı! Sen yanımda olursan Kadir amca beni ciddiye alır.",
+     "ses": "q3_emre_09",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Niye, ne diyor benim için?",
+     "ses": "q3_emre_10",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "emre",
+     "m": "\"Orhan Bey büyük adam\" diyor.",
+     "ses": "q3_emre_11",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Bir daha söyle.",
+     "ses": "q3_emre_12",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "emre",
+     "m": "Büyük adam diyor dayı, büyük adam.",
+     "ses": "q3_emre_13",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "nurten",
+     "m": "Orhan, çocuk ciddi. Yarın Kadir'in dükkâna bir uğra, selam ver.",
+     "ses": "q3_emre_14",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Uğrarım abla. Sen merak etme yeğenim, o kızı beraber isteyeceğiz.",
+     "ses": "q3_emre_15",
+     "anim": "otur_konus2"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q4_bakkal",
+   "adimlar": [
+    {
+     "k": "kadir",
+     "m": "Orhan Bey! Hoş geldiniz, şeref verdiniz.",
+     "ses": "q4_bakkal_01",
+     "anim": "selam"
+    },
+    {
+     "k": "orhan",
+     "m": "Hoş bulduk Kadir. Bey deme ya, ayıp oluyor.",
+     "ses": "q4_bakkal_02",
+     "anim": "gul"
+    },
+    {
+     "k": "kadir",
+     "m": "Estağfurullah, olur mu öyle şey Orhan Bey?",
+     "ses": "q4_bakkal_03",
      "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "...Bir daha desene.",
+     "ses": "q4_bakkal_04",
+     "anim": "gul"
+    },
+    {
+     "k": "kadir",
+     "m": "Orhan Bey! Nasılsınız, çoluk çocuk iyi mi?",
+     "ses": "q4_bakkal_05",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Şükür, iyiler. Sizde işler nasıl?",
+     "ses": "q4_bakkal_06",
+     "anim": "konus1"
+    },
+    {
+     "k": "kadir",
+     "m": "İdare ediyoruz işte. Herkes veresiye alıyor.",
+     "ses": "q4_bakkal_07",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "elif",
+     "m": "Hoş geldiniz Orhan abi. Emre sizi çok anlattı.",
+     "ses": "q4_bakkal_08",
+     "anim": "selam"
+    },
+    {
+     "k": "orhan",
+     "m": "Hoş bulduk kızım. Ne anlattı bakayım?",
+     "ses": "q4_bakkal_09",
+     "anim": "konus1"
+    },
+    {
+     "k": "elif",
+     "m": "Almanya'da müdürmüşsünüz.",
+     "ses": "q4_bakkal_10",
+     "anim": "konus1"
+    },
+    {
+     "secim": [
+      {
+       "m": "Müdürüm tabii.",
+       "git": "mudur",
+       "bayrak": "",
+       "hava": 6,
+       "foya": 5,
+       "euro": 0,
+       "tl": 0
+      },
+      {
+       "m": "Müdür değilim, işçiyim.",
+       "git": "isci",
+       "bayrak": "",
+       "hava": -1,
+       "foya": -3,
+       "euro": 0,
+       "tl": 0
+      }
+     ]
+    },
+    {
+     "etiket": "mudur"
+    },
+    {
+     "k": "orhan",
+     "m": "Müdürüm tabii. Herkes gelip bana soruyor.",
+     "ses": "q4_bakkal_11",
+     "anim": "hava_at"
+    },
+    {
+     "k": "elif",
+     "m": "Ne soruyorlar?",
+     "ses": "q4_bakkal_12",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "\"Çay hazır mı\" diye.",
+     "ses": "q4_bakkal_13",
+     "anim": "omuz_silk"
+    },
+    {
+     "git": "rustem"
+    },
+    {
+     "etiket": "isci"
+    },
+    {
+     "k": "orhan",
+     "m": "Yok kızım, müdür değilim, fabrikada işçiyim. Ama müdür beni çok sever.",
+     "ses": "q4_bakkal_14",
+     "anim": "konus1"
+    },
+    {
+     "k": "elif",
+     "m": "Olsun Orhan abi. Emre biraz abartmış demek ki.",
+     "ses": "q4_bakkal_15",
+     "anim": "gul"
+    },
+    {
+     "etiket": "rustem"
+    },
+    {
+     "k": "kadir",
+     "m": "Kahveye de uğrayın, herkes sizi soruyor. Rüstem Bey de gelir birazdan.",
+     "ses": "q4_bakkal_16",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Ona da mı \"Bey\" diyorsun?",
+     "ses": "q4_bakkal_17",
+     "anim": "sasir"
+    },
+    {
+     "k": "kadir",
+     "m": "E o da gurbetçi sonuçta, ayıp olur.",
+     "ses": "q4_bakkal_18",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "Kadir, o Hollanda'dan geliyor. Küçücük yer, gurbet mi orası?",
+     "ses": "q4_bakkal_19",
+     "anim": "parmak_salla"
     },
     {
      "son": true
@@ -320,169 +1001,63 @@
    "adimlar": [
     {
      "k": "nevzat",
-     "m": "Eee Orhan... Anlat bakalım. Oralar nasıl?",
+     "m": "Ooo Orhan! Hoş geldin, gel otur şöyle.",
      "ses": "q4_kahve_01",
-     "duygu": "old coffeehouse regular, leaning back, settling in for entertainment",
-     "anim": "otur_cay"
-    },
-    {
-     "secim": [
-      {
-       "m": "Oralar kötü.",
-       "git": "kotu",
-       "hava": -2,
-       "foya": 0,
-       "euro": 0,
-       "tl": 0,
-       "bayrak": ""
-      },
-      {
-       "m": "Orda sistem var abi.",
-       "git": "sistem",
-       "hava": 6,
-       "foya": 3,
-       "euro": 0,
-       "tl": 0,
-       "bayrak": ""
-      }
-     ]
-    },
-    {
-     "etiket": "kotu"
+     "anim": "otur_gul"
     },
     {
      "k": "orhan",
-     "m": "Oralar kötü abi. Güneş bi perşembe çıktı bu sene, vardiyadaydım.",
+     "m": "Hoş bulduk Nevzat amca. Nasılsın, iyisin inşallah?",
      "ses": "q4_kahve_02",
-     "duygu": "sighs, dead serious, still a bit bitter about that Thursday",
-     "anim": "konus1"
-    },
-    {
-     "git": "don"
-    },
-    {
-     "etiket": "sistem"
-    },
-    {
-     "k": "orhan",
-     "m": "Orda sistem var abi. Her şey Termin'le. Ölcen mesela, önceden haber vercen.",
-     "ses": "q4_kahve_03",
-     "duygu": "warming up, enjoying the attention",
-     "anim": "hava_at"
+     "anim": "otur_konus"
     },
     {
      "k": "nevzat",
-     "m": "İyiymiş. Bizim oğlanı aldırsana o zaman.",
+     "m": "Dizler ağrıyor, gerisi iyi şükür. Sen anlat, Almanya nasıl?",
+     "ses": "q4_kahve_03",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Oralar kötü Nevzat amca. Güneş yüzü görmüyoruz.",
      "ses": "q4_kahve_04",
-     "duygu": "quick, smelling an opportunity",
-     "anim": "konus2"
+     "anim": "otur_konus2"
     },
     {
-     "k": "orhan",
-     "m": "Yok abi ya, ne işi var orda. Oralar kötü.",
+     "k": "nevzat",
+     "m": "E dön o zaman.",
      "ses": "q4_kahve_05",
-     "duygu": "backpedals immediately, voice drops",
-     "anim": "omuz_silk"
-    },
-    {
-     "etiket": "don"
-    },
-    {
-     "k": "emre",
-     "m": "E dön o zaman dayı.",
-     "ses": "q4_kahve_06",
-     "duygu": "sincere, not mocking, simply asking",
-     "anim": "konus1"
+     "anim": "otur_konus"
     },
     {
      "k": "orhan",
-     "m": "Dönemem yeğenim. Kurulu düzenim var.",
+     "m": "Dönemem. Kurulu düzenim var.",
+     "ses": "q4_kahve_06",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "nevzat",
+     "m": "On senedir aynı şeyi söylüyorsun be Orhan.",
      "ses": "q4_kahve_07",
-     "duygu": "automatic, then takes a sip, no more to say",
-     "anim": "konus1"
+     "anim": "otur_gul"
     },
     {
      "k": "rifat",
-     "m": "Bu masanın çayları kime yazılıyo?",
+     "m": "Hoş geldin Orhan. Çayın geldi, sıcak sıcak iç.",
      "ses": "q4_kahve_08",
-     "duygu": "tray in hand, dry, practical",
-     "anim": "konus2"
+     "anim": "cay_tasi"
     },
     {
-     "k": "nevzat",
-     "m": "Düzeni kurulu olana yaz.",
+     "k": "orhan",
+     "m": "Eline sağlık Rıfat abi. Şu çayı Almanya'da bin euro versen bulamazsın.",
      "ses": "q4_kahve_09",
-     "duygu": "without looking up from his glass",
-     "anim": "otur_cay"
+     "anim": "otur_konus2"
     },
     {
-     "k": "nevzat",
-     "m": "Sen hâlâ o fabrikadasın di mi? Ne yapıyosun orda şimdi?",
+     "k": "rifat",
+     "m": "Burada yirmi lira.",
      "ses": "q4_kahve_10",
-     "duygu": "after a pause, casual but curious",
      "anim": "konus1"
-    },
-    {
-     "secim": [
-      {
-       "m": "Bölüm bana bakıyo.",
-       "git": "sef",
-       "hava": 8,
-       "foya": 6,
-       "euro": 0,
-       "tl": 0,
-       "bayrak": "meslek_yalan"
-      },
-      {
-       "m": "Banttayım abi, işçiyim.",
-       "git": "bant",
-       "hava": -2,
-       "foya": -2,
-       "euro": 0,
-       "tl": 0,
-       "bayrak": "meslek_dogru"
-      }
-     ]
-    },
-    {
-     "etiket": "sef"
-    },
-    {
-     "k": "orhan",
-     "m": "Bölüm bana bakıyo abi. Yani... herkes bana bakıyo diyeyim.",
-     "ses": "q4_kahve_11",
-     "duygu": "puffing up slightly, vague",
-     "anim": "hava_at"
-    },
-    {
-     "git": "agustos"
-    },
-    {
-     "etiket": "bant"
-    },
-    {
-     "k": "orhan",
-     "m": "Banttayım abi, bildiğin işçi. Yirmi altı sene, üç vardiya.",
-     "ses": "q4_kahve_12",
-     "duygu": "plain, a little proud, rubbing his hands",
-     "anim": "konus2"
-    },
-    {
-     "etiket": "agustos"
-    },
-    {
-     "k": "nevzat",
-     "m": "Ağustosta nasıl bıraktılar seni? Dönüyo mu orası sensiz?",
-     "ses": "q4_kahve_13",
-     "duygu": "thinking aloud, no bad intent",
-     "anim": "konus2"
-    },
-    {
-     "k": "orhan",
-     "m": "Dönüyo abi. ...Dönüyo.",
-     "ses": "q4_kahve_14",
-     "duygu": "small laugh that dies out, looking into the tea glass",
-     "anim": "otur_cay"
     },
     {
      "son": true
@@ -490,35 +1065,211 @@
    ]
   },
   {
-   "id": "q5_doviz",
+   "id": "q4_rustem",
    "adimlar": [
     {
-     "k": "emre",
-     "m": "Dayı bak, komisyon yok yazıyo camda.",
-     "ses": "q5_doviz_01",
-     "duygu": "reading a sign out loud, naive",
+     "k": "rustem",
+     "m": "Selam beyler! Nasılsınız, iyi misiniz?",
+     "ses": "q4_rustem_01",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "k": "nevzat",
+     "m": "Vay, Rüstem Bey! Hoş geldin, gel, baş köşeye otur.",
+     "ses": "q4_rustem_02",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Nevzat amca, orada hep ben otururum ya!",
+     "ses": "q4_rustem_03",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "rustem",
+     "m": "Ooo Orhan, hoş geldin! Sen hâlâ Almanya'da mısın?",
+     "ses": "q4_rustem_04",
+     "anim": "selam"
+    },
+    {
+     "k": "orhan",
+     "m": "Hoş bulduk. Oradayım, nerede olacağım?",
+     "ses": "q4_rustem_05",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Allah kolaylık versin. Oralar kötüymüş, herkese öyle diyormuşsun.",
+     "ses": "q4_rustem_06",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Kötü dediysem... Hollanda'dan iyidir!",
+     "ses": "q4_rustem_07",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "rustem",
+     "m": "Lafla olmaz Orhan. İki zar atalım, kaybeden bütün kahvenin çayını öder.",
+     "ses": "q4_rustem_08",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Yüz bozdurayım. Ufak versin de... cepte kalın dursun.",
-     "ses": "q5_doviz_02",
-     "duygu": "inner voice, murmuring to himself, calculating",
-     "anim": "konus1"
+     "m": "Atalım. Rıfat abi, zarları getir.",
+     "ses": "q4_rustem_09",
+     "anim": "otur_konus"
     },
     {
      "k": "emre",
-     "m": "Yüz mü? Dayı... yüz mü yani?",
-     "ses": "q5_doviz_03",
-     "duygu": "surprised, whispering a bit too loud",
+     "m": "Dayı, herkes bakıyor. Sakın kaybetme!",
+     "ses": "q4_rustem_10",
+     "anim": "otur_konus"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q4_iyi",
+   "adimlar": [
+    {
+     "k": "nevzat",
+     "m": "Orhan kazandı! Çaylar Rüstem'den.",
+     "ses": "q4_iyi_01",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Sağ ol Rüstem. Rıfat abi, bana bir çay daha.",
+     "ses": "q4_iyi_02",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "rustem",
+     "m": "Afiyet olsun, çayın lafı mı olur? Biz yarın Kadir'in evindeyiz, haberin olsun.",
+     "ses": "q4_iyi_03",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Hayırdır, ne var Kadir'in evinde?",
+     "ses": "q4_iyi_04",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Elif'i bizim oğlana istiyoruz. Buyurun, siz de gelin.",
+     "ses": "q4_iyi_05",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı!",
+     "ses": "q4_iyi_06",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Geliriz Rüstem. Biz de Emre'ye istiyoruz. Kadir'e söyle, sandalye ayarlasın.",
+     "ses": "q4_iyi_07",
+     "anim": "otur_konus2"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q4_kotu",
+   "adimlar": [
+    {
+     "k": "nevzat",
+     "m": "Kusura bakma Orhan, Rüstem kazandı. Çaylar senden.",
+     "ses": "q4_kotu_01",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Canınız sağ olsun, afiyet olsun. ...Kaç kişiyiz biz ya?",
+     "ses": "q4_kotu_02",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Sağ ol Orhan. Yarın Kadir'in evindeyiz, Elif'i bizim oğlana istiyoruz. Siz de gelin.",
+     "ses": "q4_kotu_03",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı!",
+     "ses": "q4_kotu_04",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Geliriz Rüstem. Biz de Emre'ye istiyoruz. Kadir'e söyle, sandalye ayarlasın.",
+     "ses": "q4_kotu_05",
+     "anim": "otur_konus2"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q5_berber",
+   "adimlar": [
+    {
+     "k": "sercan",
+     "m": "Orhan abi, hoş geldin! Çay söyleyeyim mi?",
+     "ses": "q5_berber_01",
+     "anim": "selam"
+    },
+    {
+     "k": "orhan",
+     "m": "Sağ ol Sercan, vakit yok. Akşama Emre'ye kız istemeye gidiyoruz.",
+     "ses": "q5_berber_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "sercan",
+     "m": "Ooo, hayırlı olsun! Bakkal Kadir'in kızı, değil mi?",
+     "ses": "q5_berber_03",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Evet, Elif. Rüstem de orada olacak, beni şöyle güzel bir tıraş et.",
+     "ses": "q5_berber_04",
+     "anim": "konus2"
+    },
+    {
+     "k": "sercan",
+     "m": "Rüstem abi sabah geldi. O da \"Orhan orada olacak\" dedi.",
+     "ses": "q5_berber_05",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Öyle mi? Ne yaptırdı?",
+     "ses": "q5_berber_06",
      "anim": "sasir"
     },
     {
+     "k": "sercan",
+     "m": "Saçını boyattı. Aman abi, benden duymuş olma.",
+     "ses": "q5_berber_07",
+     "anim": "konus1"
+    },
+    {
      "k": "orhan",
-     "m": "Kur yükselcek yeğenim. Bekliyom ben.",
-     "ses": "q5_doviz_04",
-     "duygu": "recovering, wise investor tone, slightly too quick",
-     "anim": "hava_at"
+     "m": "Yok canım, kime söyleyeceğim?",
+     "ses": "q5_berber_08",
+     "anim": "gul"
     },
     {
      "son": true
@@ -526,126 +1277,559 @@
    ]
   },
   {
-   "id": "q5_bakkal",
+   "id": "q5_isteme",
    "adimlar": [
     {
      "k": "kadir",
-     "m": "Oo Orhan abi! Buyur, domates yüz elli. Sana yani.",
-     "ses": "q5_bakkal_01",
-     "duygu": "cheerful grocer, spotting a customer with money",
-     "anim": "konus_heyecan"
+     "m": "Hoş geldiniz, hoş geldiniz. Şöyle buyurun, rahat oturun.",
+     "ses": "q5_isteme_01",
+     "anim": "otur_konus"
     },
     {
-     "k": "orhan",
-     "m": "Demin teyzeye seksen dedin. Aynı kasadan.",
-     "ses": "q5_bakkal_02",
-     "duygu": "suspicious, keeping his voice down",
-     "anim": "konus2"
+     "k": "halime",
+     "m": "Hoş bulduk Kadir oğlum. Nasılsınız, iyi misiniz?",
+     "ses": "q5_isteme_02",
+     "anim": "otur_konus"
     },
     {
      "k": "kadir",
-     "m": "Aynı kasa da... sen yeni geldin abi.",
-     "ses": "q5_bakkal_03",
-     "duygu": "honest shrug, not ashamed at all",
+     "m": "Allah'a şükür Halime teyze, iyiyiz. Sizler nasılsınız?",
+     "ses": "q5_isteme_03",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "İyiyiz, çok şükür. Havalar da iyice ısındı.",
+     "ses": "q5_isteme_04",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Isındı, ısındı. Gece uyunmuyor sıcaktan.",
+     "ses": "q5_isteme_05",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "kadir",
+     "m": "Öyle valla. ...Ee, daha daha nasılsınız?",
+     "ses": "q5_isteme_06",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "İyiyiz Kadir, iyiyiz.",
+     "ses": "q5_isteme_07",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "halime",
+     "m": "Kadir oğlum, biz buraya hayırlı bir iş için geldik.",
+     "ses": "q5_isteme_08",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Biz de hayırlı bir iş için geldik. Hem de önce geldik.",
+     "ses": "q5_isteme_09",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "kadir",
+     "m": "Durun, acelesi yok. Önce kahvelerimizi içelim. Elif, kızım!",
+     "ses": "q5_isteme_10",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "elif",
+     "m": "Buyurun Orhan abi.",
+     "ses": "q5_isteme_11",
+     "anim": "cay_tasi"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı, içme! O benim fincanım. Elif benimkine tuz koydu.",
+     "ses": "q5_isteme_12",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Herkes bana bakıyor yeğenim. Şimdi geri versem ayıp olur.",
+     "ses": "q5_isteme_13",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "emre",
+     "m": "O zaman yüzünü ekşitme dayı. Bir dikişte iç.",
+     "ses": "q5_isteme_14",
+     "anim": "otur_konus"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q5_soz",
+   "adimlar": [
+    {
+     "k": "kadir",
+     "m": "Afiyet olsun Orhan Bey. Kahve nasıl olmuş?",
+     "ses": "q5_soz_01",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Çok güzel olmuş, eline sağlık kızım. ...Bir su alabilir miyim?",
+     "ses": "q5_soz_02",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "elif",
+     "m": "Orhan abi, siz Emre'nin kahvesini içmişsiniz! Dört kaşık tuz vardı onda.",
+     "ses": "q5_soz_03",
+     "anim": "gul"
+    },
+    {
+     "k": "halime",
+     "m": "Kadir oğlum, gençler birbirini görmüş, sevmiş. Bize de istemek düşer.",
+     "ses": "q5_soz_04",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "halime",
+     "m": "Allah'ın emri, Peygamber'in kavliyle kızımız Elif'i oğlumuz Emre'ye istiyoruz.",
+     "ses": "q5_soz_05",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Biz de oğlumuz Ozan'a istiyoruz Kadir. Evi hazır, arabası hazır.",
+     "ses": "q5_soz_06",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "ozan",
+     "m": "Baba, ben istemiyorum dedim ya sana. Benim Rotterdam'da kız arkadaşım var.",
+     "ses": "q5_soz_07",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Sus oğlum, evde konuşuruz.",
+     "ses": "q5_soz_08",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "kadir",
+     "m": "Kızım, sen ne diyorsun?",
+     "ses": "q5_soz_09",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "elif",
+     "m": "Ben Emre'yle evlenmek istiyorum baba.",
+     "ses": "q5_soz_10",
+     "anim": "konus1"
+    },
+    {
+     "k": "kadir",
+     "m": "E hayırlı olsun o zaman. Emre'yi ben de severim, iyi çocuk.",
+     "ses": "q5_soz_11",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "kadir",
+     "m": "Yalnız düğün çok masraflı. Benim dükkânın hâlini biliyorsunuz.",
+     "ses": "q5_soz_12",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "saban",
+     "m": "Valla bizim de elimiz dar Kadir. Küçük bir salon tutarız, olur biter.",
+     "ses": "q5_soz_13",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "nurten",
+     "m": "Olur tabii. Yeter ki çocuklar mutlu olsun.",
+     "ses": "q5_soz_14",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Ben olsam Boğaz'a karşı yapardım. Neyse, Orhan'ı zorlamayalım şimdi.",
+     "ses": "q5_soz_15",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Ne demek zorlamayalım? Benim gücüm mü yetmiyor?",
+     "ses": "q5_soz_16",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "nurten",
+     "m": "Orhan, sakın.",
+     "ses": "q5_soz_17",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Düğünü ben yapıyorum! Boğaz'a karşı, orkestralı, beş yüz kişilik!",
+     "ses": "q5_soz_18",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q5_alkis",
+   "adimlar": [
+    {
+     "k": "kadir",
+     "m": "Orhan Bey, ne diyeceğimi bilemedim. Siz gerçekten büyük adamsınız!",
+     "ses": "q5_alkis_01",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Estağfurullah Kadir, ne demek. ...Bir daha söyle.",
+     "ses": "q5_alkis_02",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "kadir",
+     "m": "Büyük adamsınız!",
+     "ses": "q5_alkis_03",
+     "anim": "otur_gul"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı, sağ ol da... Senin o kadar paran var mı?",
+     "ses": "q5_alkis_04",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Yok.",
+     "ses": "q5_alkis_05",
+     "anim": "otur_konus"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q6_melisa",
+   "adimlar": [
+    {
+     "k": "melisa",
+     "m": "Baba, nasılsın? Emre abi yazdı, düğünün parasını sen veriyormuşsun.",
+     "ses": "q6_melisa_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Öyle oldu kızım. Herkes bana bakınca kendimi tutamadım.",
+     "ses": "q6_melisa_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "Baba hangi parayla? Cebindeki ancak dönüş benzinine yeter.",
+     "ses": "q6_melisa_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Buluruz kızım, hallederiz. Sen kafana takma.",
+     "ses": "q6_melisa_04",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "Sen öyle deyince daha çok takıyorum baba.",
+     "ses": "q6_melisa_05",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Annene söyleme ama. Ben sonra kendim anlatırım.",
+     "ses": "q6_melisa_06",
+     "anim": "konus1"
+    },
+    {
+     "k": "melisa",
+     "m": "Annem yanımda baba. Seni duyuyor.",
+     "ses": "q6_melisa_07",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "...Selam söyle.",
+     "ses": "q6_melisa_08",
+     "anim": "konus1"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q6_tayfun",
+   "adimlar": [
+    {
+     "k": "tayfun",
+     "m": "Orhan abi, hoş geldin! Düğünü sen yapıyormuşsun, hayırlı olsun.",
+     "ses": "q6_tayfun_01",
+     "anim": "selam"
+    },
+    {
+     "k": "orhan",
+     "m": "Sağ ol Tayfun. Sen emlakçı değil miydin, düğün işine de mi bakıyorsun?",
+     "ses": "q6_tayfun_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "tayfun",
+     "m": "Bir tek emlakla geçinilmiyor abi. Düğün de yapıyoruz, nakliye de.",
+     "ses": "q6_tayfun_03",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "İyi, kolay gelsin. Ne kadar tutar bu iş?",
+     "ses": "q6_tayfun_04",
+     "anim": "konus2"
+    },
+    {
+     "k": "tayfun",
+     "m": "Peşin altmış bin lira abi. Kalanını düğünde takılanlarla ödersiniz.",
+     "ses": "q6_tayfun_05",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Altmış bin mi? Euro olarak ne ediyor o?",
+     "ses": "q6_tayfun_06",
+     "anim": "sasir"
+    },
+    {
+     "k": "tayfun",
+     "m": "Bin yüz euro civarı.",
+     "ses": "q6_tayfun_07",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Ha, öyle deyince az geldi. ...Ama bende o da yok.",
+     "ses": "q6_tayfun_08",
+     "anim": "konus1"
+    },
+    {
+     "k": "tayfun",
+     "m": "Efendim abi?",
+     "ses": "q6_tayfun_09",
+     "anim": "dinle"
+    },
+    {
+     "k": "orhan",
+     "m": "Yok bir şey! Yaz sen, hallederiz.",
+     "ses": "q6_tayfun_10",
+     "anim": "hava_at"
+    },
+    {
+     "k": "tayfun",
+     "m": "Yazıyorum abi. Dört kalem var: salon, takı, gelinlik, yemek.",
+     "ses": "q6_tayfun_11",
+     "anim": "konus1"
+    },
+    {
+     "k": "tayfun",
+     "m": "Önce salonu öde ama, yirmi bin lira. Beklersek başkası tutar.",
+     "ses": "q6_tayfun_12",
+     "anim": "konus2"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q6_emre_is",
+   "adimlar": [
+    {
+     "k": "emre",
+     "m": "Dayı, gece gözüme uyku girmedi. Nereden bulacağız bu parayı?",
+     "ses": "q6_emre_is_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Çalışacağız yeğenim, başka yolu yok. Ama kimse görmesin, rezil oluruz.",
+     "ses": "q6_emre_is_02",
+     "anim": "konus2"
+    },
+    {
+     "k": "emre",
+     "m": "İş var aslında. Simit satmak var, koli taşımak var, turist gezdirmek var.",
+     "ses": "q6_emre_is_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Simit olmaz, mahalle görür. Turist işi nasıl?",
+     "ses": "q6_emre_is_04",
+     "anim": "parmak_salla"
+    },
+    {
+     "k": "emre",
+     "m": "Almanca bilen arıyorlar. Tur başına yüz elli euro, bahşiş de senin.",
+     "ses": "q6_emre_is_05",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Yüz elli mi? Şapkamı getir, gidiyorum!",
+     "ses": "q6_emre_is_06",
+     "anim": "konus_heyecan"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q6_salon",
+   "adimlar": [
+    {
+     "k": "tayfun",
+     "m": "Salonu tuttum abi, hayırlı olsun. Boğaz manzaralı, tam istediğin gibi.",
+     "ses": "q6_salon_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Eline sağlık Tayfun. Masalardan Boğaz görünüyor mu?",
+     "ses": "q6_salon_02",
+     "anim": "konus2"
+    },
+    {
+     "k": "tayfun",
+     "m": "Masalardan görünmüyor da... Çatıya çıkınca görünüyor abi.",
+     "ses": "q6_salon_03",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "E düğünü çatıda mı yapacağız Tayfun?",
+     "ses": "q6_salon_04",
+     "anim": "sasir"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q7_kuyumcu",
+   "adimlar": [
+    {
+     "k": "elif",
+     "m": "Orhan abi, ne olur masraf etmeyin. Bir yüzük, bir bilezik yeter bana.",
+     "ses": "q7_kuyumcu_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Olur mu öyle şey kızım? Rüstem ne der sonra?",
+     "ses": "q7_kuyumcu_02",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı, takıyı Rüstem'e mi alıyoruz?",
+     "ses": "q7_kuyumcu_03",
      "anim": "omuz_silk"
     },
     {
      "secim": [
       {
-       "m": "Teyzenin fiyatına ver.",
-       "git": "pazar",
-       "hava": -3,
+       "m": "İnce bilezik olsun.",
+       "git": "ince",
+       "bayrak": "bilezik_ince",
+       "hava": -2,
        "foya": 0,
        "euro": 0,
-       "tl": -80,
-       "bayrak": ""
+       "tl": 0
       },
       {
-       "m": "Üstü kalsın.",
-       "git": "agalik",
-       "hava": 6,
+       "m": "Kalın olsun, uzaktan görünsün.",
+       "git": "kalin",
+       "bayrak": "bilezik_kalin",
+       "hava": 8,
        "foya": 0,
        "euro": 0,
-       "tl": -150,
-       "bayrak": ""
+       "tl": -4000
       }
      ]
     },
     {
-     "etiket": "pazar"
+     "etiket": "ince"
     },
     {
      "k": "orhan",
-     "m": "Say ki teyzeyim Kadir. Seksenden ver.",
-     "ses": "q5_bakkal_04",
-     "duygu": "friendly but firm, half laughing",
+     "m": "Peki kızım, ince olsun. Hem daha kibar durur.",
+     "ses": "q7_kuyumcu_04",
+     "anim": "konus1"
+    },
+    {
+     "k": "elif",
+     "m": "Çok güzel bu. Ben de incesini istiyordum zaten, sağ olun.",
+     "ses": "q7_kuyumcu_05",
      "anim": "gul"
     },
     {
      "git": "bitis"
     },
     {
-     "etiket": "agalik"
+     "etiket": "kalin"
     },
     {
      "k": "orhan",
-     "m": "Tamam ya, al. Üstü kalsın.",
-     "ses": "q5_bakkal_05",
-     "duygu": "grand, waving it off",
-     "anim": "hava_at"
+     "m": "Kalın olsun. Uzaktan bakan da görsün.",
+     "ses": "q7_kuyumcu_06",
+     "anim": "konus_heyecan"
     },
     {
-     "k": "kadir",
-     "m": "Abi üstü yok. Tam verdin.",
-     "ses": "q5_bakkal_06",
-     "duygu": "counting coins, a little confused",
+     "k": "emre",
+     "m": "Dayı, bu dört bin lira daha pahalı. Emin misin?",
+     "ses": "q7_kuyumcu_07",
      "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Eminim tabii. ...Kaç bin dedin?",
+     "ses": "q7_kuyumcu_08",
+     "anim": "hava_at"
     },
     {
      "etiket": "bitis"
     },
     {
-     "son": true
-    }
-   ]
-  },
-  {
-   "id": "q6_insaat",
-   "adimlar": [
-    {
-     "k": "saban",
-     "m": "Şimdi şöyle bi durum var... Burası senin salon.",
-     "ses": "q6_insaat_01",
-     "duygu": "stalling, clearing his throat, showing an empty concrete slab like a realtor",
-     "anim": "konus1"
+     "k": "kadir",
+     "m": "Allah razı olsun Orhan Bey. Siz büyük adamsınız.",
+     "ses": "q7_kuyumcu_09",
+     "anim": "selam"
     },
     {
      "k": "orhan",
-     "m": "Enişte... salonda el arabası var.",
-     "ses": "q6_insaat_02",
-     "duygu": "slow, staring, trying to understand",
-     "anim": "sasir"
-    },
-    {
-     "k": "saban",
-     "m": "O gider, o misafir. Mutfak da şurası. Şu an biraz havadar.",
-     "ses": "q6_insaat_03",
-     "duygu": "hurrying past it, pointing at nothing",
+     "m": "Estağfurullah Kadir. ...Sen bunu her söylediğinde bana masraf çıkıyor.",
+     "ses": "q7_kuyumcu_10",
      "anim": "konus2"
-    },
-    {
-     "k": "orhan",
-     "m": "Ben kapı kolu getirdim. On iki tane.",
-     "ses": "q6_insaat_04",
-     "duygu": "very quiet, almost to himself, not angry",
-     "anim": "konus1"
-    },
-    {
-     "k": "saban",
-     "m": "Orhan... sen bi ablanla konuş.",
-     "ses": "q6_insaat_05",
-     "duygu": "drops the act, uncomfortable, looking at the ground",
-     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -657,108 +1841,44 @@
    "adimlar": [
     {
      "k": "krueger",
-     "m": "Guten Tag, Herr Dönmez, Krüger hier, Autoleasing. Ihre Juli-Rate ist leider noch offen.",
-     "alt": "İyi günler Bay Dönmez, ben Krüger, araç kiralamadan. Temmuz taksidiniz maalesef hâlâ ödenmedi.",
+     "m": "Guten Tag, Herr Dönmez, Krüger von der Autovermietung. Sie wissen ja: Der Wagen darf nur in Deutschland fahren.",
      "ses": "q7_krueger_01",
-     "duygu": "polite German office lady, crisp, friendly, unstoppable",
-     "anim": "telefon"
+     "anim": "konus1",
+     "alt": "İyi günler Bay Dönmez, araba kiralamadan Krüger. Araba Almanya'dan çıkmayacak, biliyorsunuz."
     },
     {
      "k": "orhan",
-     "m": "Ja, ja, die ist... unterwegs. Ich bin auch... also, zu Hause bin ich.",
-     "alt": "Evet, evet, o... yolda. Ben de... yani, evdeyim ben.",
+     "m": "Ja, natürlich. Ich bin in Deutschland.",
      "ses": "q7_krueger_02",
-     "duygu": "nervous, German with a slight Turkish accent, talking low so nobody hears",
-     "anim": "telefon"
+     "anim": "konus1",
+     "alt": "Tabii, tabii. Almanya'dayım ben."
     },
     {
      "k": "krueger",
-     "m": "Schön. Sagen Sie, sind das Möwen im Hintergrund?",
-     "alt": "Ne güzel. Pardon, arkadan gelen ses martı mı?",
+     "m": "Moment mal, da ruft doch jemand \"Simit\"!",
      "ses": "q7_krueger_03",
-     "duygu": "mildly curious, still perfectly friendly",
-     "anim": "telefon"
+     "anim": "konus1",
+     "alt": "Bir dakika, orada biri \"Simit\" diye bağırıyor!"
     },
     {
      "k": "orhan",
-     "m": "Ja, ja. Duisburg hat doch einen Hafen, Frau Krüger.",
-     "alt": "Evet, evet. Duisburg'un limanı var ya, Frau Krüger.",
+     "m": "Das ist mein Nachbar. Er heißt Simit.",
      "ses": "q7_krueger_04",
-     "duygu": "panics for half a second, then stubborn, slight Turkish accent in German",
-     "anim": "telefon"
+     "anim": "konus1",
+     "alt": "O benim komşum. Adı Simit."
     },
     {
      "k": "krueger",
-     "m": "Ach, stimmt. Bis Freitag dann, bitte. Sonst müssen wir das Fahrzeug leider abholen. Schönen Feierabend!",
-     "alt": "Ha, doğru. Cumaya kadar lütfen. Yoksa aracı maalesef almak zorundayız. İyi paydoslar!",
+     "m": "Dann grüßen Sie Herrn Simit von mir. Und bitte keinen einzigen Kratzer!",
      "ses": "q7_krueger_05",
-     "duygu": "sweet, final, no room for negotiation",
-     "anim": "telefon"
+     "anim": "konus1",
+     "alt": "O zaman Bay Simit'e selam söyleyin. Arabada da tek çizik olmasın lütfen!"
     },
     {
      "k": "orhan",
-     "m": "Arabanı alırım diyo, iyi paydoslar diyo. Kızamıyosun da kadına ya.",
+     "m": "Tek çizik olmasın diyor. İstanbul'da nasıl olacak o iş?",
      "ses": "q7_krueger_06",
-     "duygu": "phone just closed, stunned, half laughing, muttering",
      "anim": "konus1"
-    },
-    {
-     "son": true
-    }
-   ]
-  },
-  {
-   "id": "q7_emre_is",
-   "adimlar": [
-    {
-     "k": "emre",
-     "m": "Dayı, bi arkadaşa Almanca bilen lazımmış. Turist gezdirmeye. Sana demiyorum yani.",
-     "ses": "q7_emre_is_01",
-     "duygu": "careful, pretending it is just small talk, not looking at him",
-     "anim": "konus1"
-    },
-    {
-     "k": "orhan",
-     "m": "Yok, ben Urlaub'dayım. ...Bi tanıdık var ama. Utanır o, kimse görmesin.",
-     "ses": "q7_emre_is_02",
-     "duygu": "proud reflex, then a long pause, softer",
-     "anim": "konus2"
-    },
-    {
-     "k": "emre",
-     "m": "Şapka taksın o zaman o tanıdık. Yarın onda, kırmızı okulun orda.",
-     "ses": "q7_emre_is_03",
-     "duygu": "gentle, playing along with a straight face",
-     "anim": "konus2"
-    },
-    {
-     "son": true
-    }
-   ]
-  },
-  {
-   "id": "q7_bitti",
-   "adimlar": [
-    {
-     "k": "orhan",
-     "m": "Gitti taksit, ödendi. ...Of, ayaklarım.",
-     "ses": "q7_bitti_01",
-     "duygu": "exhausted, relieved, groaning as he sits down",
-     "anim": "telefon"
-    },
-    {
-     "k": "emre",
-     "m": "Senin tanıdık yorulmuş galiba dayı.",
-     "ses": "q7_bitti_02",
-     "duygu": "kind teasing, holding back a smile",
-     "anim": "gul"
-    },
-    {
-     "k": "orhan",
-     "m": "Yorulmuş. Okulu kim yaptı demişler, bizim müteahhit değil demiş.",
-     "ses": "q7_bitti_03",
-     "duygu": "tired laugh, giving up the act for a second",
-     "anim": "gul"
     },
     {
      "son": true
@@ -770,69 +1890,82 @@
    "adimlar": [
     {
      "k": "emre",
-     "m": "Dayı bi tur. Vallahi bi tur, köşeden döner gelirim.",
+     "m": "Dayı, bir şey isteyeceğim ama kızma. Arabayla bir tur atabilir miyim?",
      "ses": "q8_tur_01",
-     "duygu": "begging, fast, hopeful",
-     "anim": "konus_heyecan"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Yabancı plaka bu oğlum, sen kullanamazsın. Bağlarlar arabayı.",
+     "m": "Olmaz yeğenim. Yabancı plaka bu, sen kullanamazsın.",
      "ses": "q8_tur_02",
-     "duygu": "firm uncle voice, has said this many times",
+     "anim": "parmak_salla"
+    },
+    {
+     "k": "emre",
+     "m": "Köşeye kadar dayı, ne olur. Elif'e söz verdim.",
+     "ses": "q8_tur_03",
      "anim": "konus2"
     },
     {
      "secim": [
       {
-       "m": "Köşeye kadar. Yavaş.",
+       "m": "Köşeye kadar. Yavaş git.",
        "git": "ver",
-       "hava": 3,
+       "bayrak": "",
+       "hava": 2,
        "foya": 0,
        "euro": 0,
-       "tl": 0,
-       "bayrak": "tur_verdi"
+       "tl": 0
       },
       {
        "m": "Olmaz dedim.",
        "git": "verme",
-       "hava": -3,
+       "bayrak": "",
+       "hava": -1,
        "foya": 0,
        "euro": 0,
-       "tl": 0,
-       "bayrak": ""
+       "tl": 0
       }
      ]
-    },
-    {
-     "etiket": "verme"
-    },
-    {
-     "k": "orhan",
-     "m": "Olmaz dedim Emre. Uzatma.",
-     "ses": "q8_tur_03",
-     "duygu": "trying to stay strict",
-     "anim": "konus1"
-    },
-    {
-     "k": "emre",
-     "m": "Tamam dayı. Direksiyonda bi foto çekineyim bari, çalıştırmam. ...Dayı bu niye gidiyo?",
-     "ses": "q8_tur_04",
-     "duygu": "sulking, then casually innocent, then sudden small panic as the car starts rolling",
-     "anim": "sasir"
-    },
-    {
-     "git": "bitis"
     },
     {
      "etiket": "ver"
     },
     {
      "k": "orhan",
-     "m": "İyi, köşeye kadar. Yavaş. ...Ayağını çek, daha çalıştırmadık!",
-     "ses": "q8_tur_05",
-     "duygu": "gives in, already regretting it, nervous",
+     "m": "İyi, hadi. Ama köşeye kadar, yavaş git. Çizersen ikimiz de yanarız.",
+     "ses": "q8_tur_04",
      "anim": "konus1"
+    },
+    {
+     "k": "emre",
+     "m": "Sağ ol dayı! Beş dakikaya gelirim.",
+     "ses": "q8_tur_05",
+     "anim": "sevin"
+    },
+    {
+     "git": "bitis"
+    },
+    {
+     "etiket": "verme"
+    },
+    {
+     "k": "orhan",
+     "m": "Olmaz dedim. Çok istiyorsan içine otur, fotoğraf çek.",
+     "ses": "q8_tur_06",
+     "anim": "konus2"
+    },
+    {
+     "k": "emre",
+     "m": "Tamam dayı, sadece oturuyorum. ...Dayı, bu niye gidiyor?",
+     "ses": "q8_tur_07",
+     "anim": "foto_cek"
+    },
+    {
+     "k": "orhan",
+     "m": "Oğlum, el frenini mi indirdin?!",
+     "ses": "q8_tur_08",
+     "anim": "sasir"
     },
     {
      "etiket": "bitis"
@@ -847,30 +1980,29 @@
    "adimlar": [
     {
      "k": "polis",
-     "m": "İyi günler. Plaka yabancı... Direksiyondaki kim?",
+     "m": "İyi günler. Bu arabayı kim kullanıyordu?",
      "ses": "q8_polis_01",
-     "duygu": "policeman in his late thirties, calm, tired of the heat, neutral",
      "anim": "konus1"
     },
     {
      "secim": [
       {
-       "m": "Ben verdim, hata bende.",
+       "m": "Yeğenim. Hata bende.",
        "git": "dogru",
+       "bayrak": "",
        "hava": 0,
        "foya": -3,
        "euro": 0,
-       "tl": 0,
-       "bayrak": ""
+       "tl": 0
       },
       {
-       "m": "Yanlış tarafa oturmuş.",
+       "m": "Tanımıyorum.",
        "git": "yalan",
+       "bayrak": "",
        "hava": 0,
-       "foya": 6,
+       "foya": 5,
        "euro": 0,
-       "tl": 0,
-       "bayrak": ""
+       "tl": 0
       }
      ]
     },
@@ -879,189 +2011,276 @@
     },
     {
      "k": "orhan",
-     "m": "Yeğenim o. Ben verdim memur bey, hata bende.",
+     "m": "Yeğenim kullanıyordu memur bey. Kusura bakmayın, hata bende.",
      "ses": "q8_polis_02",
-     "duygu": "embarrassed, honest, looking down",
      "anim": "konus1"
     },
     {
-     "git": "kart"
+     "git": "ruhsat"
     },
     {
      "etiket": "yalan"
     },
     {
      "k": "orhan",
-     "m": "O... yanlış tarafa oturmuş memur bey.",
+     "m": "Tanımıyorum memur bey.",
      "ses": "q8_polis_03",
-     "duygu": "terrible lie, knows it while saying it",
      "anim": "omuz_silk"
     },
     {
-     "etiket": "kart"
-    },
-    {
-     "k": "polis",
-     "m": "Siz geçin direksiyona. Ehliyet... Abi bu kütüphane kartı. Stadtbibliothek yazıyo.",
+     "k": "emre",
+     "m": "Dayı!",
      "ses": "q8_polis_04",
-     "duygu": "patient, reading a card, eyebrows up",
-     "anim": "konus2"
+     "anim": "sasir"
     },
     {
-     "k": "orhan",
-     "m": "Sen... nerden okudun onu?",
+     "k": "polis",
+     "m": "Size \"dayı\" dedi.",
      "ses": "q8_polis_05",
-     "duygu": "caught off guard, curious",
-     "anim": "sasir"
+     "anim": "konus2"
     },
     {
-     "k": "polis",
-     "m": "Köln doğumluyum ben. Yedi yaşında döndük.",
+     "k": "orhan",
+     "m": "...Yeğenim memur bey. Kusura bakmayın.",
      "ses": "q8_polis_06",
-     "duygu": "casual, a bit softer, handing the card back",
      "anim": "konus1"
     },
     {
-     "k": "orhan",
-     "m": "Ah so... Alıştın mı?",
-     "ses": "q8_polis_07",
-     "duygu": "suddenly sincere, quiet",
-     "anim": "konus2"
+     "etiket": "ruhsat"
     },
     {
      "k": "polis",
-     "m": "Otuz sene oldu. Bakıyoruz.",
-     "ses": "q8_polis_08",
-     "duygu": "small dry smile, thinks a second",
-     "anim": "gul"
-    },
-    {
-     "son": true
-    }
-   ]
-  },
-  {
-   "id": "q9_dugun_giris",
-   "adimlar": [
-    {
-     "k": "saban",
-     "m": "Şimdi şöyle bi durum var. Takıda önce sen çık, ben biraz altından giderim.",
-     "ses": "q9_dugun_giris_01",
-     "duygu": "whispering over wedding music, conspiratorial",
+     "m": "Ruhsatı göreyim. ...Bu araba kiralık görünüyor.",
+     "ses": "q8_polis_07",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Enişte ben de senin altından gidecektim.",
-     "ses": "q9_dugun_giris_02",
-     "duygu": "whispering back, alarmed",
+     "m": "Memur bey, biraz alçak sesle söyleseniz? Duyan olur.",
+     "ses": "q8_polis_08",
+     "anim": "konus2"
+    },
+    {
+     "k": "emre",
+     "m": "Kiralık mı? Dayı, bu araba senin değil mi?",
+     "ses": "q8_polis_09",
      "anim": "sasir"
     },
     {
+     "k": "orhan",
+     "m": "Sonra anlatırım yeğenim. Sakın kimseye söyleme.",
+     "ses": "q8_polis_10",
+     "anim": "konus1"
+    },
+    {
+     "k": "emre",
+     "m": "E hani yeni almıştın? Hani öbüründen sıkılmıştın?",
+     "ses": "q8_polis_11",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "orhan",
+     "m": "Yeni kiraladım işte. Öbürü de kiralıktı.",
+     "ses": "q8_polis_12",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "polis",
+     "m": "Bu seferlik uyarıyorum. Arabayı siz kullanın, başkasına vermeyin.",
+     "ses": "q8_polis_13",
+     "anim": "parmak_salla"
+    },
+    {
      "son": true
     }
    ]
   },
   {
-   "id": "q9_taki",
+   "id": "q8_soz",
    "adimlar": [
     {
-     "k": "sercan",
-     "m": "Evet, sırada Almanya var! Orhan abi geliyo, bi alkış alalım!",
-     "ses": "q9_taki_01",
-     "duygu": "local barber acting as amateur wedding announcer, amused, loud but not professional",
-     "anim": "konus_heyecan"
-    },
-    {
-     "secim": [
-      {
-       "m": "Elli euro.",
-       "git": "elli",
-       "hava": 2,
-       "foya": 0,
-       "euro": -50,
-       "tl": 0,
-       "bayrak": ""
-      },
-      {
-       "m": "İki yüz euro.",
-       "git": "ikiyuz",
-       "hava": 14,
-       "foya": 0,
-       "euro": -200,
-       "tl": 0,
-       "bayrak": ""
-      },
-      {
-       "m": "Zarfta. Evde açsınlar.",
-       "git": "zarf",
-       "hava": 4,
-       "foya": 10,
-       "euro": 0,
-       "tl": 0,
-       "bayrak": "bos_zarf"
-      }
-     ]
-    },
-    {
-     "etiket": "elli"
-    },
-    {
-     "k": "orhan",
-     "m": "Hayırlı olsun. Elli... söyleme onu, söyleme.",
-     "ses": "q9_taki_02",
-     "duygu": "leaning in, whispering, embarrassed",
+     "k": "emre",
+     "m": "Merak etme dayı, kimseye söylemem.",
+     "ses": "q8_soz_01",
      "anim": "konus1"
     },
     {
-     "k": "sercan",
-     "m": "Elli euro! Sağ olsun... yol da uzun tabi.",
-     "ses": "q9_taki_03",
-     "duygu": "says it into the microphone anyway, then tries to help",
-     "anim": "konus_heyecan"
-    },
-    {
-     "git": "bitis"
-    },
-    {
-     "etiket": "ikiyuz"
-    },
-    {
      "k": "orhan",
-     "m": "İki yüz yaz. Kızımız sayılır.",
-     "ses": "q9_taki_04",
-     "duygu": "pretending it does not hurt",
-     "anim": "hava_at"
-    },
-    {
-     "k": "sercan",
-     "m": "İki yüz euro! Sıra eniştede. ...Enişte nerde?",
-     "ses": "q9_taki_05",
-     "duygu": "thrilled, then looking around the hall",
-     "anim": "konus_heyecan"
-    },
-    {
-     "git": "bitis"
-    },
-    {
-     "etiket": "zarf"
-    },
-    {
-     "k": "orhan",
-     "m": "Zarfta o. Evde açsınlar, özel.",
-     "ses": "q9_taki_06",
-     "duygu": "low voice, stiff smile",
+     "m": "Sağ ol yeğenim. Annen duyarsa bir sene dilinden kurtulamam.",
+     "ses": "q8_soz_02",
      "anim": "konus2"
     },
     {
-     "k": "sercan",
-     "m": "Zarf! ...Biraz hafif abi bu. Şaka şaka.",
-     "ses": "q9_taki_07",
-     "duygu": "weighing it in his hand, joking but not entirely",
+     "k": "emre",
+     "m": "Bir şey soracağım ama. Evin de mi kiralık?",
+     "ses": "q8_soz_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Ev de kiralık. Ama televizyon benim.",
+     "ses": "q8_soz_04",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "emre",
+     "m": "Olsun dayı, o da bir şey.",
+     "ses": "q8_soz_05",
+     "anim": "omuz_vur"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q9_emre",
+   "adimlar": [
+    {
+     "k": "emre",
+     "m": "Dayı, bu gece iskeleye yük geliyormuş. Koli taşıyacak adam arıyorlar, parası iyi.",
+     "ses": "q9_emre_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Gece mi? İyi, karanlıkta kimse tanımaz.",
+     "ses": "q9_emre_02",
+     "anim": "konus2"
+    },
+    {
+     "k": "emre",
+     "m": "Yanında bir kişi daha olacakmış. O da \"kimse görmesin\" demiş.",
+     "ses": "q9_emre_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Niye utanıyor ki? Çalışmak ayıp mı? ...Şapkam nerede benim?",
+     "ses": "q9_emre_04",
+     "anim": "omuz_silk"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q9_rustem",
+   "adimlar": [
+    {
+     "k": "rustem",
+     "m": "Kardeşim, şunun ucundan bir tutar mısın? Belim koptu.",
+     "ses": "q9_rustem_01",
+     "anim": "tasi"
+    },
+    {
+     "k": "orhan",
+     "m": "Tutarım abi, ver... Rüstem?!",
+     "ses": "q9_rustem_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "rustem",
+     "m": "Orhan?!",
+     "ses": "q9_rustem_03",
+     "anim": "sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Senin ne işin var burada?",
+     "ses": "q9_rustem_04",
+     "anim": "konus2"
+    },
+    {
+     "k": "rustem",
+     "m": "Hiç... Spor yapıyorum. Sen?",
+     "ses": "q9_rustem_05",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Ben de spor yapıyorum.",
+     "ses": "q9_rustem_06",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "rustem",
+     "m": "Ne sporu ya... Para lazım Orhan. Araba bile kiralık, kimseye söyleme.",
+     "ses": "q9_rustem_07",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Benimki de kiralık.",
+     "ses": "q9_rustem_08",
      "anim": "gul"
     },
     {
-     "etiket": "bitis"
+     "k": "rustem",
+     "m": "Yapma ya! Ben de seninkine bakıp bakıp imreniyordum.",
+     "ses": "q9_rustem_09",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Ben de seninkini kıskanıyordum. Kapısı kendi kapanıyor diye.",
+     "ses": "q9_rustem_10",
+     "anim": "omuz_vur"
+    },
+    {
+     "k": "orhan",
+     "m": "Sen Hollanda'da ne iş yapıyorsun aslında?",
+     "ses": "q9_rustem_11",
+     "anim": "konus1"
+    },
+    {
+     "k": "rustem",
+     "m": "Serada domates topluyorum. Sen?",
+     "ses": "q9_rustem_12",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Fabrikada banttayım. Ama rahatım iyi. Evim sıcak, pazar günü mangal yakıyoruz.",
+     "ses": "q9_rustem_13",
+     "anim": "konus2"
+    },
+    {
+     "k": "rustem",
+     "m": "Biz de! Güzel yer valla. Niye herkese \"oralar kötü\" diyoruz biz?",
+     "ses": "q9_rustem_14",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "orhan",
+     "m": "Güzel dersek herkes gelir Rüstem.",
+     "ses": "q9_rustem_15",
+     "anim": "parmak_salla"
+    },
+    {
+     "k": "rustem",
+     "m": "Doğru. Ben bir kere \"güzel\" dedim, yedi akraba geldi. Üç ay kaldılar.",
+     "ses": "q9_rustem_16",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Tamam o zaman. Sen beni görmedin, ben seni görmedim.",
+     "ses": "q9_rustem_17",
+     "anim": "el_sikis"
+    },
+    {
+     "k": "rustem",
+     "m": "Kahvede yine atışırız ama, değil mi?",
+     "ses": "q9_rustem_18",
+     "anim": "el_sikis"
+    },
+    {
+     "k": "orhan",
+     "m": "Atışırız tabii. Hadi tut şunu, sabah olacak.",
+     "ses": "q9_rustem_19",
+     "anim": "omuz_vur"
     },
     {
      "son": true
@@ -1069,21 +2288,43 @@
    ]
   },
   {
-   "id": "q9_halay_sonra",
+   "id": "q9_bitti",
    "adimlar": [
     {
-     "k": "orhan",
-     "m": "Dur... bi oturayım. Nefes alamıyom.",
-     "ses": "q9_halay_sonra_01",
-     "duygu": "completely out of breath, panting, laughing weakly",
+     "k": "rustem",
+     "m": "Oh be, bitti! Hollanda'da bile bu kadar yorulmuyorum ben.",
+     "ses": "q9_bitti_01",
      "anim": "konus1"
     },
     {
-     "k": "mujgan",
-     "m": "Şu mavili var ya Orhan... hemşire. Bekâr da.",
-     "ses": "q9_halay_sonra_02",
-     "duygu": "leaning in, eager matchmaker, ignoring his state",
-     "anim": "konus2"
+     "k": "orhan",
+     "m": "Bir de tatile geldik diyoruz.",
+     "ses": "q9_bitti_02",
+     "anim": "gul"
+    },
+    {
+     "k": "rustem",
+     "m": "Al, bu senin paran. Üstüne biraz da ben koydum, düğüne lazım olur.",
+     "ses": "q9_bitti_03",
+     "anim": "para_ver"
+    },
+    {
+     "k": "orhan",
+     "m": "Olmaz Rüstem, alamam. Sana da lazım.",
+     "ses": "q9_bitti_04",
+     "anim": "parmak_salla"
+    },
+    {
+     "k": "rustem",
+     "m": "Al, ayıp ediyorsun. Bizim oğlanın Elif'te gözü yoktu zaten. Kimseye söyleme yeter.",
+     "ses": "q9_bitti_05",
+     "anim": "omuz_vur"
+    },
+    {
+     "k": "orhan",
+     "m": "Allah razı olsun Rüstem.",
+     "ses": "q9_bitti_06",
+     "anim": "saril"
     },
     {
      "son": true
@@ -1095,108 +2336,62 @@
    "adimlar": [
     {
      "k": "tayfun",
-     "m": "Orhan abi, köşedeki daireye bak. Euroyla düşün, bedava yani.",
+     "m": "Orhan abi, nasılsın? Bir dakikan var mı? Ufak bir sorun çıktı.",
      "ses": "q10_tayfun_01",
-     "duygu": "slick but likeable estate agent, on autopilot",
-     "anim": "hava_at"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Dairem var ya benim. Kaba inşaat ama... var.",
+     "m": "İyiyim Tayfun, hayırdır?",
      "ses": "q10_tayfun_02",
-     "duygu": "relaxed, a little proud",
-     "anim": "omuz_silk"
+     "anim": "konus1"
     },
     {
      "k": "tayfun",
-     "m": "Abi onu Nurten abla satmadı mı? Geçen kış. Evrakını ben yaptım ya.",
+     "m": "Abi düğüne bin kişi geliyor.",
      "ses": "q10_tayfun_03",
-     "duygu": "confused, casual, no idea what he is revealing",
-     "anim": "sasir"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "He. ...He ya, doğru. Unutmuşum.",
+     "m": "Ne bini ya? Biz beş yüz demedik mi?",
      "ses": "q10_tayfun_04",
-     "duygu": "long pause, covering it up, voice hollow",
      "anim": "konus1"
     },
     {
      "k": "tayfun",
-     "m": "Olur abi. Malı çok olan unutuyo.",
+     "m": "Dedik abi. Ama Müjgan teyze balkondan \"herkes davetli\" demiş. Bütün semt geliyor.",
      "ses": "q10_tayfun_05",
-     "duygu": "friendly laugh, oblivious",
-     "anim": "gul"
-    },
-    {
-     "son": true
-    }
-   ]
-  },
-  {
-   "id": "q10_nurten",
-   "adimlar": [
-    {
-     "k": "orhan",
-     "m": "Abla. Daireyi satmışsın.",
-     "ses": "q10_nurten_01",
-     "duygu": "standing in the kitchen doorway, quiet, flat",
-     "anim": "konus1"
-    },
-    {
-     "k": "nurten",
-     "m": "Gel otur şöyle. ...Çay koyayım mı?",
-     "ses": "q10_nurten_02",
-     "duygu": "freezes, then hides in routine, voice unsteady",
-     "anim": "konus2"
-    },
-    {
-     "k": "orhan",
-     "m": "Koyma abla.",
-     "ses": "q10_nurten_03",
-     "duygu": "soft but firm",
-     "anim": "konus1"
-    },
-    {
-     "k": "nurten",
-     "m": "Halam ameliyat oldu kışın. Kalp kapağı. Bekler mi dedim, beklemez dediler.",
-     "ses": "q10_nurten_04",
-     "duygu": "gets it out in one breath, looking away",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Grip dediniz bana.",
-     "ses": "q10_nurten_05",
-     "duygu": "barely audible, putting it together",
-     "anim": "sasir"
-    },
-    {
-     "k": "nurten",
-     "m": "Üzülürsün dedik. Orda tek başına, gece vardiyasında... Kızdın mı?",
-     "ses": "q10_nurten_06",
-     "duygu": "guilty, defending herself, close to tears but holding it",
-     "anim": "konus2"
-    },
-    {
-     "k": "orhan",
-     "m": "Yok. ...Duyuyo musun, börek açıyo içerde. Daireyi ne yapcam ben.",
-     "ses": "q10_nurten_07",
-     "duygu": "shakes his head, listening to the sounds from the next room, gentle",
+     "m": "Ah Müjgan teyze, ah! Ee, ne olacak şimdi?",
+     "ses": "q10_tayfun_06",
      "anim": "konus1"
     },
     {
-     "k": "nurten",
-     "m": "Kaç kere aradım seni Orhan. Çalmadan kapattım.",
-     "ses": "q10_nurten_08",
-     "duygu": "wiping her face, small voice",
+     "k": "tayfun",
+     "m": "Yemek parası yetmiyor abi. Otuz bin lira daha lazım, öbür güne kadar.",
+     "ses": "q10_tayfun_07",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Ben de abla. ...Ben de.",
-     "ses": "q10_nurten_09",
-     "duygu": "almost tells her his own secret, stops, voice very low; the second time barely audible",
+     "m": "Otuz bin mi?! ...Yani, tamam. Hallederiz.",
+     "ses": "q10_tayfun_08",
+     "anim": "konus1"
+    },
+    {
+     "k": "tayfun",
+     "m": "Büyük adamsın abi, valla!",
+     "ses": "q10_tayfun_09",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Deme şunu Tayfun. Sen öyle dedikçe para gidiyor benden.",
+     "ses": "q10_tayfun_10",
      "anim": "konus1"
     },
     {
@@ -1205,245 +2400,576 @@
    ]
   },
   {
-   "id": "q11_melisa",
-   "adimlar": [
-    {
-     "k": "melisa",
-     "m": "Baba? Noch wach? Orda saat kaç ki?",
-     "ses": "q11_melisa_01",
-     "duygu": "seventeen, sleepy, soft, German-born Turkish accent, on the phone at night",
-     "anim": "telefon"
-    },
-    {
-     "k": "orhan",
-     "m": "Bi buçuk. Sen niye ayaktasın kızım?",
-     "ses": "q11_melisa_02",
-     "duygu": "whispering on the balcony, tender",
-     "anim": "telefon"
-    },
-    {
-     "k": "melisa",
-     "m": "Çiçekleri suladım. Bi de... Briefkasten'da mektup vardı. Agentur für Arbeit'tan. Açmadım.",
-     "ses": "q11_melisa_03",
-     "duygu": "searching for words, hesitant, careful; the last word quickly, as if to reassure him",
-     "anim": "telefon"
-    },
-    {
-     "k": "orhan",
-     "m": "...Haziranda çıkardılar beni. Diyecektim sana.",
-     "ses": "q11_melisa_04",
-     "duygu": "long silence, breath, very quiet",
-     "anim": "telefon"
-    },
-    {
-     "k": "melisa",
-     "m": "Halamlar biliyo mu?",
-     "ses": "q11_melisa_05",
-     "duygu": "quiet, a little hurt, not accusing",
-     "anim": "telefon"
-    },
-    {
-     "k": "orhan",
-     "m": "Yok.",
-     "ses": "q11_melisa_06",
-     "duygu": "ashamed, one word",
-     "anim": "telefon"
-    },
-    {
-     "k": "melisa",
-     "m": "Kızmadım baba. Ama sen hep diyosun ya... bana her şeyi söyle, diye.",
-     "ses": "q11_melisa_07",
-     "duygu": "gentle, stumbling, sincere, not dramatic",
-     "anim": "telefon"
-    },
-    {
-     "k": "orhan",
-     "m": "Tamam kızım. Tamam. ...Kaktüse çok su verme.",
-     "ses": "q11_melisa_08",
-     "duygu": "throat tight, changes the subject because he cannot talk",
-     "anim": "telefon"
-    },
-    {
-     "son": true
-    }
-   ]
-  },
-  {
-   "id": "q11_sofra",
+   "id": "q10_sofra",
    "adimlar": [
     {
      "k": "halime",
-     "m": "Niye yemiyosun oğlum? Soğudu bak.",
-     "ses": "q11_sofra_01",
-     "duygu": "noticing everything, gentle, by the table",
+     "m": "Ye oğlum. Öbür gün düğün var, hiçbir şey yemedin.",
+     "ses": "q10_sofra_01",
      "anim": "konus1"
-    },
-    {
-     "secim": [
-      {
-       "m": "Ben işten çıkarıldım.",
-       "git": "itiraf",
-       "hava": 0,
-       "foya": -20,
-       "euro": 0,
-       "tl": 0,
-       "bayrak": "itiraf"
-      },
-      {
-       "m": "Tuzu uzatsana.",
-       "git": "tuz",
-       "hava": 0,
-       "foya": 0,
-       "euro": 0,
-       "tl": 0,
-       "bayrak": ""
-      }
-     ]
-    },
-    {
-     "etiket": "tuz"
     },
     {
      "k": "orhan",
-     "m": "Şey... tuzu uzatsana Emre.",
-     "ses": "q11_sofra_02",
-     "duygu": "loses his nerve, clears his throat",
+     "m": "Yedim hala, valla doydum. Eline sağlık.",
+     "ses": "q10_sofra_02",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "nurten",
+     "m": "Orhan, telefonun çalıyor. Melisa görüntülü arıyor. Dur, açayım da hepimiz görelim.",
+     "ses": "q10_sofra_03",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Abla dur, açma! Ben sonra ararım!",
+     "ses": "q10_sofra_04",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "melisa",
+     "m": "Baba! Aa, herkes oradaymış. Merhaba, nasılsınız?",
+     "ses": "q10_sofra_05",
      "anim": "konus1"
     },
     {
-     "k": "emre",
-     "m": "Dayı, tuz elinde.",
-     "ses": "q11_sofra_03",
-     "duygu": "quiet, knows something is wrong",
+     "k": "halime",
+     "m": "Melisa'm! İyiyiz kızım, çok şükür. Siz ne yapıyorsunuz?",
+     "ses": "q10_sofra_06",
+     "anim": "gul"
+    },
+    {
+     "k": "melisa",
+     "m": "Biz de iyiyiz hala. Bahçedeyiz, mangal yakıyoruz. Havuzu da kurduk.",
+     "ses": "q10_sofra_07",
      "anim": "konus1"
+    },
+    {
+     "k": "saban",
+     "m": "Havuz mu?",
+     "ses": "q10_sofra_08",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "melisa",
+     "m": "Baba, maaşına zam gelmiş. Kâğıdı bugün geldi eve.",
+     "ses": "q10_sofra_09",
+     "anim": "konus1"
+    },
+    {
+     "k": "saban",
+     "m": "Bir de zam mı?",
+     "ses": "q10_sofra_10",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "melisa",
+     "m": "Ha, bir de araba kiralama şirketi aradı. \"Baban arabayı Türkiye'ye mi götürdü\" diyorlar.",
+     "ses": "q10_sofra_11",
+     "anim": "konus1"
+    },
+    {
+     "k": "nurten",
+     "m": "Ne kiralaması? Araba kiralık mı?",
+     "ses": "q10_sofra_12",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "melisa",
+     "m": "...Baba, ben bunu söylemeyecektim, değil mi?",
+     "ses": "q10_sofra_13",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Kapat kızım, hadi. Sonra konuşuruz.",
+     "ses": "q10_sofra_14",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "saban",
+     "m": "Orhan... Hani oralar kötüydü?",
+     "ses": "q10_sofra_15",
+     "anim": "otur_konus"
     },
     {
      "secim": [
       {
-       "m": "Ben işten çıkarıldım.",
+       "m": "Size yalan söyledim.",
        "git": "itiraf",
+       "bayrak": "",
        "hava": 0,
-       "foya": -15,
+       "foya": -20,
        "euro": 0,
-       "tl": 0,
-       "bayrak": "itiraf"
+       "tl": 0
+      },
+      {
+       "m": "Melisa şaka yapıyor.",
+       "git": "saka",
+       "bayrak": "",
+       "hava": 0,
+       "foya": 0,
+       "euro": 0,
+       "tl": 0
       }
      ]
+    },
+    {
+     "etiket": "saka"
+    },
+    {
+     "k": "orhan",
+     "m": "Melisa şaka yapıyor ya. Takılıyor işte babasına.",
+     "ses": "q10_sofra_16",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı, yeter artık. Söyle de rahatla.",
+     "ses": "q10_sofra_17",
+     "anim": "otur_konus"
     },
     {
      "etiket": "itiraf"
     },
     {
      "k": "orhan",
-     "m": "Ben işten çıkarıldım. Haziranda. Yirmi altı sene... bi kâğıt verdiler, bi de saat.",
-     "ses": "q11_sofra_04",
-     "duygu": "looks at his plate, plain, slow, no drama, small pauses",
+     "m": "Size yalan söyledim. Araba kiralık. Orası da kötü değil, rahatım yerinde.",
+     "ses": "q10_sofra_18",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "saban",
+     "m": "E niye her sene \"kötü\" diyorsun be Orhan?",
+     "ses": "q10_sofra_19",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Güzel desem hepiniz gelirsiniz diye enişte. Ev dediğin iki oda.",
+     "ses": "q10_sofra_20",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Amcamlar altı kişi geldi ya hani... Ben üç hafta küvette uyudum.",
+     "ses": "q10_sofra_21",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "nurten",
+     "m": "Ay kardeşim! Niye söylemedin bize?",
+     "ses": "q10_sofra_22",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Ne diyeyim abla? Misafire \"git\" denir mi?",
+     "ses": "q10_sofra_23",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "nurten",
+     "m": "Peki düğün parası? O da mı yok?",
+     "ses": "q10_sofra_24",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Yoktu abla. Alkışladınız, coştum. Gizli gizli koli taşıdım, turist gezdirdim.",
+     "ses": "q10_sofra_25",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "halime",
+     "m": "Küçükken de böyleydin sen. \"Dondurmalar benden\" derdin, parasını ben öderdim.",
+     "ses": "q10_sofra_26",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Araba da benim değil. Taksitli. Onu da... burda turist gezdirip ödedim.",
-     "ses": "q11_sofra_05",
-     "duygu": "cannot stop now, embarrassed little laugh inside it",
+     "m": "Ben gelince hepiniz kapıya çıkıyorsunuz ya... Param yok desem çıkmazsınız sandım.",
+     "ses": "q10_sofra_27",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "halime",
+     "m": "Oğlum, biz kapıya araba için mi çıkıyoruz? Seni özlüyoruz, seni.",
+     "ses": "q10_sofra_28",
+     "anim": "el_uzat"
+    },
+    {
+     "k": "orhan",
+     "m": "...Ben de sizi çok özlüyorum hala.",
+     "ses": "q10_sofra_29",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "halime",
+     "m": "Hadi, ye şimdi yemeğini. Soğudu.",
+     "ses": "q10_sofra_30",
      "anim": "konus2"
     },
     {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q10_para",
+   "adimlar": [
+    {
+     "k": "saban",
+     "m": "Orhan, sen onu bunu bırak. Ne kadar eksik?",
+     "ses": "q10_para_01",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Otuz bin lira enişte. Düğüne bin kişi geliyormuş, yemek parası yetmiyor.",
+     "ses": "q10_para_02",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "saban",
+     "m": "Bende üç bin lira var. Kenara koymuştum, onu vereyim.",
+     "ses": "q10_para_03",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "nurten",
+     "m": "Hangi kenara? Benim niye haberim yok Şaban?",
+     "ses": "q10_para_04",
+     "anim": "otur_sasir"
+    },
+    {
+     "k": "saban",
+     "m": "Orhan, sen yine bir yalan söylesene, konu değişsin.",
+     "ses": "q10_para_05",
+     "anim": "otur_sasir"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q10_kahve",
+   "adimlar": [
+    {
+     "k": "nevzat",
+     "m": "Gel Orhan, otur. Duyduk, araba kiralıkmış.",
+     "ses": "q10_kahve_01",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Kim söyledi?",
+     "ses": "q10_kahve_02",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rifat",
+     "m": "Müjgan. Dün gece balkondan söyledi, duymayan kalmadı.",
+     "ses": "q10_kahve_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "kadir",
+     "m": "Orhan Bey...",
+     "ses": "q10_kahve_04",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Bey deme artık Kadir, ne olur. Utanıyorum.",
+     "ses": "q10_kahve_05",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "kadir",
+     "m": "Niye utanıyorsun? Benim kızımın düğünü için gece koli taşımışsın sen.",
+     "ses": "q10_kahve_06",
+     "anim": "konus2"
+    },
+    {
+     "k": "kadir",
+     "m": "Sana Bey demeyeyim de kime diyeyim?",
+     "ses": "q10_kahve_07",
+     "anim": "konus1"
+    },
+    {
+     "k": "nevzat",
+     "m": "Rıfat, herkese çay ver. Bu sefer benden.",
+     "ses": "q10_kahve_08",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "rifat",
+     "m": "Senden mi? Emin misin?",
+     "ses": "q10_kahve_09",
+     "anim": "sasir"
+    },
+    {
+     "k": "rustem",
+     "m": "Yemekler de benden!",
+     "ses": "q10_kahve_10",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "k": "orhan",
+     "m": "Rüstem, o kadar paran var mı senin?",
+     "ses": "q10_kahve_11",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "rustem",
+     "m": "Yok. Nevzat amca çay ısmarlayınca ben de coştum.",
+     "ses": "q10_kahve_12",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "kadir",
+     "m": "Yemeği dert etmeyin. Malzeme benim dükkândan, hep beraber pişiririz.",
+     "ses": "q10_kahve_13",
+     "anim": "gul"
+    },
+    {
+     "k": "nevzat",
+     "m": "Eskiden bütün düğünler öyleydi zaten. Pilavı ben yaparım.",
+     "ses": "q10_kahve_14",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Ne diyeyim, sağ olun, var olun. Almanya'da yok böyle insan.",
+     "ses": "q10_kahve_15",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "nevzat",
+     "m": "Bak bu sefer doğru söyledi.",
+     "ses": "q10_kahve_16",
+     "anim": "otur_gul"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q11_konvoy",
+   "adimlar": [
+    {
      "k": "emre",
-     "m": "Ben o tanıdığı tanıyodum zaten dayı.",
-     "ses": "q11_sofra_06",
-     "duygu": "very soft, with affection",
+     "m": "Dayı, elim ayağım titriyor. Kravatım düzgün mü?",
+     "ses": "q11_konvoy_01",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "orhan",
+     "m": "Düzgün, düzgün. Aslan gibisin maşallah. Hadi, atlayın arabaya.",
+     "ses": "q11_konvoy_02",
+     "anim": "omuz_vur"
+    },
+    {
+     "k": "elif",
+     "m": "Dayı, korna çalacak mıyız? ...Dayı diyebilirim artık, değil mi?",
+     "ses": "q11_konvoy_03",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Dersin tabii kızım! Çalmaz mıyız hiç? Bugün düğünümüz var!",
+     "ses": "q11_konvoy_04",
+     "anim": "sevin"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q11_giris",
+   "adimlar": [
+    {
+     "k": "saban",
+     "m": "Orhan, gel bir dakika. Takıda önce sen çık, ben arkandan gelirim.",
+     "ses": "q11_giris_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Niye enişte?",
+     "ses": "q11_giris_02",
      "anim": "konus1"
     },
     {
      "k": "saban",
-     "m": "Şimdi şöyle bi durum var... Bu koltuklar da taksitli. Televizyon Kadir'in. Sen geliyosun diye.",
-     "ses": "q11_sofra_07",
-     "duygu": "clears his throat, awkward, wanting to help, honest for once",
-     "anim": "konus2"
+     "m": "Ne takacağını bir göreyim. Ben ondan biraz az takarım.",
+     "ses": "q11_giris_03",
+     "anim": "omuz_silk"
     },
     {
      "k": "orhan",
-     "m": "Kadir'in mi?",
-     "ses": "q11_sofra_08",
-     "duygu": "one surprised breath of laughter, eyes wet",
+     "m": "Enişte, ben de senden az takacaktım.",
+     "ses": "q11_giris_04",
      "anim": "gul"
     },
     {
-     "k": "nurten",
-     "m": "Yarın alcak. Maç varmış.",
-     "ses": "q11_sofra_09",
-     "duygu": "small voice, wiping the table for no reason",
-     "anim": "konus1"
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q11_taki",
+   "adimlar": [
+    {
+     "k": "sercan",
+     "m": "Şimdi sıra dayıda! Almanya'dan Orhan abi geliyor, bir alkış alalım!",
+     "ses": "q11_taki_01",
+     "anim": "konus_heyecan"
     },
     {
-     "k": "halime",
-     "m": "Ben biliyodum.",
-     "ses": "q11_sofra_10",
-     "duygu": "calm, quiet, matter of fact, still serving food",
-     "anim": "konus1"
+     "secim": [
+      {
+       "m": "Elli euro takıyorum.",
+       "git": "elli",
+       "bayrak": "",
+       "hava": 4,
+       "foya": 0,
+       "euro": -50,
+       "tl": 0
+      },
+      {
+       "m": "İki yüz euro takıyorum!",
+       "git": "ikiyuz",
+       "bayrak": "",
+       "hava": 12,
+       "foya": 0,
+       "euro": -200,
+       "tl": 0
+      },
+      {
+       "m": "Param bitti, sarılacağım.",
+       "git": "saril",
+       "bayrak": "",
+       "hava": 8,
+       "foya": -5,
+       "euro": 0,
+       "tl": 0
+      }
+     ]
+    },
+    {
+     "etiket": "elli"
     },
     {
      "k": "orhan",
-     "m": "Neyi hala?",
-     "ses": "q11_sofra_11",
-     "duygu": "barely a whisper",
-     "anim": "sasir"
+     "m": "Elli euro takıyorum yeğenim. Az ama alnımın teri, güle güle harcayın.",
+     "ses": "q11_taki_02",
+     "anim": "para_ver"
     },
     {
-     "k": "halime",
-     "m": "Salı günü aradın beni, sabahtan. Sen salı sabahı hiç aramazsın ki. Vardiyan olur.",
-     "ses": "q11_sofra_12",
-     "duygu": "simple, tender, no reproach, an old woman stating a fact",
-     "anim": "konus2"
+     "k": "sercan",
+     "m": "Damadın dayısından elli euro! Allah bereket versin!",
+     "ses": "q11_taki_03",
+     "anim": "konus1"
+    },
+    {
+     "git": "bitis"
+    },
+    {
+     "etiket": "ikiyuz"
     },
     {
      "k": "orhan",
-     "m": "Niye demedin?",
-     "ses": "q11_sofra_13",
-     "duygu": "breaking a little, trying to hold it",
-     "anim": "konus1"
+     "m": "İki yüz euro! Sercan, bir daha söyle, arkadakiler duymadı.",
+     "ses": "q11_taki_04",
+     "anim": "para_ver"
     },
     {
-     "k": "halime",
-     "m": "Sen de kalbimi sormadın. Kaç gündür tencere taşıtmıyosun bana.",
-     "ses": "q11_sofra_14",
-     "duygu": "plain, almost amused, no reproach at all",
-     "anim": "konus1"
+     "k": "sercan",
+     "m": "Damadın dayısından iki yüz euro! Arkadakiler, duydunuz mu?",
+     "ses": "q11_taki_05",
+     "anim": "konus_heyecan"
+    },
+    {
+     "git": "bitis"
+    },
+    {
+     "etiket": "saril"
     },
     {
      "k": "orhan",
-     "m": "Elim boş gelmeyeyim dedim hala. Hep öyle geldik ya biz.",
-     "ses": "q11_sofra_15",
-     "duygu": "ashamed, slow, voice almost gone",
+     "m": "Cebimde bir şey kalmadı Emre. Gel, bir sarılayım sana.",
+     "ses": "q11_taki_06",
+     "anim": "saril"
+    },
+    {
+     "k": "sercan",
+     "m": "Dayısı damada sarılıyor! Alkışlayalım, bundan güzel takı mı olur?",
+     "ses": "q11_taki_07",
      "anim": "konus1"
+    },
+    {
+     "etiket": "bitis"
     },
     {
      "k": "emre",
-     "m": "E dön o zaman dayı. ...Ciddi diyorum.",
-     "ses": "q11_sofra_16",
-     "duygu": "hesitant, really means it this time",
+     "m": "Dayı, hakkını ödeyemem. Sen gerçekten büyük adamsın.",
+     "ses": "q11_taki_08",
+     "anim": "saril"
+    },
+    {
+     "k": "orhan",
+     "m": "...Bu sefer \"bir daha söyle\" demeyeceğim yeğenim. Bir kere yetti.",
+     "ses": "q11_taki_09",
+     "anim": "gul"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "q11_sonra",
+   "adimlar": [
+    {
+     "k": "kadir",
+     "m": "Orhan abi, eline sağlık. Çok güzel düğün oldu.",
+     "ses": "q11_sonra_01",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Kurulu düzenim... Düzen dediğim iki oda oğlum. Bi de kahve makinesi.",
-     "ses": "q11_sofra_17",
-     "duygu": "starts the old sentence automatically, stops, long pause, then the truth very simply",
-     "anim": "konus1"
+     "m": "Sen bana \"abi\" mi dedin Kadir?",
+     "ses": "q11_sonra_02",
+     "anim": "sasir"
     },
     {
-     "k": "halime",
-     "m": "Ver tabağını. Bi tabak daha.",
-     "ses": "q11_sofra_18",
-     "duygu": "warm, practical, ending the discussion the only way she knows",
-     "anim": "konus2"
+     "k": "kadir",
+     "m": "Dedim. Akraba olduk artık, Bey olmaz.",
+     "ses": "q11_sonra_03",
+     "anim": "gul"
     },
     {
      "k": "orhan",
-     "m": "Ver hala.",
-     "ses": "q11_sofra_19",
-     "duygu": "quiet, grateful, no resistance for the first time",
+     "m": "Olmaz tabii. Böylesi daha güzel.",
+     "ses": "q11_sonra_04",
+     "anim": "omuz_vur"
+    },
+    {
+     "k": "mujgan",
+     "m": "Orhan! Ne zaman gidiyorsun?",
+     "ses": "q11_sonra_05",
      "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Müjgan teyze, dur, düğün bitsin bari!",
+     "ses": "q11_sonra_06",
+     "anim": "gul"
     },
     {
      "son": true
@@ -1454,47 +2980,45 @@
    "id": "q12_karar",
    "adimlar": [
     {
-     "k": "emre",
-     "m": "Ee dayı... ne yapcan şimdi? İzin bitiyo.",
+     "k": "orhan",
+     "m": "Şu Boğaz'a bak yeğenim. İnsan bakmaya doyamıyor.",
      "ses": "q12_karar_01",
-     "duygu": "careful, leaning on the car, early morning",
-     "anim": "konus1"
+     "anim": "anlat_buyuk"
     },
     {
-     "k": "orhan",
-     "m": "Benim izin hazirandan beri bitmiyo ki.",
+     "k": "emre",
+     "m": "Dayı, izin de bitiyor. Ne yapacaksın?",
      "ses": "q12_karar_02",
-     "duygu": "dry, tired, lighter than before",
-     "anim": "gul"
+     "anim": "konus1"
     },
     {
      "secim": [
       {
-       "m": "Dönüyom ben.",
+       "m": "Almanya'ya dönüyorum.",
        "git": "don",
+       "bayrak": "karar_don",
        "hava": 0,
        "foya": 0,
        "euro": 0,
-       "tl": 0,
-       "bayrak": "karar_don"
+       "tl": 0
       },
       {
-       "m": "Kalıyom.",
+       "m": "Kalıyorum, tostçu açacağım.",
        "git": "kal",
+       "bayrak": "karar_kal",
        "hava": 0,
        "foya": 0,
        "euro": 0,
-       "tl": 0,
-       "bayrak": "karar_kal"
+       "tl": 0
       },
       {
-       "m": "Altı ay orda, altı ay burda.",
+       "m": "Altı ay orada, altı ay burada.",
        "git": "alti",
+       "bayrak": "karar_alti",
        "hava": 0,
        "foya": 0,
        "euro": 0,
-       "tl": 0,
-       "bayrak": "karar_alti"
+       "tl": 0
       }
      ]
     },
@@ -1503,10 +3027,27 @@
     },
     {
      "k": "orhan",
-     "m": "Dönüyom ben. Melisa orda. İş de bulunur, bi kere bulduyduk.",
+     "m": "Döneceğim. Evim orada, işim orada, kızım orada.",
      "ses": "q12_karar_03",
-     "duygu": "calm, decided, a bit sad",
      "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Hem orası güzel yeğenim. Artık saklamıyorum.",
+     "ses": "q12_karar_04",
+     "anim": "konus2"
+    },
+    {
+     "k": "emre",
+     "m": "O zaman Elif'le biz de bir gelelim mi?",
+     "ses": "q12_karar_05",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Gelin tabii. Ama küvette siz yatarsınız.",
+     "ses": "q12_karar_06",
+     "anim": "omuz_vur"
     },
     {
      "git": "bitis"
@@ -1516,10 +3057,27 @@
     },
     {
      "k": "orhan",
-     "m": "Kalıyom. Melisa tatilde gelir. Şu köşede boş dükkân var ya... tostum iyidir benim.",
-     "ses": "q12_karar_04",
-     "duygu": "shy, as if testing the idea out loud",
-     "anim": "konus2"
+     "m": "Kalıyorum. Gider arabayı teslim ederim, fabrikayla da konuşur dönerim.",
+     "ses": "q12_karar_07",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "orhan",
+     "m": "Şu boş dükkânı da tutarım, tostçu açarım.",
+     "ses": "q12_karar_08",
+     "anim": "konus1"
+    },
+    {
+     "k": "emre",
+     "m": "Yengem ne diyecek buna?",
+     "ses": "q12_karar_09",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Yengen zaten her sene \"sen orada kal\" diyor.",
+     "ses": "q12_karar_10",
+     "anim": "omuz_silk"
     },
     {
      "git": "bitis"
@@ -1529,10 +3087,21 @@
     },
     {
      "k": "orhan",
-     "m": "Altı ay orda, altı ay burda. Emekliler yapıyo da ben niye yapmıyom?",
-     "ses": "q12_karar_05",
-     "duygu": "half joking, then realizing he means it",
-     "anim": "konus2"
+     "m": "Altı ay orada, altı ay burada. Ne orayı bırakabiliyorum ne burayı.",
+     "ses": "q12_karar_11",
+     "anim": "konus1"
+    },
+    {
+     "k": "emre",
+     "m": "Yani senede iki kere kapıda karşılanacaksın.",
+     "ses": "q12_karar_12",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "E fena mı yeğenim?",
+     "ses": "q12_karar_13",
+     "anim": "gul"
     },
     {
      "etiket": "bitis"
@@ -1547,38 +3116,51 @@
    "adimlar": [
     {
      "k": "nurten",
-     "m": "Salçayı dik koy, devrilmesin. Turşu da ayağının altında, unutma.",
+     "m": "Salça bagajda. Turşu ön koltukta, devrilmesin diye kemerini taktım.",
      "ses": "son_don_01",
-     "duygu": "busy, hiding her feelings behind luggage",
-     "anim": "konus2"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Abla araba havaya bakıyo, farlar martı aydınlatıyo.",
+     "m": "Abla, bu kadar şeyi kim yiyecek?",
      "ses": "son_don_02",
-     "duygu": "soft laugh, stalling the goodbye",
      "anim": "gul"
     },
     {
-     "k": "halime",
-     "m": "Varınca ara.",
+     "k": "nurten",
+     "m": "Yersiniz, yersiniz. Melisa'ya da çok selam söyle.",
      "ses": "son_don_03",
-     "duygu": "holding a bowl of water, small steady voice",
-     "anim": "konus1"
+     "anim": "konus2"
+    },
+    {
+     "k": "halime",
+     "m": "Varınca ara oğlum. Saat kaç olursa olsun ara, ben uyumam.",
+     "ses": "son_don_04",
+     "anim": "saril"
     },
     {
      "k": "orhan",
-     "m": "Ararım hala. Pazar ararım.",
-     "ses": "son_don_04",
-     "duygu": "gentle, automatic",
-     "anim": "konus1"
+     "m": "Ararım hala. Söz.",
+     "ses": "son_don_05",
+     "anim": "saril"
     },
     {
-     "k": "halime",
-     "m": "Salı ara. Sabahtan.",
-     "ses": "son_don_05",
-     "duygu": "quiet, warm, meaningful, almost smiling",
-     "anim": "konus1"
+     "k": "saban",
+     "m": "Yolun açık olsun kayınço. Seneye yazın biz geliyoruz. Altı kişi.",
+     "ses": "son_don_06",
+     "anim": "el_sikis"
+    },
+    {
+     "k": "orhan",
+     "m": "Enişte... Oralar çok kötü!",
+     "ses": "son_don_07",
+     "anim": "sasir"
+    },
+    {
+     "k": "saban",
+     "m": "Duyamıyorum, araba çalışıyor!",
+     "ses": "son_don_08",
+     "anim": "gul"
     },
     {
      "son": true
@@ -1590,45 +3172,33 @@
    "adimlar": [
     {
      "k": "nevzat",
-     "m": "Duisburg Tost... Duisburg'un tostu mu meşhur?",
+     "m": "Kolay gelsin Orhan. Nasıl gidiyor tostçu?",
      "ses": "son_kal_01",
-     "duygu": "reading a shop sign, sceptical expert",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Yok abi. Orda kimsenin haberi yok.",
+     "m": "Kötü Nevzat amca, çok kötü. Kaşar pahalı, müşteri az.",
      "ses": "son_kal_02",
-     "duygu": "busy at the grill, cheerful, unbothered",
      "anim": "konus2"
     },
     {
-     "k": "emre",
-     "m": "Dayı, işler nasıl?",
+     "k": "nevzat",
+     "m": "E dön o zaman Almanya'ya.",
      "ses": "son_kal_03",
-     "duygu": "leaning on the counter, casual",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Kötü yeğenim. Kaşar kaç para oldu, haberin var mı senin?",
+     "m": "Dönemem. Kurulu düzenim var.",
      "ses": "son_kal_04",
-     "duygu": "comfortable complaining, wiping the counter",
      "anim": "omuz_silk"
     },
     {
      "k": "emre",
-     "m": "E dön o zaman.",
+     "m": "Yine başladı!",
      "ses": "son_kal_05",
-     "duygu": "lets a beat pass, knows exactly what he is doing",
      "anim": "gul"
-    },
-    {
-     "k": "orhan",
-     "m": "Dönemem yeğenim. Kurulu düzenim var.",
-     "ses": "son_kal_06",
-     "duygu": "flips a toast, content, unhurried, quiet smile in the voice",
-     "anim": "konus1"
     },
     {
      "son": true
@@ -1639,25 +3209,278 @@
    "id": "son_alti",
    "adimlar": [
     {
-     "k": "nevzat",
-     "m": "Kışın orda, yazın burda diyosun. Ters yap, orası kışın soğuk.",
+     "k": "halime",
+     "m": "Terliklerini kaldırmıyorum oğlum. Kapıda dursun.",
      "ses": "son_alti_01",
-     "duygu": "giving unasked advice, very sure of himself",
-     "anim": "konus2"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Abi orası yazın da soğuk.",
+     "m": "Dursun hala. Altı ay sonra buradayım inşallah.",
      "ses": "son_alti_02",
-     "duygu": "patient, dry",
+     "anim": "saril"
+    },
+    {
+     "k": "nevzat",
+     "m": "Orhan, doğru söyle. Oralar nasıl?",
+     "ses": "son_alti_03",
      "anim": "konus1"
     },
     {
-     "k": "halime",
-     "m": "Terliklerini kaldırmıyom o zaman. Kapıda dursun.",
-     "ses": "son_alti_03",
-     "duygu": "content, already organizing it in her head",
+     "k": "orhan",
+     "m": "Güzel Nevzat amca. Valla güzel.",
+     "ses": "son_alti_04",
      "anim": "konus1"
+    },
+    {
+     "k": "nevzat",
+     "m": "E gelelim o zaman!",
+     "ses": "son_alti_05",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Gelin tabii. Ama... gelmeden bir arayın.",
+     "ses": "son_alti_06",
+     "anim": "omuz_silk"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "o_iskele",
+   "adimlar": [
+    {
+     "k": "orhan",
+     "m": "Şu köprüye bak yeğenim, maşallah! Ne güzel yapmışlar be.",
+     "ses": "o_iskele_01",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "k": "emre",
+     "m": "Dayı, dün de aynısını söyledin.",
+     "ses": "o_iskele_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Yarın da söylerim. Almanya'da bizim oradaki ufacık köprü üç senedir tamirde.",
+     "ses": "o_iskele_03",
+     "anim": "gul"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "o_yol",
+   "adimlar": [
+    {
+     "k": "orhan",
+     "m": "Yola bak yola! Tertemiz, dümdüz. Devlet çalışıyor yeğenim, çalışıyor!",
+     "ses": "o_yol_01",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "emre",
+     "m": "Kim yaptı bu yolu dayı, biliyor musun?",
+     "ses": "o_yol_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Nereden bileyim? Kim yaptıysa eline sağlık.",
+     "ses": "o_yol_03",
+     "anim": "omuz_silk"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "o_meydan",
+   "adimlar": [
+    {
+     "k": "orhan",
+     "m": "Meydana ne güzel bank koymuşlar! Vatandaş otursun, dinlensin diye.",
+     "ses": "o_meydan_01",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "k": "nevzat",
+     "m": "Orhan, sakın oturma. Yeni boyadılar, daha yaş.",
+     "ses": "o_meydan_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Oturdum bile Nevzat amca. Olsun, rengi de güzelmiş.",
+     "ses": "o_meydan_03",
+     "anim": "omuz_silk"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "o_vapur",
+   "adimlar": [
+    {
+     "k": "orhan",
+     "m": "Şu vapurlara bak kızım, ne güzel! Hem de tam saatinde kalkıyor.",
+     "ses": "o_vapur_01",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "dilara",
+     "m": "Ay evet abi. Köln'de tren hep geç kalıyor.",
+     "ses": "o_vapur_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Sorma! Ben geçen kış bir saat bekledim, ayaklarım dondu.",
+     "ses": "o_vapur_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "dilara",
+     "m": "Abi, sen bu vapura mı binecektin? Kalktı da.",
+     "ses": "o_vapur_04",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Hani nerede? ...Dedim ya, tam saatinde!",
+     "ses": "o_vapur_05",
+     "anim": "sasir"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "o_merdiven",
+   "adimlar": [
+    {
+     "k": "orhan",
+     "m": "Merdivenleri bile boyamışlar, rengârenk! Adamlar yapıyor Cenk, yapıyor!",
+     "ses": "o_merdiven_01",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "k": "cenk",
+     "m": "Boyayı verdiler abi, biz de pazar günü mahallece boyadık.",
+     "ses": "o_merdiven_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Elinize sağlık, çok güzel olmuş. Keşke ben de burada olsaydım.",
+     "ses": "o_merdiven_03",
+     "anim": "omuz_vur"
+    },
+    {
+     "k": "cenk",
+     "m": "Üst taraf kaldı abi. Fırça da var.",
+     "ses": "o_merdiven_04",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "...Benim belim tutuluyor Cenk.",
+     "ses": "o_merdiven_05",
+     "anim": "sasir"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "o_sahil",
+   "adimlar": [
+    {
+     "k": "orhan",
+     "m": "Sahili ne hâle getirmişler, cennet gibi! Almanlar görse kıskanır valla.",
+     "ses": "o_sahil_01",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "emre",
+     "m": "Kıskanan var mı dayı, gördün mü hiç?",
+     "ses": "o_sahil_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Ben varım ya. Her sene dönerken içim gidiyor.",
+     "ses": "o_sahil_03",
+     "anim": "konus1"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "o_insaat",
+   "adimlar": [
+    {
+     "k": "orhan",
+     "m": "Her yer inşaat, maşallah! Memleket büyüyor enişte!",
+     "ses": "o_insaat_01",
+     "anim": "anlat_buyuk"
+    },
+    {
+     "k": "saban",
+     "m": "Orhan, bu senin daire. On senedir bitmedi.",
+     "ses": "o_insaat_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "...Bu benimki mi?",
+     "ses": "o_insaat_03",
+     "anim": "sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Olsun enişte. Acele etmiyorlar, demek ki sağlam yapıyorlar.",
+     "ses": "o_insaat_04",
+     "anim": "omuz_silk"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "o_cay",
+   "adimlar": [
+    {
+     "k": "orhan",
+     "m": "Oh be! Şu manzaraya karşı bir çay... Orada en çok bunu özlüyorum.",
+     "ses": "o_cay_01",
+     "anim": "konus2"
+    },
+    {
+     "k": "emre",
+     "m": "Yirmi beş lira olmuş çay, dayı.",
+     "ses": "o_cay_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Olsun yeğenim. Boğaz'a bakıyoruz, bedava sayılır!",
+     "ses": "o_cay_03",
+     "anim": "gul"
     },
     {
      "son": true
@@ -1669,10 +3492,33 @@
    "adimlar": [
     {
      "k": "rifat",
-     "m": "Seninki üç şekerdi di mi? Halan bir dedi. Ben iki atıyorum, arada kaldım.",
+     "m": "Hoş geldin Orhan. Nasılsın, iyi misin?",
      "ses": "s_rifat_1_01",
-     "duygu": "calm coffeehouse owner, quietly conspiratorial",
-     "anim": "otur_cay"
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "İyiyim Rıfat abi, şükür. Sen nasılsın?",
+     "ses": "s_rifat_1_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "rifat",
+     "m": "Koşturuyoruz işte. Üç şeker attım çayına, sen öyle içerdin.",
+     "ses": "s_rifat_1_03",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Abi doktor şekeri yasakladı bana.",
+     "ses": "s_rifat_1_04",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "rifat",
+     "m": "Karıştırma o zaman, dibinde kalsın.",
+     "ses": "s_rifat_1_05",
+     "anim": "konus1"
     },
     {
      "son": true
@@ -1684,17 +3530,27 @@
    "adimlar": [
     {
      "k": "orhan",
-     "m": "Rıfat abi, sende Feierabend yok mu? Paydos yani.",
+     "m": "Kolay gelsin Rıfat abi. Kaçta kapatıyorsun sen burayı?",
      "ses": "s_rifat_2_01",
-     "duygu": "yawning, looking at the clock",
      "anim": "konus1"
     },
     {
      "k": "rifat",
-     "m": "Var. Ölünce.",
+     "m": "Belli olmaz. Son müşteri ne zaman kalkarsa.",
      "ses": "s_rifat_2_02",
-     "duygu": "completely flat, wiping a glass",
      "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "Bizim orada saat beş dedin mi herkes evinde abi.",
+     "ses": "s_rifat_2_03",
+     "anim": "konus2"
+    },
+    {
+     "k": "rifat",
+     "m": "Onu Nevzat amcaya söyle. Gece on ikide \"bir çay daha\" diyor.",
+     "ses": "s_rifat_2_04",
+     "anim": "konus1"
     },
     {
      "son": true
@@ -1706,17 +3562,27 @@
    "adimlar": [
     {
      "k": "rifat",
-     "m": "Dün sana on iki çay yazmışlar. Altısını sildim ben.",
+     "m": "Orhan, dünkü hesabın duruyor, haberin olsun. On iki çay.",
      "ses": "s_rifat_3_01",
-     "duygu": "quiet, private, kind",
-     "anim": "konus2"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Abi öbür altısı da benim değildi ki.",
+     "m": "Abi ben iki tane içtim ya!",
      "ses": "s_rifat_3_02",
-     "duygu": "soft laugh, touched",
-     "anim": "gul"
+     "anim": "sasir"
+    },
+    {
+     "k": "rifat",
+     "m": "Gerisini \"Orhan ödüyor\" diye içtiler. Ben de sen söyledin sandım.",
+     "ses": "s_rifat_3_03",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "Neyse, afiyet olsun. ...Kim içti ama, onu bir söyle.",
+     "ses": "s_rifat_3_04",
+     "anim": "konus2"
     },
     {
      "son": true
@@ -1728,17 +3594,33 @@
    "adimlar": [
     {
      "k": "nevzat",
-     "m": "Motoru Almanlar bulmadı aslında. Bizim buralı biri buldu. Söylemiyolar.",
+     "m": "Gel Orhan, gel. Çoluk çocuk nasıl, iyiler mi?",
      "ses": "s_nevzat_1_01",
-     "duygu": "total confidence, sharing a secret",
-     "anim": "konus2"
+     "anim": "otur_konus"
     },
     {
      "k": "orhan",
-     "m": "Sana niye söylemişler abi?",
+     "m": "İyiler Nevzat amca, ellerinden öperler.",
      "ses": "s_nevzat_1_02",
-     "duygu": "genuinely curious, no sarcasm",
      "anim": "konus1"
+    },
+    {
+     "k": "nevzat",
+     "m": "Sağ olsunlar. Kaç para maaş veriyorlar sana orada?",
+     "ses": "s_nevzat_1_03",
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Sorma amca ya. Kira, fatura derken elde bir şey kalmıyor.",
+     "ses": "s_nevzat_1_04",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "nevzat",
+     "m": "Her sene öyle diyorsun, her sene başka arabayla geliyorsun.",
+     "ses": "s_nevzat_1_05",
+     "anim": "otur_konus2"
     },
     {
      "son": true
@@ -1750,10 +3632,33 @@
    "adimlar": [
     {
      "k": "nevzat",
-     "m": "Euro çıkacak dedim, çıktı. Şimdi düşcek. Çıkmayan nasıl düşsün zaten?",
+     "m": "Ben de gidecektim Almanya'ya, biliyor musun? Kâğıdım bile çıkmıştı.",
      "ses": "s_nevzat_2_01",
-     "duygu": "completely sure of himself, unhurried",
-     "anim": "otur_cay"
+     "anim": "otur_konus"
+    },
+    {
+     "k": "orhan",
+     "m": "Ee, niye gitmedin Nevzat amca?",
+     "ses": "s_nevzat_2_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "nevzat",
+     "m": "Sabah uyuyakalmışım. Tren kaçtı.",
+     "ses": "s_nevzat_2_03",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Öbür trene binseydin ya.",
+     "ses": "s_nevzat_2_04",
+     "anim": "gul"
+    },
+    {
+     "k": "nevzat",
+     "m": "O da sabah erkendi oğlum.",
+     "ses": "s_nevzat_2_05",
+     "anim": "otur_konus"
     },
     {
      "son": true
@@ -1765,24 +3670,33 @@
    "adimlar": [
     {
      "k": "nevzat",
-     "m": "Yetmiş üçte ben de gidiyodum. Dişim çürük diye almadılar.",
+     "m": "Orhan, bizim torun boşta geziyor. Yanına alsan, bir işe soksan?",
      "ses": "s_nevzat_3_01",
-     "duygu": "less boastful than usual, looking away",
-     "anim": "konus1"
+     "anim": "otur_konus"
     },
     {
      "k": "orhan",
-     "m": "Hangi diş abi?",
+     "m": "Aman Nevzat amca! Oralar kötü, çocuğa yazık olur.",
      "ses": "s_nevzat_3_02",
-     "duygu": "sympathetic, quiet",
-     "anim": "konus1"
+     "anim": "sasir"
     },
     {
      "k": "nevzat",
-     "m": "Şu. Çektirmedim. Duruyo orda, küsüz.",
+     "m": "Burada da yazık oluyor oğlum. Öğlene kadar yatıyor.",
      "ses": "s_nevzat_3_03",
-     "duygu": "taps his cheek, stubborn, old grudge",
+     "anim": "otur_konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Söz vermeyeyim ama bir sorarım amca.",
+     "ses": "s_nevzat_3_04",
      "anim": "konus2"
+    },
+    {
+     "k": "nevzat",
+     "m": "Geçen sene de soracaktın.",
+     "ses": "s_nevzat_3_05",
+     "anim": "otur_gul"
     },
     {
      "son": true
@@ -1794,17 +3708,33 @@
    "adimlar": [
     {
      "k": "mujgan",
-     "m": "O poşette ne var Orhan? Merakımdan değil, ağırsa diye.",
+     "m": "Orhan! Nereden böyle?",
      "ses": "s_mujgan_1_01",
-     "duygu": "calling down from the balcony, fake innocence",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Ekmek abla. Üç tane. Yaz.",
+     "m": "Şöyle bir dolaşıyorum Müjgan teyze. Sen nasılsın?",
      "ses": "s_mujgan_1_02",
-     "duygu": "patient, reporting for duty",
+     "anim": "konus1"
+    },
+    {
+     "k": "mujgan",
+     "m": "İyiyim oğlum, dizlerim ağrıyor biraz. Sen dün gece eve kaçta girdin?",
+     "ses": "s_mujgan_1_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Erken girdim ya. On gibi.",
+     "ses": "s_mujgan_1_04",
      "anim": "omuz_silk"
+    },
+    {
+     "k": "mujgan",
+     "m": "On bire çeyrek vardı. Merakımdan değil, gözüme takıldı.",
+     "ses": "s_mujgan_1_05",
+     "anim": "konus1"
     },
     {
      "son": true
@@ -1816,16 +3746,32 @@
    "adimlar": [
     {
      "k": "mujgan",
-     "m": "Senin kız liseden sonra ne yapacakmış?",
+     "m": "Orhan, hanım gelmedi mi bu sene? Hayırdır?",
      "ses": "s_mujgan_2_01",
-     "duygu": "fishing for information, sugary",
-     "anim": "konus2"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Bana da demiyo abla. Öğrenirsen bi haber et.",
+     "m": "İzin alamadı Müjgan teyze. Çok selamı var sana.",
      "ses": "s_mujgan_2_02",
-     "duygu": "honest, amused",
+     "anim": "konus1"
+    },
+    {
+     "k": "mujgan",
+     "m": "Sağ olsun. Aranız iyi, değil mi?",
+     "ses": "s_mujgan_2_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "İyi tabii. Niye sordun?",
+     "ses": "s_mujgan_2_04",
+     "anim": "sasir"
+    },
+    {
+     "k": "mujgan",
+     "m": "Hiç. Ben iki kişiye \"ayrılmışlar galiba\" demiştim, düzeltirim.",
+     "ses": "s_mujgan_2_05",
      "anim": "konus1"
     },
     {
@@ -1838,17 +3784,27 @@
    "adimlar": [
     {
      "k": "orhan",
-     "m": "Kadir bunların Pfand'ı kaç? Depozitosu yani.",
+     "m": "Kolay gelsin Kadir. Şu boş şişeleri getirdim, parasını alayım.",
      "ses": "s_kadir_1_01",
-     "duygu": "serious, putting a clinking bag on the counter",
+     "anim": "konus1"
+    },
+    {
+     "k": "kadir",
+     "m": "Ne parası Orhan Bey?",
+     "ses": "s_kadir_1_02",
+     "anim": "sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Almanya'da boş şişeyi markete götürüyorsun, para veriyorlar.",
+     "ses": "s_kadir_1_03",
      "anim": "konus2"
     },
     {
      "k": "kadir",
-     "m": "Abi... sen bana bi poşet çöp getirdin.",
-     "ses": "s_kadir_1_02",
-     "duygu": "confused, trying to stay polite",
-     "anim": "sasir"
+     "m": "Bizde öyle bir şey yok Orhan Bey. Siz bırakın, ben atarım.",
+     "ses": "s_kadir_1_04",
+     "anim": "konus1"
     },
     {
      "son": true
@@ -1860,17 +3816,39 @@
    "adimlar": [
     {
      "k": "kadir",
-     "m": "Defter doldu abi. Herkes gurbetçi gelsin kapatcam diyo.",
+     "m": "Orhan Bey, nasılsınız? Yengem, çocuklar iyi mi?",
      "ses": "s_kadir_2_01",
-     "duygu": "leafing through a thick notebook, tired",
-     "anim": "konus1"
+     "anim": "selam"
     },
     {
      "k": "orhan",
-     "m": "Hangi gurbetçi?",
+     "m": "İyiler Kadir, şükür. Senin işler nasıl?",
      "ses": "s_kadir_2_02",
-     "duygu": "interested, slowly getting uneasy",
      "anim": "konus1"
+    },
+    {
+     "k": "kadir",
+     "m": "Valla veresiye defteri doldu. Herkes \"Orhan gelsin, o öder\" diyor.",
+     "ses": "s_kadir_2_03",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Ben mi? Kim diyor onu?",
+     "ses": "s_kadir_2_04",
+     "anim": "sasir"
+    },
+    {
+     "k": "kadir",
+     "m": "En çok Şaban abi diyor.",
+     "ses": "s_kadir_2_05",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "Ben bir arabaya bakayım Kadir. Kapısını açık bıraktım galiba.",
+     "ses": "s_kadir_2_06",
+     "anim": "konus2"
     },
     {
      "son": true
@@ -1882,17 +3860,33 @@
    "adimlar": [
     {
      "k": "orhan",
-     "m": "Terminim yok ama... girebiliyo muyum?",
+     "m": "Kolay gelsin Sercan. Randevum yok ama müsait misin?",
      "ses": "s_sercan_1_01",
-     "duygu": "shy at the barber shop door",
      "anim": "konus1"
     },
     {
      "k": "sercan",
-     "m": "Abi iki saattir sinek kovalıyom. Otur.",
+     "m": "Ne randevusu abi? Sabahtan beri boş oturuyorum, gel.",
      "ses": "s_sercan_1_02",
-     "duygu": "bored, glad for company, gesturing at empty chairs",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Almanya'da berbere üç hafta önceden yazılıyorsun.",
+     "ses": "s_sercan_1_03",
      "anim": "konus2"
+    },
+    {
+     "k": "sercan",
+     "m": "Yok artık! E saç uzuyor o arada abi.",
+     "ses": "s_sercan_1_04",
+     "anim": "sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Uzuyor tabii. Ben de bütün sene seni bekliyorum.",
+     "ses": "s_sercan_1_05",
+     "anim": "omuz_vur"
     },
     {
      "son": true
@@ -1904,17 +3898,27 @@
    "adimlar": [
     {
      "k": "sercan",
-     "m": "Abi üstler açılmış biraz. Ektirelim mi? Otel dahil.",
+     "m": "Abi kusura bakma da, tepe biraz açılmış. Ektirelim mi?",
      "ses": "s_sercan_2_01",
-     "duygu": "touching his hair, professional concern",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Sen elindekini kes oğlum.",
+     "m": "Neresi açılmış? Işıktan öyle görünüyor.",
      "ses": "s_sercan_2_02",
-     "duygu": "offended but calm",
-     "anim": "konus1"
+     "anim": "sasir"
+    },
+    {
+     "k": "sercan",
+     "m": "Geçen sene de ışıktandı abi.",
+     "ses": "s_sercan_2_03",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Sen yanları al Sercan, tepeye karışma.",
+     "ses": "s_sercan_2_04",
+     "anim": "parmak_salla"
     },
     {
      "son": true
@@ -1926,10 +3930,33 @@
    "adimlar": [
     {
      "k": "bulent",
-     "m": "Taksimetre açık abi, sen ona bakma. Baktıkça daha hızlı yazıyo.",
+     "m": "Orhan abi, hoş geldin! Gel, gideceğin yere bırakayım.",
      "ses": "s_bulent_1_01",
-     "duygu": "cab driver, breezy, glancing at the meter",
+     "anim": "selam"
+    },
+    {
+     "k": "orhan",
+     "m": "Sağ ol Bülent, arabam var. Sen bu taksiyi hiç yıkamıyor musun ya?",
+     "ses": "s_bulent_1_02",
      "anim": "konus1"
+    },
+    {
+     "k": "bulent",
+     "m": "Dün yıkadım abi valla. Yarım saat sonra yağmur yağdı.",
+     "ses": "s_bulent_1_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Geçen sene de öyle demiştin.",
+     "ses": "s_bulent_1_04",
+     "anim": "gul"
+    },
+    {
+     "k": "bulent",
+     "m": "Geçen sene de yağdı abi.",
+     "ses": "s_bulent_1_05",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -1940,11 +3967,40 @@
    "id": "s_bulent_2",
    "adimlar": [
     {
-     "k": "bulent",
-     "m": "Kısa yoldan gideyim mi abi? ...Daha uzun sürüyo da.",
+     "k": "orhan",
+     "m": "Kolay gelsin Bülent. Buradan karşıya kaça gidiyorsun?",
      "ses": "s_bulent_2_01",
-     "duygu": "weary cab driver, honest offer, dry",
      "anim": "konus1"
+    },
+    {
+     "k": "bulent",
+     "m": "Senden para mı alacağım abi? Ayıp ediyorsun.",
+     "ses": "s_bulent_2_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Olmaz öyle şey. Taksimetreyi aç sen.",
+     "ses": "s_bulent_2_03",
+     "anim": "parmak_salla"
+    },
+    {
+     "k": "bulent",
+     "m": "Tamam abi, açarım. Sahilden gideriz, manzara görürsün.",
+     "ses": "s_bulent_2_04",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Sahil yolu uzun değil mi?",
+     "ses": "s_bulent_2_05",
+     "anim": "konus2"
+    },
+    {
+     "k": "bulent",
+     "m": "Biraz uzun abi. Ama manzarası güzel.",
+     "ses": "s_bulent_2_06",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -1956,10 +4012,33 @@
    "adimlar": [
     {
      "k": "halime",
-     "m": "Giy şu hırkayı. Otuz beş derece diye aldanma, insan asıl sıcakta üşütüyo.",
+     "m": "Orhan, karnın aç mı oğlum? Bir çorba koyayım.",
      "ses": "s_halime_1_01",
-     "duygu": "absolutely certain, fussing over him, bossy and warm",
      "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Yok hala, sağ ol. Tıka basa doydum.",
+     "ses": "s_halime_1_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "halime",
+     "m": "Bir tabak iç, bir şey olmaz. Sıcak sıcak iyi gelir.",
+     "ses": "s_halime_1_03",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Hala, dışarısı otuz beş derece!",
+     "ses": "s_halime_1_04",
+     "anim": "sasir"
+    },
+    {
+     "k": "halime",
+     "m": "Terlemişsin bak. Dur, sırtına bir havlu koyayım.",
+     "ses": "s_halime_1_05",
+     "anim": "el_uzat"
     },
     {
      "son": true
@@ -1971,24 +4050,33 @@
    "adimlar": [
     {
      "k": "halime",
-     "m": "Sekiz yaşındaydın giderken. Cebine ceviz koyduydum, memur almış elinden.",
+     "m": "Sen giderken sekiz yaşındaydın. Trenin camından bana el salladın.",
      "ses": "s_halime_2_01",
-     "duygu": "remembering, soft, peeling something",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Almadı hala. Ben yedim, utandım da öyle dedim.",
+     "m": "Hatırlıyorum hala. Sen de arkamdan koştun.",
      "ses": "s_halime_2_02",
-     "duygu": "quiet confession, embarrassed, half smiling",
-     "anim": "konus1"
+     "anim": "konus2"
     },
     {
      "k": "halime",
-     "m": "Kırk senedir beddua ediyom ben o adama.",
+     "m": "Koştum tabii. Terliğim çıktı ayağımdan, orada kaldı.",
      "ses": "s_halime_2_03",
-     "duygu": "pause, then genuinely troubled",
-     "anim": "sasir"
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "E gözün doldu hala. Ağlama ya, bak geldim işte.",
+     "ses": "s_halime_2_04",
+     "anim": "saril"
+    },
+    {
+     "k": "halime",
+     "m": "Ağlamıyorum oğlum. Hadi gel, çay koyayım.",
+     "ses": "s_halime_2_05",
+     "anim": "konus2"
     },
     {
      "son": true
@@ -2000,17 +4088,39 @@
    "adimlar": [
     {
      "k": "emre",
-     "m": "Dayı beni de aldırsana oraya. Sen yapmışsın işte.",
+     "m": "Dayı, ben de gelsem Almanya'ya? Bir iş bulursun bana.",
      "ses": "s_emre_1_01",
-     "duygu": "half joking, half serious",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Neyi yapmışım? Yirmi altı sene otobüse yetiştim oğlum ben.",
+     "m": "Oralar kötü yeğenim. Sabah beşte kalkıyorsun, hava karanlık.",
      "ses": "s_emre_1_02",
-     "duygu": "small laugh through the nose, tired, honest",
+     "anim": "konus2"
+    },
+    {
+     "k": "emre",
+     "m": "Kalkarım dayı, ne olacak?",
+     "ses": "s_emre_1_03",
      "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Oğlum sen dün öğlen ikide kahvaltı yaptın.",
+     "ses": "s_emre_1_04",
+     "anim": "gul"
+    },
+    {
+     "k": "emre",
+     "m": "Boş ver onu dayı. Geçen gün mangal fotoğrafı gösterdin, gayet güzeldi orası.",
+     "ses": "s_emre_1_05",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "O iş yemeğiydi.",
+     "ses": "s_emre_1_06",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -2022,17 +4132,39 @@
    "adimlar": [
     {
      "k": "emre",
-     "m": "Dayı havalı bi Almanca laf söylesene.",
+     "m": "Dayı, Elif'e Almanca güzel bir şey yazacağım. Ne yazayım?",
      "ses": "s_emre_2_01",
-     "duygu": "curious, phone in hand",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Feierabend. İş bitti, eve git demek. Başka da güzel lafları yok.",
+     "m": "\"Schatz\" yaz. \"Canım\" demek. Ben yengene öyle diyorum.",
      "ses": "s_emre_2_02",
-     "duygu": "thinks, then says it with love, tired smile",
      "anim": "konus1"
+    },
+    {
+     "k": "emre",
+     "m": "Kısa oldu dayı. Daha uzun bir şey yok mu?",
+     "ses": "s_emre_2_03",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "\"Krankenversicherung\" yaz o zaman.",
+     "ses": "s_emre_2_04",
+     "anim": "konus2"
+    },
+    {
+     "k": "emre",
+     "m": "O ne demek?",
+     "ses": "s_emre_2_05",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Sağlık sigortası. Uzun olsun dedin ya.",
+     "ses": "s_emre_2_06",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -2044,10 +4176,33 @@
    "adimlar": [
     {
      "k": "tayfun",
-     "m": "Deniz manzaralı abi. Şu sandalyeye çık. Çıktın mı? ...Şimdi öbürüne.",
+     "m": "Orhan abi, tam sana göre bir daire var elimde. Deniz manzaralı!",
      "ses": "s_tayfun_1_01",
-     "duygu": "smooth, encouraging, one step at a time",
+     "anim": "selam"
+    },
+    {
+     "k": "orhan",
+     "m": "Deniz neresinden görünüyor?",
+     "ses": "s_tayfun_1_02",
      "anim": "konus2"
+    },
+    {
+     "k": "tayfun",
+     "m": "Balkona çıkıp biraz sola eğiliyorsun abi.",
+     "ses": "s_tayfun_1_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Ne kadar eğiliyorum?",
+     "ses": "s_tayfun_1_04",
+     "anim": "sasir"
+    },
+    {
+     "k": "tayfun",
+     "m": "Ben seni belinden tutarım abi.",
+     "ses": "s_tayfun_1_05",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -2059,24 +4214,39 @@
    "adimlar": [
     {
      "k": "dilara",
-     "m": "Abi bi kenara geçsene, kadraja giriyosun. ...Ja, danke.",
+     "m": "Abi pardon, bir saniye kenara geçer misin? Fotoğraf çekiyorum da.",
      "ses": "s_dilara_1_01",
-     "duygu": "young woman raised in Cologne, Turkish with a German accent, busy with her phone, not rude, casual",
-     "anim": "telefon"
+     "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Sen de mi ordan geldin kızım?",
+     "m": "Çek kızım, çek. Sen de mi Almanya'dan geldin?",
      "ses": "s_dilara_1_02",
-     "duygu": "curious, a little pleased",
      "anim": "konus1"
     },
     {
      "k": "dilara",
-     "m": "Köln. Belli oluyo mu ya? Herkes nerden anlıyo, ich schwöre.",
+     "m": "Evet, Köln'den. Nereden anladın ya?",
      "ses": "s_dilara_1_03",
-     "duygu": "young woman raised in Cologne, Turkish with a German accent, genuinely puzzled, half laughing",
+     "anim": "sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Belli oluyor kızım. Ben de oradanım. Kime geldin sen?",
+     "ses": "s_dilara_1_04",
+     "anim": "gul"
+    },
+    {
+     "k": "dilara",
+     "m": "Anneanneme. Gelir gelmez \"zayıflamışsın\" dedi.",
+     "ses": "s_dilara_1_05",
      "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Bana da dediler. Yüz dört kiloyum ben.",
+     "ses": "s_dilara_1_06",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -2088,24 +4258,27 @@
    "adimlar": [
     {
      "k": "dilara",
-     "m": "Kuaföre dedim, sadece uçlarını al. Kapıdan girdim, üç katını söyledi. Direkt.",
+     "m": "Abi burada kuaföre gittim, benden iki kat para aldılar ya!",
      "ses": "s_dilara_2_01",
-     "duygu": "young woman raised in Cologne, Turkish with a German accent, complaining like to a friend, fast",
-     "anim": "konus_heyecan"
+     "anim": "konus2"
     },
     {
      "k": "orhan",
-     "m": "Nerden anlamış?",
+     "m": "Almanya'dan geldiğini anlamışlardır. Ne dedin sen?",
      "ses": "s_dilara_2_02",
-     "duygu": "playing along, dry",
      "anim": "konus1"
     },
     {
      "k": "dilara",
-     "m": "Bilmiyom ki abi. Ağzımı açmadım daha. ...Kirpikten mi?",
+     "m": "Bir şey demedim. \"Randevum vardı\" dedim sadece.",
      "ses": "s_dilara_2_03",
-     "duygu": "young woman raised in Cologne, Turkish with a German accent, thinks about it, last bit quieter, suspicious",
      "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "Ha, oradan anlamışlar. Burada \"abla müsait misin\" diyeceksin.",
+     "ses": "s_dilara_2_04",
+     "anim": "gul"
     },
     {
      "son": true
@@ -2117,24 +4290,39 @@
    "adimlar": [
     {
      "k": "dilara",
-     "m": "Orda Türksün diyolar, burda Almancı. Ben bi tek uçakta normalim, echt.",
+     "m": "Abi sana da oluyor mu? Orada \"Türk\" diyorlar, burada \"Almancı\".",
      "ses": "s_dilara_3_01",
-     "duygu": "young woman raised in Cologne, Turkish with a German accent, says it as a joke but means it",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Ben arabayla geliyom. İki bin beş yüz kilometre normalim yani.",
+     "m": "Olmaz mı kızım? Senelerdir oluyor.",
      "ses": "s_dilara_3_02",
-     "duygu": "quiet dry joke, warm",
      "anim": "konus2"
     },
     {
      "k": "dilara",
-     "m": "Abi o çok uzun ya. ...Ama güzelmiş.",
+     "m": "İnsan nereli olduğunu şaşırıyor ya.",
      "ses": "s_dilara_3_03",
-     "duygu": "young woman raised in Cologne, Turkish with a German accent, laughs softly, then sincere",
+     "anim": "konus2"
+    },
+    {
+     "k": "orhan",
+     "m": "Boş ver. İki yerde de evin var, öyle düşün.",
+     "ses": "s_dilara_3_04",
+     "anim": "konus1"
+    },
+    {
+     "k": "dilara",
+     "m": "Doğru. Ama iki yerde de akraba var abi.",
+     "ses": "s_dilara_3_05",
      "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "İşte o biraz yoruyor.",
+     "ses": "s_dilara_3_06",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -2146,38 +4334,33 @@
    "adimlar": [
     {
      "k": "cenk",
-     "m": "Abi hoş geldin. Saatinde geldin bak. Ben on dakika önce geldim, alışayım diye.",
+     "m": "Orhan abi hoş geldin! Ben de Almanya'ya gidiyorum, duydun mu?",
      "ses": "s_cenk_1_01",
-     "duygu": "calm dry man, patient, quietly proud",
-     "anim": "konus1"
+     "anim": "selam"
     },
     {
      "k": "orhan",
-     "m": "Noldu senin iş? Gidiyodun hani.",
+     "m": "Hayırlı olsun Cenk! Geçen sene de gidiyordun ama.",
      "ses": "s_cenk_1_02",
-     "duygu": "friendly, not thinking",
+     "anim": "konus1"
+    },
+    {
+     "k": "cenk",
+     "m": "Vize randevusu bekliyorum abi. Dört sene oldu.",
+     "ses": "s_cenk_1_03",
      "anim": "konus2"
     },
     {
-     "k": "cenk",
-     "m": "Gidiyom abi. Dört senedir gidiyom.",
-     "ses": "s_cenk_1_03",
-     "duygu": "calm dry man, patient, completely matter-of-fact",
-     "anim": "omuz_silk"
-    },
-    {
      "k": "orhan",
-     "m": "E az kalmıştır.",
+     "m": "Sabret, az kalmıştır artık.",
      "ses": "s_cenk_1_04",
-     "duygu": "trying to cheer him up",
-     "anim": "konus1"
+     "anim": "omuz_vur"
     },
     {
      "k": "cenk",
-     "m": "Randevu açılmıyo. Gece üçte bakıyom, kapalı. Dörtte bakıyom... kapalı ama alıştım, bakıyom gene.",
+     "m": "Ben de anneme öyle diyorum abi.",
      "ses": "s_cenk_1_05",
-     "duygu": "calm dry man, patient, tired, half smiling at himself",
-     "anim": "telefon"
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -2189,30 +4372,41 @@
    "adimlar": [
     {
      "k": "cenk",
-     "m": "Abi bi şey sorcam, yanlış anlama. Bana bi davet yazısı yazar mısın? Bi imza yani.",
+     "m": "Abi senden bir şey isteyeceğim ama çekiniyorum.",
      "ses": "s_cenk_2_01",
-     "duygu": "calm dry man, patient, embarrassed to ask, prepared this sentence",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Söyle Cenk, ne çekinmesi?",
+     "ses": "s_cenk_2_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "cenk",
+     "m": "Bana bir davet mektubu yazar mısın? Senin yanına geleceğim diye.",
+     "ses": "s_cenk_2_03",
      "anim": "konus2"
     },
     {
      "secim": [
       {
-       "m": "Yazarım tabi.",
+       "m": "Yazarım tabii.",
        "git": "yaz",
-       "hava": 8,
-       "foya": 8,
+       "bayrak": "",
+       "hava": 6,
+       "foya": 4,
        "euro": 0,
-       "tl": 0,
-       "bayrak": "davet_sozu"
+       "tl": 0
       },
       {
-       "m": "Oralar kötü be Cenk.",
+       "m": "Oralar kötü Cenk, gelme.",
        "git": "kotu",
+       "bayrak": "",
        "hava": 0,
-       "foya": 3,
+       "foya": 2,
        "euro": 0,
-       "tl": 0,
-       "bayrak": ""
+       "tl": 0
       }
      ]
     },
@@ -2221,17 +4415,21 @@
     },
     {
      "k": "orhan",
-     "m": "Yazarım tabi, ne olacak. Bi döneyim hele.",
-     "ses": "s_cenk_2_02",
-     "duygu": "too quick, avoiding his eyes",
-     "anim": "hava_at"
+     "m": "Yazarım tabii, lafı mı olur? Hele bir döneyim.",
+     "ses": "s_cenk_2_04",
+     "anim": "konus1"
     },
     {
      "k": "cenk",
-     "m": "Valla mı? Adresini söylemene gerek yok. Ezberledim ben.",
-     "ses": "s_cenk_2_03",
-     "duygu": "calm dry man, patient, moved, trying not to show it",
+     "m": "Çok sağ ol abi. Adresini biliyorum zaten, ezberledim.",
+     "ses": "s_cenk_2_05",
      "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Niye ezberledin ya?",
+     "ses": "s_cenk_2_06",
+     "anim": "sasir"
     },
     {
      "git": "bitis"
@@ -2241,23 +4439,20 @@
     },
     {
      "k": "orhan",
-     "m": "Oralar kötü be Cenk. Göründüğü gibi değil.",
-     "ses": "s_cenk_2_04",
-     "duygu": "wants to say more, does not",
+     "m": "Oralar kötü Cenk, gelme bak. Hava soğuk, herkes asık suratlı.",
+     "ses": "s_cenk_2_07",
      "anim": "konus2"
     },
     {
      "k": "cenk",
-     "m": "Abi kötüyse niye her sene geri gidiyosun?",
-     "ses": "s_cenk_2_05",
-     "duygu": "calm dry man, patient, really asking, not accusing",
+     "m": "Abi o kadar kötüyse sen niye dönmüyorsun?",
+     "ses": "s_cenk_2_08",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "...Kurulu düzenim var.",
-     "ses": "s_cenk_2_06",
-     "duygu": "weak, after a long pause",
+     "m": "Ben alıştım artık Cenk. Bizden geçti.",
+     "ses": "s_cenk_2_09",
      "anim": "omuz_silk"
     },
     {
@@ -2273,31 +4468,33 @@
    "adimlar": [
     {
      "k": "cenk",
-     "m": "Çöpleri ayırıyom ben evde. Dört kova. Annem hepsini bi poşete dolduruyo sonra, olsun.",
+     "m": "Abi ben evde çöpleri ayırmaya başladım. Almanya'ya alışayım diye.",
      "ses": "s_cenk_3_01",
-     "duygu": "calm dry man, patient, serious about it",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Kâğıt mavi.",
+     "m": "Aferin. Kâğıt ayrı, plastik ayrı, değil mi?",
      "ses": "s_cenk_3_02",
-     "duygu": "testing him, amused",
+     "anim": "gul"
+    },
+    {
+     "k": "cenk",
+     "m": "Evet abi. Dört tane kova aldım.",
+     "ses": "s_cenk_3_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Annen ne diyor bu işe?",
+     "ses": "s_cenk_3_04",
      "anim": "konus2"
     },
     {
      "k": "cenk",
-     "m": "Biliyom. Pazar günü de cam atılmaz.",
-     "ses": "s_cenk_3_03",
-     "duygu": "calm dry man, patient, instantly, like an exam answer",
-     "anim": "konus1"
-    },
-    {
-     "k": "orhan",
-     "m": "Sen benden çok Alman olmuşsun be.",
-     "ses": "s_cenk_3_04",
-     "duygu": "laughing, then a bit sad",
-     "anim": "gul"
+     "m": "Hepsini tek poşete doldurup atıyor. Bir de bana kızıyor.",
+     "ses": "s_cenk_3_05",
+     "anim": "omuz_silk"
     },
     {
      "son": true
@@ -2309,38 +4506,33 @@
    "adimlar": [
     {
      "k": "cenk",
-     "m": "Abi duydum. ...Geçmiş olsun.",
+     "m": "Abi, araba kiralıkmış. Müjgan teyze söyledi.",
      "ses": "s_cenk_4_01",
-     "duygu": "calm dry man, patient, low voice, kind",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Kızdın mı bana?",
+     "m": "Öyle Cenk. Kızdın mı bana?",
      "ses": "s_cenk_4_02",
-     "duygu": "ashamed",
      "anim": "konus2"
     },
     {
      "k": "cenk",
-     "m": "Yok ya. Ben dört senedir gidiyom diyom, gidemiyom. Sen işteyim diyodun, iş yokmuş. Ödeşmişiz.",
+     "m": "Yok be abi. Ben de dört senedir \"haftaya gidiyorum\" diyorum.",
      "ses": "s_cenk_4_03",
-     "duygu": "calm dry man, patient, gentle, dry",
-     "anim": "omuz_silk"
+     "anim": "gul"
     },
     {
      "k": "orhan",
-     "m": "Dosyanı getir akşama. Almancasına bakarım ben.",
+     "m": "Benden davet mektubu istemiştin ya, yazacağım onu. Bak, söz.",
      "ses": "s_cenk_4_04",
-     "duygu": "wants to make it up to him",
-     "anim": "konus1"
+     "anim": "omuz_vur"
     },
     {
      "k": "cenk",
-     "m": "Abi Almancasına ben bakarım. Sen yanımda otur, yeter.",
+     "m": "Acele etme abi. Randevu daha çıkmadı zaten.",
      "ses": "s_cenk_4_05",
-     "duygu": "calm dry man, patient, smiling, warm",
-     "anim": "gul"
+     "anim": "konus1"
     },
     {
      "son": true
@@ -2352,30 +4544,190 @@
    "adimlar": [
     {
      "k": "cenk",
-     "m": "Randevu çıktı abi.",
+     "m": "Abi! Randevu çıktı, randevu!",
      "ses": "s_cenk_5_01",
-     "duygu": "calm dry man, patient, flat, as if it were nothing",
-     "anim": "telefon"
-    },
-    {
-     "k": "orhan",
-     "m": "Ne diyosun! Ne zaman?",
-     "ses": "s_cenk_5_02",
-     "duygu": "delighted, loud",
      "anim": "konus_heyecan"
     },
     {
+     "k": "orhan",
+     "m": "Ne diyorsun! Gözün aydın be Cenk! Ne zaman?",
+     "ses": "s_cenk_5_02",
+     "anim": "sevin"
+    },
+    {
      "k": "cenk",
-     "m": "Çarşamba. ...Öbür senenin çarşambası.",
+     "m": "Çarşamba günü abi.",
      "ses": "s_cenk_5_03",
-     "duygu": "calm dry man, patient, pause before the second part, deadpan",
      "anim": "konus1"
     },
     {
      "k": "orhan",
-     "m": "Olsun. Alışıksın sen.",
+     "m": "Bu çarşamba mı?",
      "ses": "s_cenk_5_04",
-     "duygu": "warm, both almost laughing",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "cenk",
+     "m": "Yok abi, seneye. Ama çarşamba.",
+     "ses": "s_cenk_5_05",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "orhan",
+     "m": "Olsun be oğlum, çıktı ya. Gerisi kolay.",
+     "ses": "s_cenk_5_06",
+     "anim": "omuz_vur"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "s_elif_1",
+   "adimlar": [
+    {
+     "k": "elif",
+     "m": "Orhan abi, Emre \"Almanya'da yaşayalım\" diyor. Orası gerçekten kötü mü?",
+     "ses": "s_elif_1_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Kötü kızım. Yani havası kötü, hep yağmur.",
+     "ses": "s_elif_1_02",
+     "anim": "konus2"
+    },
+    {
+     "k": "elif",
+     "m": "Başka?",
+     "ses": "s_elif_1_03",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Ekmeği de bizimki gibi değil.",
+     "ses": "s_elif_1_04",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "elif",
+     "m": "Abi bunlar o kadar kötü şeyler değil ki.",
+     "ses": "s_elif_1_05",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Sen Emre'ye \"çok kötüymüş\" de, olur mu?",
+     "ses": "s_elif_1_06",
+     "anim": "parmak_salla"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "s_elif_2",
+   "adimlar": [
+    {
+     "k": "elif",
+     "m": "Orhan abi, babam evde hep sizden bahsediyor.",
+     "ses": "s_elif_2_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Hadi ya? Ne diyor?",
+     "ses": "s_elif_2_02",
+     "anim": "konus_heyecan"
+    },
+    {
+     "k": "elif",
+     "m": "\"Orhan Bey gibi insan az bulunur\" diyor.",
+     "ses": "s_elif_2_03",
+     "anim": "gul"
+    },
+    {
+     "k": "orhan",
+     "m": "Estağfurullah kızım, mahcup oluyorum. ...Başka ne diyor?",
+     "ses": "s_elif_2_04",
+     "anim": "selam"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "s_rustem_1",
+   "adimlar": [
+    {
+     "k": "rustem",
+     "m": "Orhan, benim araba yolda kendi gidiyor. Direksiyonu tutmuyorsun bile.",
+     "ses": "s_rustem_1_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "İyiymiş, güle güle kullan. Benimki de gidiyor zaten.",
+     "ses": "s_rustem_1_02",
+     "anim": "konus1"
+    },
+    {
+     "k": "rustem",
+     "m": "Seninkinde de mi var? Göster bakayım.",
+     "ses": "s_rustem_1_03",
+     "anim": "sasir"
+    },
+    {
+     "k": "orhan",
+     "m": "Şimdi acelem var Rüstem. Sonra gösteririm.",
+     "ses": "s_rustem_1_04",
+     "anim": "omuz_silk"
+    },
+    {
+     "k": "rustem",
+     "m": "Tamam, ben buradayım. Beklerim.",
+     "ses": "s_rustem_1_05",
+     "anim": "gul"
+    },
+    {
+     "son": true
+    }
+   ]
+  },
+  {
+   "id": "s_rustem_2",
+   "adimlar": [
+    {
+     "k": "rustem",
+     "m": "Sana kaç gün izin verdiler Orhan?",
+     "ses": "s_rustem_2_01",
+     "anim": "konus1"
+    },
+    {
+     "k": "orhan",
+     "m": "Üç hafta. Sana?",
+     "ses": "s_rustem_2_02",
+     "anim": "hava_at"
+    },
+    {
+     "k": "rustem",
+     "m": "Bana dört hafta. Hollanda rahat bu konuda.",
+     "ses": "s_rustem_2_03",
+     "anim": "hava_at"
+    },
+    {
+     "k": "orhan",
+     "m": "Benim yol iznim de var. Onu da sayarsan dört hafta eder.",
+     "ses": "s_rustem_2_04",
+     "anim": "konus2"
+    },
+    {
+     "k": "rustem",
+     "m": "Yolu sayarsan bende de beş hafta Orhan.",
+     "ses": "s_rustem_2_05",
      "anim": "gul"
     },
     {
@@ -2389,417 +4741,470 @@
    "id": "laf_sokak_01",
    "k": "emre",
    "grup": "sokak",
-   "m": "Dayım o benim. Araba da şey... bizim sayılır.",
-   "ses": "laf_sokak_01",
-   "duygu": "showing off to friends, loud whisper"
+   "m": "Dayı, nereye böyle? Bir şey lazım olursa ara beni.",
+   "ses": "laf_sokak_01"
   },
   {
    "id": "laf_sokak_02",
    "k": "emre",
    "grup": "sokak",
-   "m": "Dayı, orda pazar günü süpürge açmak harbiden yasak mı?",
-   "ses": "laf_sokak_02",
-   "duygu": "curious, calling across the street"
+   "m": "Dayı, annem yemeğe bekliyor seni, unutma.",
+   "ses": "laf_sokak_02"
   },
   {
    "id": "laf_sokak_03",
    "k": "emre",
    "grup": "sokak",
-   "m": "Dayı anahtar bende dursun mu? Kaybetme diye yani.",
-   "ses": "laf_sokak_03",
-   "duygu": "casual, hopeful"
+   "m": "Dayım bu benim! Almanya'dan geldi.",
+   "ses": "laf_sokak_03"
   },
   {
    "id": "laf_sokak_04",
    "k": "nevzat",
    "grup": "sokak",
-   "m": "Terliğe bak. Çorapla. Demek moda o.",
-   "ses": "laf_sokak_04",
-   "duygu": "muttering, impressed against his will"
+   "m": "Orhan! Nereye koşuyorsun? Gel, bir çay iç.",
+   "ses": "laf_sokak_04"
   },
   {
    "id": "laf_sokak_05",
    "k": "nevzat",
    "grup": "sokak",
-   "m": "O araba var ya... bizim apartman eder. Zemin kat hariç.",
-   "ses": "laf_sokak_05",
-   "duygu": "confident, to nobody in particular"
+   "m": "Maşallah Orhan, iyi gördüm seni.",
+   "ses": "laf_sokak_05"
   },
   {
    "id": "laf_sokak_06",
    "k": "mujgan",
    "grup": "sokak",
-   "m": "Orhan, gece ışığın yanıyodu yine. Uyuyodum ben ama.",
-   "ses": "laf_sokak_06",
-   "duygu": "calling from the balcony, sweetly nosy"
+   "m": "Orhan, dün gece ışığın geç söndü. Hasta mısın?",
+   "ses": "laf_sokak_06"
   },
   {
    "id": "laf_sokak_07",
    "k": "mujgan",
    "grup": "sokak",
-   "m": "Üç gündür aynı gömlek... Yok yok, yakışıyo.",
-   "ses": "laf_sokak_07",
-   "duygu": "proud of her surveillance"
+   "m": "Orhan! Nereye gidiyorsun oğlum? Merakımdan sormuyorum ha.",
+   "ses": "laf_sokak_07"
   },
   {
    "id": "laf_sokak_08",
-   "k": "mujgan",
+   "k": "kadir",
    "grup": "sokak",
-   "m": "Bagaj boşalmadı daha. Bi şey var orda, bize demiyo.",
-   "ses": "laf_sokak_08",
-   "duygu": "speculating to a neighbour, half whisper"
+   "m": "Orhan Bey, hoş geldiniz! Soğuk su vereyim mi?",
+   "ses": "laf_sokak_08"
   },
   {
    "id": "laf_sokak_09",
    "k": "kadir",
    "grup": "sokak",
-   "m": "Orhan abi! Bozuk lazımsa bende var. Bütünü sende.",
-   "ses": "laf_sokak_09",
-   "duygu": "calling from his shop door, friendly"
+   "m": "Kolay gelsin Orhan Bey! Bir emriniz var mı?",
+   "ses": "laf_sokak_09"
   },
   {
    "id": "laf_sokak_10",
-   "k": "kadir",
+   "k": "bulent",
    "grup": "sokak",
-   "m": "Abi soğuk su vereyim mi? Bu seferki bedava.",
-   "ses": "laf_sokak_10",
-   "duygu": "warm, a bit too warm"
+   "m": "Orhan abi, arabayı satarsan önce bana haber ver!",
+   "ses": "laf_sokak_10"
   },
   {
    "id": "laf_sokak_11",
    "k": "bulent",
    "grup": "sokak",
-   "m": "Abi satcaksan bana sor. Almam da, merak ediyorum.",
-   "ses": "laf_sokak_11",
-   "duygu": "from the taxi window, amused"
+   "m": "Orhan abi, bırakayım mı bir yere?",
+   "ses": "laf_sokak_11"
   },
   {
    "id": "laf_sokak_12",
-   "k": "bulent",
+   "k": "dilara",
    "grup": "sokak",
-   "m": "Abi yaya geçidinde durdun. Korktuk hepimiz.",
-   "ses": "laf_sokak_12",
-   "duygu": "shouting over traffic, good-natured"
-  },
-  {
-   "id": "laf_kahve_01",
-   "k": "nevzat",
-   "grup": "kahve",
-   "m": "Almanya'nın suyu sert. Çay tutmaz. Kahveye dönmüşler mecbur.",
-   "ses": "laf_kahve_01",
-   "duygu": "laying down a card, sure of himself"
-  },
-  {
-   "id": "laf_kahve_02",
-   "k": "nevzat",
-   "grup": "kahve",
-   "m": "Orhan'a okey öğretmeyin. Kuralını yazar bize sonra.",
-   "ses": "laf_kahve_02",
-   "duygu": "pretending to whisper"
-  },
-  {
-   "id": "laf_kahve_03",
-   "k": "nevzat",
-   "grup": "kahve",
-   "m": "Ben gitseydim müdürdüm şimdi. ...Çay nerde kaldı?",
-   "ses": "laf_kahve_03",
-   "duygu": "wistful for one second, then normal"
-  },
-  {
-   "id": "laf_kahve_04",
-   "k": "rifat",
-   "grup": "kahve",
-   "m": "Televizyonu açtım, seyretmiyosunuz. Kapatıyorum, bağırıyosunuz.",
-   "ses": "laf_kahve_04",
-   "duygu": "dry, to the whole room"
-  },
-  {
-   "id": "laf_kahve_05",
-   "k": "rifat",
-   "grup": "kahve",
-   "m": "Bi masa, dört kişi, bir çay. Sırayla içiyolar.",
-   "ses": "laf_kahve_05",
-   "duygu": "flat, counting glasses"
-  },
-  {
-   "id": "laf_kahve_06",
-   "k": "nevzat",
-   "grup": "kahve",
-   "m": "Kadir dükkânı çırağa bırakmış. ...Çırak oğlu, o da burda.",
-   "ses": "laf_kahve_06",
-   "duygu": "dry, amused"
-  },
-  {
-   "id": "laf_kahve_07",
-   "k": "rifat",
-   "grup": "kahve",
-   "m": "Bülent'e müşteri yol tarif etmiş. İndirmiş adamı.",
-   "ses": "laf_kahve_07",
-   "duygu": "flat, wiping a glass"
-  },
-  {
-   "id": "laf_kahve_08",
-   "k": "nevzat",
-   "grup": "kahve",
-   "m": "Sercan damadı tıraş etmiş. Bi şey duymuş da... diyemezmiş. Sorun diyo ama.",
-   "ses": "laf_kahve_08",
-   "duygu": "gossiping, delighted"
-  },
-  {
-   "id": "laf_kornali_01",
-   "k": "emre",
-   "grup": "kornali",
-   "m": "Bi daha bas dayı! Öbür sokak duymadı!",
-   "ses": "laf_kornali_01",
-   "duygu": "yelling happily"
-  },
-  {
-   "id": "laf_kornali_02",
-   "k": "mujgan",
-   "grup": "kornali",
-   "m": "Kim geldi? Kim geldi? Dur tülü çekeyim!",
-   "ses": "laf_kornali_02",
-   "duygu": "leaning over the balcony, thrilled"
-  },
-  {
-   "id": "laf_kornali_03",
-   "k": "nevzat",
-   "grup": "kornali",
-   "m": "Yavaş be Orhan, çay döküldü! Geldin, tamam. Anladık.",
-   "ses": "laf_kornali_03",
-   "duygu": "spilling tea, annoyed"
-  },
-  {
-   "id": "laf_kornali_04",
-   "k": "bulent",
-   "grup": "kornali",
-   "m": "Alman kornası bu. Bak, özür diler gibi çalıyo.",
-   "ses": "laf_kornali_04",
-   "duygu": "taxi driver, professional judgement"
-  },
-  {
-   "id": "laf_kornali_05",
-   "k": "sercan",
-   "grup": "kornali",
-   "m": "Abi elimde ustura var, basma şuna!",
-   "ses": "laf_kornali_05",
-   "duygu": "startled, razor in hand"
-  },
-  {
-   "id": "laf_foya_01",
-   "k": "nevzat",
-   "grup": "foya",
-   "m": "Orhan, düzen nasıl? Kurulu mu hâlâ?",
-   "ses": "laf_foya_01",
-   "duygu": "teasing, fake innocence"
-  },
-  {
-   "id": "laf_foya_02",
-   "k": "mujgan",
-   "grup": "foya",
-   "m": "Ben kimseye demedim Orhan. Sadece karşı apartmana dedim.",
-   "ses": "laf_foya_02",
-   "duygu": "fake sympathy, dying for details"
-  },
-  {
-   "id": "laf_foya_03",
-   "k": "kadir",
-   "grup": "foya",
-   "m": "Abi domates seksen sana da artık. Geçmiş olsun.",
-   "ses": "laf_foya_03",
-   "duygu": "awkward, trying to be nice"
-  },
-  {
-   "id": "laf_foya_04",
-   "k": "bulent",
-   "grup": "foya",
-   "m": "Abi turistlere okulu anlatıyomuşsun. Bi gün bizi de gezdir.",
-   "ses": "laf_foya_04",
-   "duygu": "grinning, no malice"
-  },
-  {
-   "id": "laf_foya_05",
-   "k": "sercan",
-   "grup": "foya",
-   "m": "Üzülme abi. Bizim de her şeyimiz taksit, dükkânın aynası bile.",
-   "ses": "laf_foya_05",
-   "duygu": "supportive in the worst way"
-  },
-  {
-   "id": "laf_foya_06",
-   "k": "tayfun",
-   "grup": "foya",
-   "m": "Abi bütçe değiştiyse, kiralık da var. Sandalyesi içinde.",
-   "ses": "laf_foya_06",
-   "duygu": "recalculating, still selling"
-  },
-  {
-   "id": "laf_esnaf_01",
-   "k": "kadir",
-   "grup": "esnaf",
-   "m": "Abi şu peynirin tadına bak. ...Baktın. Ne kadar keseyim?",
-   "ses": "laf_esnaf_01",
-   "duygu": "inviting, practised"
-  },
-  {
-   "id": "laf_esnaf_02",
-   "k": "sercan",
-   "grup": "esnaf",
-   "m": "Abi gel bi ense alalım. Muhabbet olur en azından.",
-   "ses": "laf_esnaf_02",
-   "duygu": "calling out from the door, bored"
-  },
-  {
-   "id": "laf_esnaf_03",
-   "k": "tayfun",
-   "grup": "esnaf",
-   "m": "Abi satılık demiyorum. Bi gör diyorum. Sonra satılık diyorum.",
-   "ses": "laf_esnaf_03",
-   "duygu": "walking alongside, persistent"
-  },
-  {
-   "id": "laf_esnaf_04",
-   "k": "rifat",
-   "grup": "esnaf",
-   "m": "Geç otur Orhan. İçmesen de otur.",
-   "ses": "laf_esnaf_04",
-   "duygu": "short, sincere"
-  },
-  {
-   "id": "laf_orhan_ic_01",
-   "k": "orhan",
-   "grup": "orhan_ic",
-   "m": "Hay Allah... bu yokuş eskiden bu kadar dik miydi ya?",
-   "ses": "laf_orhan_ic_01",
-   "duygu": "out of breath, climbing, muttering to himself"
-  },
-  {
-   "id": "laf_orhan_ic_02",
-   "k": "orhan",
-   "grup": "orhan_ic",
-   "m": "Elliye bölsen... Yok bölme Orhan, bölme. Üzülüyosun.",
-   "ses": "laf_orhan_ic_02",
-   "duygu": "doing sums under his breath, giving up"
-  },
-  {
-   "id": "laf_orhan_ic_03",
-   "k": "orhan",
-   "grup": "orhan_ic",
-   "m": "Hâlâ beşte dikiliyosun ayağa. Vardiya yok oğlum, yatsana. ...Yatamıyosun ki.",
-   "ses": "laf_orhan_ic_03",
-   "duygu": "talking to himself, tired, half amused"
-  },
-  {
-   "id": "laf_orhan_ic_04",
-   "k": "orhan",
-   "grup": "orhan_ic",
-   "m": "Burda bi çeşme vardı. Ya da ben küçüktüm, başka yerdi.",
-   "ses": "laf_orhan_ic_04",
-   "duygu": "looking at an old corner, soft"
-  },
-  {
-   "id": "laf_orhan_ic_05",
-   "k": "orhan",
-   "grup": "orhan_ic",
-   "m": "Gel pisi. ...Sen de mi bi şey istiyosun benden?",
-   "ses": "laf_orhan_ic_05",
-   "duygu": "to a street cat, tender"
-  },
-  {
-   "id": "laf_orhan_ic_06",
-   "k": "orhan",
-   "grup": "orhan_ic",
-   "m": "Halam bi tabak daha derse... kapıdan dönerim. Vallahi dönerim.",
-   "ses": "laf_orhan_ic_06",
-   "duygu": "sighing, belly full"
-  },
-  {
-   "id": "laf_orhan_araba_01",
-   "k": "orhan",
-   "grup": "orhan_araba",
-   "m": "Sinyal ver be kardeşim! Süs mü o orda?",
-   "ses": "laf_orhan_araba_01",
-   "duygu": "driving, scolding other drivers, tense"
-  },
-  {
-   "id": "laf_orhan_araba_02",
-   "k": "orhan",
-   "grup": "orhan_araba",
-   "m": "Aman çizilmeyelim kızım. Çizersek ikimizi de alırlar.",
-   "ses": "laf_orhan_araba_02",
-   "duygu": "talking to his car, gentle"
-  },
-  {
-   "id": "laf_orhan_araba_03",
-   "k": "orhan",
-   "grup": "orhan_araba",
-   "m": "Stau değil bu. Bunlar burda oturuyo herhalde.",
-   "ses": "laf_orhan_araba_03",
-   "duygu": "stuck in traffic, amazed"
-  },
-  {
-   "id": "laf_orhan_araba_04",
-   "k": "orhan",
-   "grup": "orhan_araba",
-   "m": "Orda buraya koysan var ya, çekerler hemen. ...Sığdık, sığdık.",
-   "ses": "laf_orhan_araba_04",
-   "duygu": "searching for parking, muttering, then proud"
+   "m": "Ay bu yokuşlar beni bitirdi ya!",
+   "ses": "laf_sokak_12"
   },
   {
    "id": "laf_sokak_13",
-   "k": "dilara",
+   "k": "cenk",
    "grup": "sokak",
-   "m": "Digga bu yokuş ne ya? Topukluyla gelseydim ölmüştüm.",
-   "ses": "laf_sokak_13",
-   "duygu": "young woman raised in Cologne, Turkish with a German accent, out of breath, to herself"
-  },
-  {
-   "id": "laf_kornali_06",
-   "k": "dilara",
-   "grup": "kornali",
-   "m": "Abi o araba kimin? Leasing mi?",
-   "ses": "laf_kornali_06",
-   "duygu": "young woman raised in Cologne, Turkish with a German accent, calls out, cheeky"
-  },
-  {
-   "id": "laf_foya_07",
-   "k": "dilara",
-   "grup": "foya",
-   "m": "Abi boş ver ya. Orda da herkes leasing, kimse demiyo.",
-   "ses": "laf_foya_07",
-   "duygu": "young woman raised in Cologne, Turkish with a German accent, kind, casual, consoling"
+   "m": "Orhan abi, Almanya'da hava nasıl şimdi?",
+   "ses": "laf_sokak_13"
   },
   {
    "id": "laf_sokak_14",
    "k": "cenk",
    "grup": "sokak",
-   "m": "Telefonun saati Berlin abi. Burda bi saat geriden yaşıyom.",
-   "ses": "laf_sokak_14",
-   "duygu": "calm dry man, patient, small smile"
+   "m": "Abi, dönmeden önce bana bir uğra, tamam mı?",
+   "ses": "laf_sokak_14"
   },
   {
    "id": "laf_sokak_15",
-   "k": "cenk",
+   "k": "sercan",
    "grup": "sokak",
-   "m": "Bavul kapının önünde duruyo. Annem üstüne menekşe koymuş.",
-   "ses": "laf_sokak_15",
-   "duygu": "calm dry man, patient, deadpan"
+   "m": "Orhan abi, ensen uzamış! Gel, bir düzeltelim.",
+   "ses": "laf_sokak_15"
+  },
+  {
+   "id": "laf_kahve_01",
+   "k": "nevzat",
+   "grup": "kahve",
+   "m": "Rıfat, bana bir çay daha getir. Açık olsun.",
+   "ses": "laf_kahve_01"
+  },
+  {
+   "id": "laf_kahve_02",
+   "k": "nevzat",
+   "grup": "kahve",
+   "m": "Ben de gidecektim zamanında Almanya'ya. Kısmet olmadı.",
+   "ses": "laf_kahve_02"
+  },
+  {
+   "id": "laf_kahve_03",
+   "k": "nevzat",
+   "grup": "kahve",
+   "m": "Bu dizler yağmuru iki gün önceden haber veriyor.",
+   "ses": "laf_kahve_03"
+  },
+  {
+   "id": "laf_kahve_04",
+   "k": "rifat",
+   "grup": "kahve",
+   "m": "Çay taze, yeni demledim. İsteyen var mı?",
+   "ses": "laf_kahve_04"
+  },
+  {
+   "id": "laf_kahve_05",
+   "k": "rifat",
+   "grup": "kahve",
+   "m": "Boşları uzatın arkadaşlar, elim yetişmiyor.",
+   "ses": "laf_kahve_05"
+  },
+  {
+   "id": "laf_kahve_06",
+   "k": "rifat",
+   "grup": "kahve",
+   "m": "Nevzat amca, beşinci çay bu. Tansiyonun çıkacak.",
+   "ses": "laf_kahve_06"
+  },
+  {
+   "id": "laf_kornali_01",
+   "k": "emre",
+   "grup": "kornali",
+   "m": "Bir daha bas dayı! Öbür sokak duymadı!",
+   "ses": "laf_kornali_01"
+  },
+  {
+   "id": "laf_kornali_02",
+   "k": "mujgan",
+   "grup": "kornali",
+   "m": "Orhan geldi! Koşun, Orhan geldi!",
+   "ses": "laf_kornali_02"
+  },
+  {
+   "id": "laf_kornali_03",
+   "k": "nevzat",
+   "grup": "kornali",
+   "m": "Tamam Orhan, duyduk! Çayı üstüme döktüm!",
+   "ses": "laf_kornali_03"
+  },
+  {
+   "id": "laf_kornali_04",
+   "k": "bulent",
+   "grup": "kornali",
+   "m": "Orhan abi, korna da kornaymış ha!",
+   "ses": "laf_kornali_04"
+  },
+  {
+   "id": "laf_kornali_05",
+   "k": "sercan",
+   "grup": "kornali",
+   "m": "Abi basma, elimde ustura var!",
+   "ses": "laf_kornali_05"
+  },
+  {
+   "id": "laf_kornali_06",
+   "k": "dilara",
+   "grup": "kornali",
+   "m": "Ay ödüm koptu! Kim basıyor ya?",
+   "ses": "laf_kornali_06"
   },
   {
    "id": "laf_kornali_07",
    "k": "cenk",
    "grup": "kornali",
-   "m": "Abi orda olsan basmazdın ona.",
-   "ses": "laf_kornali_07",
-   "duygu": "calm dry man, patient, calls out, dry"
+   "m": "Orhan abi! Hoş geldin abi!",
+   "ses": "laf_kornali_07"
+  },
+  {
+   "id": "laf_foya_01",
+   "k": "nevzat",
+   "grup": "foya",
+   "m": "Orhan, gizli gizli çalışıyormuşsun diyorlar. Doğru mu oğlum?",
+   "ses": "laf_foya_01"
+  },
+  {
+   "id": "laf_foya_02",
+   "k": "mujgan",
+   "grup": "foya",
+   "m": "Ben kimseye söylemedim Orhan. Bir tek karşı apartmana söyledim.",
+   "ses": "laf_foya_02"
+  },
+  {
+   "id": "laf_foya_03",
+   "k": "kadir",
+   "grup": "foya",
+   "m": "Orhan Bey, sizi çalışırken görmüşler. Benzettiler herhalde.",
+   "ses": "laf_foya_03"
+  },
+  {
+   "id": "laf_foya_04",
+   "k": "bulent",
+   "grup": "foya",
+   "m": "Abi sıkıntın varsa söyleseydin ya. Ayıp ettin.",
+   "ses": "laf_foya_04"
+  },
+  {
+   "id": "laf_foya_05",
+   "k": "sercan",
+   "grup": "foya",
+   "m": "Boş ver abi. Çalışmak ayıp değil ki.",
+   "ses": "laf_foya_05"
+  },
+  {
+   "id": "laf_foya_06",
+   "k": "tayfun",
+   "grup": "foya",
+   "m": "Abi iş arıyorsan bana niye söylemiyorsun?",
+   "ses": "laf_foya_06"
+  },
+  {
+   "id": "laf_foya_07",
+   "k": "dilara",
+   "grup": "foya",
+   "m": "Takma kafana abi. Köln'de herkes ek iş yapıyor.",
+   "ses": "laf_foya_07"
   },
   {
    "id": "laf_foya_08",
    "k": "cenk",
    "grup": "foya",
-   "m": "Abi bana gene anlat sen. Doğrusunu ama.",
-   "ses": "laf_foya_08",
-   "duygu": "calm dry man, patient, kind"
+   "m": "Üzülme abi. Sen yine bizim Orhan abimizsin.",
+   "ses": "laf_foya_08"
+  },
+  {
+   "id": "laf_esnaf_01",
+   "k": "kadir",
+   "grup": "esnaf",
+   "m": "Peynir taze geldi Orhan Bey, bir tadına bakın.",
+   "ses": "laf_esnaf_01"
+  },
+  {
+   "id": "laf_esnaf_02",
+   "k": "sercan",
+   "grup": "esnaf",
+   "m": "Tıraş olmasan da otur abi, laflarız.",
+   "ses": "laf_esnaf_02"
+  },
+  {
+   "id": "laf_esnaf_03",
+   "k": "tayfun",
+   "grup": "esnaf",
+   "m": "Otur abi, bir çay söyleyeyim. Acelen ne?",
+   "ses": "laf_esnaf_03"
+  },
+  {
+   "id": "laf_esnaf_04",
+   "k": "rifat",
+   "grup": "esnaf",
+   "m": "Geç otur Orhan, çayını getiriyorum.",
+   "ses": "laf_esnaf_04"
+  },
+  {
+   "id": "laf_orhan_ic_01",
+   "k": "orhan",
+   "grup": "orhan_ic",
+   "m": "Oh be, memleket havası! İnsanın içi açılıyor.",
+   "ses": "laf_orhan_ic_01"
+  },
+  {
+   "id": "laf_orhan_ic_02",
+   "k": "orhan",
+   "grup": "orhan_ic",
+   "m": "Nereye gidiyordum ben ya? Dur, aklıma gelecek.",
+   "ses": "laf_orhan_ic_02"
+  },
+  {
+   "id": "laf_orhan_ic_03",
+   "k": "orhan",
+   "grup": "orhan_ic",
+   "m": "Arabayı kilitledim mi ben? Kilitledim, kilitledim.",
+   "ses": "laf_orhan_ic_03"
+  },
+  {
+   "id": "laf_orhan_ic_04",
+   "k": "orhan",
+   "grup": "orhan_ic",
+   "m": "Hanımı aramayı unutmayayım. Sonra kızıyor.",
+   "ses": "laf_orhan_ic_04"
+  },
+  {
+   "id": "laf_orhan_ic_05",
+   "k": "orhan",
+   "grup": "orhan_ic",
+   "m": "Halam bir tabak daha derse bu sefer hayır diyeceğim.",
+   "ses": "laf_orhan_ic_05"
+  },
+  {
+   "id": "laf_orhan_ic_06",
+   "k": "orhan",
+   "grup": "orhan_ic",
+   "m": "Euroya çevirince her şey ucuz geliyor. Çevirmeyeyim en iyisi.",
+   "ses": "laf_orhan_ic_06"
+  },
+  {
+   "id": "laf_orhan_ic_07",
+   "k": "orhan",
+   "grup": "orhan_ic",
+   "m": "Ne güzel memleket be! Kıymetini bilmek lazım.",
+   "ses": "laf_orhan_ic_07"
+  },
+  {
+   "id": "laf_orhan_araba_01",
+   "k": "orhan",
+   "grup": "orhan_araba",
+   "m": "Şu asfalta bak, kaymak gibi. Almanya'da yok böyle yol!",
+   "ses": "laf_orhan_araba_01"
+  },
+  {
+   "id": "laf_orhan_araba_02",
+   "k": "orhan",
+   "grup": "orhan_araba",
+   "m": "Bakıyorlar mı? Bakıyorlar. Güzel.",
+   "ses": "laf_orhan_araba_02"
+  },
+  {
+   "id": "laf_orhan_araba_03",
+   "k": "orhan",
+   "grup": "orhan_araba",
+   "m": "Yavaş yavaş gidelim. Acelemiz yok, izindeyiz.",
+   "ses": "laf_orhan_araba_03"
+  },
+  {
+   "id": "laf_orhan_araba_04",
+   "k": "orhan",
+   "grup": "orhan_araba",
+   "m": "Yağ gibi gidiyor maşallah. Ne araba be!",
+   "ses": "laf_orhan_araba_04"
+  },
+  {
+   "id": "laf_orhan_araba_05",
+   "k": "orhan",
+   "grup": "orhan_araba",
+   "m": "Dikkatli git Orhan. Aman bir yeri çizilmesin.",
+   "ses": "laf_orhan_araba_05"
+  },
+  {
+   "id": "laf_orhan_carp_01",
+   "k": "orhan",
+   "grup": "orhan_carp",
+   "m": "Eyvah, tampon!",
+   "ses": "laf_orhan_carp_01"
+  },
+  {
+   "id": "laf_orhan_carp_02",
+   "k": "orhan",
+   "grup": "orhan_carp",
+   "m": "Of ya, görmedim! Gitti bizim depozito!",
+   "ses": "laf_orhan_carp_02"
+  },
+  {
+   "id": "laf_orhan_carp_03",
+   "k": "orhan",
+   "grup": "orhan_carp",
+   "m": "Hay Allah! Bir şey olmamıştır inşallah.",
+   "ses": "laf_orhan_carp_03"
+  },
+  {
+   "id": "laf_orhan_carp_04",
+   "k": "orhan",
+   "grup": "orhan_carp",
+   "m": "Ah be Orhan, önüne baksana!",
+   "ses": "laf_orhan_carp_04"
+  },
+  {
+   "id": "laf_orhan_carp_05",
+   "k": "orhan",
+   "grup": "orhan_carp",
+   "m": "Çizildi mi? Yok yok, silince çıkar o.",
+   "ses": "laf_orhan_carp_05"
+  },
+  {
+   "id": "laf_orhan_carp_06",
+   "k": "orhan",
+   "grup": "orhan_carp",
+   "m": "Tüh! Kimse görmedi inşallah.",
+   "ses": "laf_orhan_carp_06"
+  },
+  {
+   "id": "laf_orhan_carp_araba_01",
+   "k": "orhan",
+   "grup": "orhan_carp_araba",
+   "m": "Kusura bakma kardeşim, fark etmedim!",
+   "ses": "laf_orhan_carp_araba_01"
+  },
+  {
+   "id": "laf_orhan_carp_araba_02",
+   "k": "orhan",
+   "grup": "orhan_carp_araba",
+   "m": "Pardon, pardon! Hata bende.",
+   "ses": "laf_orhan_carp_araba_02"
+  },
+  {
+   "id": "laf_orhan_carp_araba_03",
+   "k": "orhan",
+   "grup": "orhan_carp_araba",
+   "m": "Eyvah, elin arabasına vurdum!",
+   "ses": "laf_orhan_carp_araba_03"
+  },
+  {
+   "id": "laf_orhan_carp_araba_04",
+   "k": "orhan",
+   "grup": "orhan_carp_araba",
+   "m": "Çok özür dilerim, frene geç bastım!",
+   "ses": "laf_orhan_carp_araba_04"
+  },
+  {
+   "id": "laf_orhan_carp_araba_05",
+   "k": "orhan",
+   "grup": "orhan_carp_araba",
+   "m": "Geçmiş olsun! Sizde bir şey var mı?",
+   "ses": "laf_orhan_carp_araba_05"
+  },
+  {
+   "id": "laf_orhan_carp_insan_01",
+   "k": "orhan",
+   "grup": "orhan_carp_insan",
+   "m": "Çok özür dilerim, görmedim valla!",
+   "ses": "laf_orhan_carp_insan_01"
+  },
+  {
+   "id": "laf_orhan_carp_insan_02",
+   "k": "orhan",
+   "grup": "orhan_carp_insan",
+   "m": "Eyvah! İyi misin, bir şeyin var mı?",
+   "ses": "laf_orhan_carp_insan_02"
+  },
+  {
+   "id": "laf_orhan_carp_insan_03",
+   "k": "orhan",
+   "grup": "orhan_carp_insan",
+   "m": "Kusura bakma kardeşim! Bir yerin acıdı mı?",
+   "ses": "laf_orhan_carp_insan_03"
+  },
+  {
+   "id": "laf_orhan_carp_insan_04",
+   "k": "orhan",
+   "grup": "orhan_carp_insan",
+   "m": "Pardon, pardon! Benim hatam, affedersin.",
+   "ses": "laf_orhan_carp_insan_04"
   }
  ]
 }

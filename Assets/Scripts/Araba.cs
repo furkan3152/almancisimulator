@@ -27,7 +27,9 @@ public class Araba : MonoBehaviour
 
     /// <summary>Ara sahnede arabayı düz ileri götürür.</summary>
     public void SahneSur(Vector3 yon, float hiz) { rb.isKinematic = true; var p = Oyun.Zemin(transform.position + yon * hiz * Time.deltaTime); transform.position = p; egim += hiz * Time.deltaTime / .32f * Mathf.Rad2Deg; sahneT = Time.time; }
-    float sahneT = -9;
+    float sahneT = -9, carpT = -9, keyifT = 40; string carpan = "orhan_carp";
+    /// <summary>Neye çarptığımızı tutar: Orhan duvara başka, arabaya başka, insana başka söylenir.</summary>
+    void OnCollisionEnter(Collision c) { if (c.collider.gameObject.layer == 8) return; carpT = Time.time; int k = c.collider.gameObject.layer; carpan = k == 11 ? "orhan_carp_araba" : k == 10 ? "orhan_carp_insan" : "orhan_carp"; }
     void FixedUpdate()
     {
         if (Time.time - sahneT < .3f) return; float dt = Time.fixedDeltaTime; bool sur = Iceride && Oyun.I.Durumu == OyunDurumu.Oynuyor; float gaz = 0, dir = 0;
@@ -35,7 +37,7 @@ public class Araba : MonoBehaviour
         if (!Iceride && Mathf.Abs(Hiz) < .05f) { if (!rb.isKinematic) { rb.linearVelocity = Vector3.zero; rb.isKinematic = true; } motor.volume = Mathf.MoveTowards(motor.volume, 0, dt); if (motor.isPlaying && motor.volume <= 0) motor.Stop(); return; }
         rb.isKinematic = false; if (!motor.isPlaying) motor.Play();
         // Çarpma: istenen hızla gerçekleşen hız arasındaki fark
-        float gercek = Vector3.Dot(rb.linearVelocity, transform.forward); if (Mathf.Abs(gercek) < Mathf.Abs(Hiz) - 2.5f) { if (Mathf.Abs(Hiz) > 6) { Oyun.I.Kam.Sars(.7f); SesYonetici.I.Efekt("kapi_araba", 1, .6f); Oyun.Titret(); SesYonetici.I.LafAt("orhan_araba", Oyun.I.Oyuncu.K, null, 12); } Hiz = gercek * .5f; }
+        float gercek = Vector3.Dot(rb.linearVelocity, transform.forward); if (Mathf.Abs(gercek) < Mathf.Abs(Hiz) - 2.5f) { if (Mathf.Abs(Hiz) > 6) { Oyun.I.Kam.Sars(.7f); SesYonetici.I.Efekt("kapi_araba", 1, .6f); Oyun.Titret(); SesYonetici.I.LafAt(Time.time - carpT < .4f ? carpan : "orhan_carp", Oyun.I.Oyuncu.K, null, 7); } Hiz = gercek * .5f; }
         if (gaz > 0) Hiz += (Hiz < 0 ? 14 : 6.2f * (1 - Hiz / 17f)) * dt; else if (gaz < 0) { if (Hiz > 6 && !frenSes.isPlaying) { frenSes.volume = .35f * SesYonetici.I.EfektSes; frenSes.Play(); } Hiz -= (Hiz > 0 ? 16 : 4.5f * (1 + Hiz / 5f)) * dt; } else Hiz = Mathf.MoveTowards(Hiz, 0, (sur ? 2.2f : 14) * dt);
         Hiz = Mathf.Clamp(Hiz, -5, 17);
         don = Mathf.MoveTowards(don, dir, dt * (Mathf.Abs(dir) > .05f ? 3.2f : 5)); float aci = don * Mathf.Lerp(34, 13, Mathf.Abs(Hiz) / 17f);
@@ -51,6 +53,7 @@ public class Araba : MonoBehaviour
         govdeYat = Mathf.Lerp(govdeYat, don * Hiz * .22f, dt * 5); govdeKafa = Mathf.Lerp(govdeKafa, Mathf.Clamp(-ivme * .22f, -2, 2.5f), dt * 5);
         motor.volume = SesYonetici.I.EfektSes * (Iceride ? .32f : .1f); motor.pitch = Mathf.Lerp(motor.pitch, .7f + Mathf.Repeat(Mathf.Abs(Hiz), 6.5f) / 6.5f * .55f + Mathf.Abs(Hiz) * .018f + (gaz > 0 ? .1f : 0), dt * 6);
         // Yavaş ve camı açık geçiş hava kazandırır
+        if (sur && Hiz > 4 && Time.time - carpT > 12 && (keyifT -= dt) < 0) { keyifT = Random.Range(45f, 80f); SesYonetici.I.LafAt("orhan_araba", Oyun.I.Oyuncu.K, null, 12); }
         if (sur && Mathf.Abs(Hiz) > 1) Oyun.I.D.turMetre += Mathf.RoundToInt(Mathf.Abs(Hiz) * dt * 10) / 10;
     }
     void Update()

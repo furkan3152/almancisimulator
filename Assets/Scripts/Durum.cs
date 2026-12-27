@@ -7,7 +7,7 @@ using UnityEngine;
 [Serializable]
 public class Durum
 {
-    public int surum = 1;
+    public int surum = 2;
     public bool hikaye = true;
     public int gorev;              // sıradaki hikâye görevi
     public string son = "";        // don / kal / alti
@@ -16,6 +16,19 @@ public class Durum
     public float kur = 55.3f;
     public float hava = 25, foya = 5, tok = 80, enerji = 90;
     public int taksitGunu = 999, taksitKacti; public const int Taksit = 480;
+    /// <summary>Düğün defteri: hikâyenin para hedefi. Kalemler sırayla kapanır.</summary>
+    public int defter, dugunGunu, erteleme;
+    public static readonly int[] Kalem = { 20000, 15000, 12000, 13000 }; public static readonly string[] KalemAd = { "Salon", "Takı", "Gelinlik ve damatlık", "Yemek ve orkestra" }; public const int EkYemek = 30000;
+    public int DefterHedef => 60000 + (Var("bin_kisi") ? EkYemek : 0);
+    public bool DefterAcik => dugunGunu > 0 && string.IsNullOrEmpty(son);
+    /// <summary>İlk n kalemin toplamı.</summary>
+    public static int KalemToplam(int n) { int t = 0; for (int i = 0; i < n && i < Kalem.Length; i++) t += Kalem[i]; return t; }
+    public int AcikKalem { get { for (int i = 1; i <= Kalem.Length; i++) if (defter < KalemToplam(i)) return i - 1; return Kalem.Length; } }
+    /// <summary>Deftere en çok kalan borç kadar yatırır; ödenen tutarı döndürür.</summary>
+    public int DefterOde(int t) { t = Mathf.Min(t, DefterHedef - defter); if (t <= 0 || !TlOde(t)) return 0; defter += t; return t; }
+    public int Servet => tl + Mathf.FloorToInt(euro * kur * .92f);
+    /// <summary>Gün doldu, para tamam değil: düğün üç gün ertelenir, mahalle konuşur.</summary>
+    public bool DugunErtele() { if (!DefterAcik || gun <= dugunGunu || defter >= DefterHedef) return false; dugunGunu = gun + 3; erteleme++; HavaEkle(-12); return true; }
     public float kir;              // arabanın tozu 0-100
     public List<string> bayrak = new();
     public int isSayisi, cayIsmarlama, zarGalibiyet, turMetre, bufeSeviye;
@@ -80,7 +93,7 @@ public class Durum
     }
     public static Durum Yukle()
     {
-        try { return JsonUtility.FromJson<Durum>(File.ReadAllText(Yol)); }
+        try { var d = JsonUtility.FromJson<Durum>(File.ReadAllText(Yol)); if (d != null && d.surum < 2) { if (d.hikaye && d.gorev < 99) d = new Durum(); d.surum = 2; } return d; } // eski hikâyenin yarım kaydı yeni hikâyeye uymaz
         catch (Exception e) { Debug.LogWarning("Kayıt okunamadı: " + e.Message); return null; }
     }
 }

@@ -26,7 +26,7 @@ public class Oyun : MonoBehaviour
     }
     IEnumerator Start()
     {
-        MekanKapat(); yield return null;
+        Gemi.Filo(SehirKok); MekanKapat(); yield return null;
         foreach (var id in SabitKisiler.Keys) KisiYerlestir(id);
         MenuAc();
     }
@@ -36,15 +36,19 @@ public class Oyun : MonoBehaviour
     {
         ["halime"] = ("hala_kapi", "idle", 1.4f), ["emre"] = ("hala_kapi", "telefon", 3.4f), ["rifat"] = ("kahvehane_kapi", "idle", 1.6f), ["nevzat"] = ("meydan", "otur", 0),
         ["kadir"] = ("bakkal_kapi", "yaslan", 1.6f), ["tayfun"] = ("emlakci_kapi", "telefon", 1.5f), ["bulent"] = ("taksi_duragi", "yaslan", 1.2f), ["mujgan"] = ("balkon_mujgan", "yaslan", 0),
-        ["sercan"] = ("berber_kapi", "idle", 1.5f), ["dilara"] = ("iskele", "telefon", 2.6f), ["cenk"] = ("cay_bahcesi", "telefon", 2.8f)
+        ["sercan"] = ("berber_kapi", "idle", 1.5f), ["dilara"] = ("iskele", "telefon", 2.6f), ["cenk"] = ("cay_bahcesi", "telefon", 2.8f), ["elif"] = ("bakkal_kapi", "idle", -1.7f), ["rustem"] = ("lokanta_kapi", "telefon", 1.8f)
     };
     public Karakter Kisi(string id)
     {
         if (id == "orhan") return Oyuncu.K;
         if (kisiler.TryGetValue(id, out var k) && k) return k;
         var y = Veri.Nokta(SabitKisiler.TryGetValue(id, out var s) ? s.nokta : "meydan");
-        return kisiler[id] = Karakter.Yarat(id, y.P, y.Q, transform);
+        return kisiler[id] = Karakter.Yarat(id, y.P, y.Q, transform, kilik.TryGetValue(id, out var kl) ? kl : null);
     }
+    readonly Dictionary<string, string> kilik = new();
+    /// <summary>Kişinin kıyafetini değiştirir (damatlık, gelinlik). null: gündelik.</summary>
+    public void Kilik(string id, string model) { if ((kilik.TryGetValue(id, out var e) ? e : null) == model) return; if (model == null) kilik.Remove(id); else kilik[id] = model; if (kisiler.TryGetValue(id, out var k) && k) { bool acik = k.gameObject.activeSelf; var p = k.transform.position; var q = k.transform.rotation; string a = k.Simdiki; Destroy(k.gameObject); kisiler.Remove(id); if (acik) KisiKoy(id, p, q, string.IsNullOrEmpty(a) ? "idle" : a); } }
+    public void KilikSifirla() { foreach (var id in new List<string>(kilik.Keys)) Kilik(id, null); }
     public bool KisiVar(string id) => kisiler.TryGetValue(id, out var k) && k;
     public Karakter KisiKoy(string id, Vector3 p, Quaternion q, string anim = "idle")
     {
@@ -52,13 +56,21 @@ public class Oyun : MonoBehaviour
     }
     public void KisiYerlestir(string id)
     {
-        if (!SabitKisiler.TryGetValue(id, out var s)) { if (KisiVar(id)) Destroy(kisiler[id].gameObject); kisiler.Remove(id); return; }
+        if (!SabitKisiler.TryGetValue(id, out var s) || id == "rustem" && D.gorev < 5) { if (KisiVar(id)) Destroy(kisiler[id].gameObject); kisiler.Remove(id); return; }
         var y = Veri.Nokta(s.nokta); var p = y.P + y.Q * Vector3.right * s.yan; if (id != "mujgan") p = Zemin(p);
         var q = y.Q;
         if (id == "nevzat") { float en = 900; foreach (var e in Veri.Harita.esya) if (e.m == "bank" && (e.P - y.P).sqrMagnitude < en) { en = (e.P - y.P).sqrMagnitude; q = e.Q; p = e.P + q * new Vector3(.3f, -.02f, .04f); } } // çınarın altındaki bankta oturur
         KisiKoy(id, p, q, s.anim);
     }
     public void KisileriToparla() { foreach (var id in new List<string>(kisiler.Keys)) KisiYerlestir(id); }
+    /// <summary>Kişiyi oyuncunun yanına, boş ve düz bir yere koyar.</summary>
+    public Karakter KisiYanina(string id, float u = 1.7f)
+    {
+        var t = Oyuncu.transform; Vector3 iyi = t.position + t.right * u; foreach (var a in new[] { 65, -65, 100, -100, 140, -140, 35, -35, 180 }) { var p = Zemin(t.position + Quaternion.Euler(0, a, 0) * t.forward * u); if (Mathf.Abs(p.y - t.position.y) > .5f || Physics.CheckCapsule(p + Vector3.up * .5f, p + Vector3.up * 1.5f, .3f, Kamera.MaskeCekim)) continue; iyi = p; break; }
+        var y = t.position - iyi; y.y = 0; return KisiKoy(id, iyi, Quaternion.LookRotation(y), "dinle");
+    }
+    static Transform kopru; /// <summary>Boğaz köprüsünün ortası; manzara çekimleri buraya bakar.</summary>
+    public static Vector3 KopruYeri { get { if (!kopru) foreach (Transform t in I.SehirKok) if (t.name.StartsWith("ufuk_kopru")) kopru = t; if (!kopru) return new Vector3(260, 20, 420); var r = kopru.GetComponentInChildren<Renderer>(); return r ? r.bounds.center : kopru.position; } }
     public static Vector3 IcZeminli(Vector3 p) => Zemin(p);
     public static Vector3 Zemin(Vector3 p) => Physics.Raycast(p + Vector3.up * 2.5f, Vector3.down, out var h, 12, MaskeZemin) ? h.point : p;
 
@@ -76,7 +88,7 @@ public class Oyun : MonoBehaviour
     }
     public void MenuAc()
     {
-        StopAllCoroutines(); Hikaye.I.Durdur(); Isler.I.Birak(); Time.timeScale = 1; AudioListener.pause = false; SesYonetici.I.Sus(); uyuyor = false;
+        StopAllCoroutines(); Hikaye.I.Durdur(); Isler.I.Birak(); Time.timeScale = 1; AudioListener.pause = false; SesYonetici.I.Sus(); uyuyor = false; KilikSifirla();
         if (IcMekan != "") MekanKapat(); if (Araba.Iceride) Oyuncu.ArabadanIn();
         DurumAyarla(OyunDurumu.Menu); Arayuz.I.MenuGoster(); SesYonetici.I.Muzik("menu"); SesYonetici.I.Ortam("ortam_sokak");
         Oyuncu.KiyafetDegistir("orhan"); D.saat = 17.6f; GunDongusu.I.Uygula(true);
@@ -85,12 +97,13 @@ public class Oyun : MonoBehaviour
     public void YeniOyun(bool hikaye)
     {
         D = new Durum { hikaye = hikaye }; if (!hikaye) { D.gorev = 99; D.euro = 700; D.taksitGunu = 5; D.Isaretle("serbest"); D.Isaretle("is_acik"); }
+        else D.konumVar = false;
         Basla();
     }
     public void DevamEt() { D = Durum.Yukle() ?? new Durum(); Basla(); }
     void Basla()
     {
-        KisileriToparla(); Oyuncu.KiyafetDegistir("orhan"); DurumAyarla(OyunDurumu.Oynuyor);
+        foreach (var id in SabitKisiler.Keys) KisiYerlestir(id); KisileriToparla(); Oyuncu.KiyafetDegistir("orhan"); DurumAyarla(OyunDurumu.Oynuyor);
         var y = Veri.Nokta("hala_park"); Araba.Isinla(y.P, y.Q); Araba.YukGoster(D.gorev < 2); Dukkan.I.Uygula(); SesYonetici.I.Ortam("ortam_sokak"); Araba.gameObject.SetActive(true);
         Oyuncu.Isinla(D.konumVar ? Zemin(new Vector3(D.x, D.y, D.z)) : Zemin(y.P + y.Q * Vector3.right * 2.2f), y.Q); Oyuncu.K.Oynat("idle", 0);
         Kam.TakipModu(); GunDongusu.I.Uygula(true); SesYonetici.I.Muzik(""); Arayuz.I.HudYenile();
@@ -103,7 +116,7 @@ public class Oyun : MonoBehaviour
     {
         if (d == 0) return; bool cikti = D.FoyaEkle(d); if (d > 0) SesYonetici.I.Efekt("tukenmez", .5f);
         Arayuz.I.Ucus(d > 0 ? $"Şüphe +{d:0}" : $"Şüphe {d:0}", d > 0 ? Renk.Kirmizi : Renk.Yesil);
-        if (cikti) { Arayuz.I.Bildir("Foyan çıktı!", "Mahalle konuşuyor: \"Bizim Almancı işsizmiş.\" Havan yarıya indi."); SesYonetici.I.LafAt("foya", null, null, 0); Titret(); }
+        if (cikti) { Arayuz.I.Bildir("Foyan çıktı!", "Mahalle konuşuyor: \"Orhan gizli gizli çalışıyormuş.\" Havan yarıya indi."); SesYonetici.I.LafAt("foya", null, null, 0); Titret(); }
     }
     public void Para(int euro, int tl)
     {
@@ -153,11 +166,12 @@ public class Oyun : MonoBehaviour
         if (IcMekan != "") MekandanCik(); if (Araba.Iceride) Oyuncu.ArabadanIn();
         Isler.I.Birak(); float eskiKur = D.kur; bool kacti = D.GunAtla(Rast);
         var h = Veri.Nokta("hala_kapi"); Oyuncu.Isinla(h.P, h.Q); Kam.Arkaya();
-        string not = kacti ? "Taksit günü geçti! Frau Krüger pek memnun değil." : D.gun == D.taksitGunu ? $"Bugün son gün: {Durum.Taksit} € taksit." : D.taksitGunu > 500 ? "Güneş çoktan vurmuş. İçeriden çay kokusu geliyor." : $"Taksite {D.taksitGunu - D.gun} gün var.";
-        yield return Arayuz.I.GunKarti(D.gun, $"1 € = {D.kur:0.00} TL  ({(D.kur >= eskiKur ? "yükseldi" : "düştü")})\n{not}{(mecbur ? "\nYolda uyuyakalmışsın, Emre eve taşımış." : "")}");
-        GunDongusu.I.Uygula(true); if (kacti) { FoyaEkle(12); if (D.taksitKacti >= 2) { D.HavaEkle(-15); Arayuz.I.Bildir("Çekici geldi", "Arabayı mahallenin ortasında çektiler; 150 € verip geri aldın."); if (!D.EuroOde(150)) D.euro = 0; D.taksitKacti = 0; } }
+        bool ertele = D.DugunErtele(); string not = ertele ? "Para yetişmedi. Tayfun düğünü üç gün erteledi, mahalle konuşuyor." : D.DefterAcik ? DugunNot() : kacti ? "Araba kirası gecikti! Frau Krüger hiç memnun değil." : D.gun == D.taksitGunu ? $"Araba kirası için son gün: {Durum.Taksit} €." : D.taksitGunu > 500 ? "Halan kahvaltıyı hazırlamış, sesleniyor." : $"Araba kirasına {D.taksitGunu - D.gun} gün var.";
+        yield return Arayuz.I.GunKarti(D.gun, $"1 € = {D.kur:0.00} TL  ({(D.kur >= eskiKur ? "yükseldi" : "düştü")})\n{not}{(mecbur ? "\nYolda uyuyakaldın, Emre seni eve taşıdı." : "")}");
+        GunDongusu.I.Uygula(true); if (kacti) { FoyaEkle(12); if (D.taksitKacti >= 2) { D.HavaEkle(-15); Arayuz.I.Bildir("Çekici geldi", "Arabayı herkesin önünde çektiler. 150 € verip geri aldın."); if (!D.EuroOde(150)) D.euro = 0; D.taksitKacti = 0; } }
         Kaydet(); yield return Arayuz.I.Karart(0); DurumAyarla(eski == OyunDurumu.Sahne ? OyunDurumu.Sahne : OyunDurumu.Oynuyor); uyuyor = false;
     }
+    string DugunNot() { int k = D.dugunGunu - D.gun; return k <= 0 ? "Düğün bugün!" : D.defter >= D.DefterHedef ? (k == 1 ? "Düğün yarın." : $"Düğüne {k} gün var. Defter tamam.") : $"Düğüne {k} gün var. Deftere daha {D.DefterHedef - D.defter:N0} TL lazım."; }
     public void Kaydet() { var p = IcMekan == "" ? Oyuncu.transform.position : donusYeri; D.x = p.x; D.y = p.y; D.z = p.z; D.konumVar = true; D.Kaydet(); }
 
     void Update()
