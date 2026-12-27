@@ -20,6 +20,7 @@ public class Oyun : MonoBehaviour
     void Awake()
     {
         I = this; MaskeZemin = LayerMask.GetMask("Zemin", "Ic"); MaskeEngel = LayerMask.GetMask("Zemin", "Bina", "Ic");
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("tr-TR"); // 1.500 TL, 55,30
         Application.targetFrameRate = PlayerPrefs.GetInt("fps", 60); QualitySettings.vSyncCount = 0; Screen.sleepTimeout = SleepTimeout.NeverSleep;
         Physics.IgnoreLayerCollision(LayerMask.NameToLayer("Karakter"), LayerMask.NameToLayer("Karakter"));
     }
@@ -53,8 +54,9 @@ public class Oyun : MonoBehaviour
     {
         if (!SabitKisiler.TryGetValue(id, out var s)) { if (KisiVar(id)) Destroy(kisiler[id].gameObject); kisiler.Remove(id); return; }
         var y = Veri.Nokta(s.nokta); var p = y.P + y.Q * Vector3.right * s.yan; if (id != "mujgan") p = Zemin(p);
-        string a = s.anim; if (id == "nevzat") a = "konus1";
-        KisiKoy(id, p, y.Q, a);
+        var q = y.Q;
+        if (id == "nevzat") { float en = 900; foreach (var e in Veri.Harita.esya) if (e.m == "bank" && (e.P - y.P).sqrMagnitude < en) { en = (e.P - y.P).sqrMagnitude; q = e.Q; p = e.P + q * new Vector3(.3f, -.02f, .04f); } } // çınarın altındaki bankta oturur
+        KisiKoy(id, p, q, s.anim);
     }
     public void KisileriToparla() { foreach (var id in new List<string>(kisiler.Keys)) KisiYerlestir(id); }
     public static Vector3 IcZeminli(Vector3 p) => Zemin(p);
@@ -78,7 +80,7 @@ public class Oyun : MonoBehaviour
         if (IcMekan != "") MekanKapat(); if (Araba.Iceride) Oyuncu.ArabadanIn();
         DurumAyarla(OyunDurumu.Menu); Arayuz.I.MenuGoster(); SesYonetici.I.Muzik("menu"); SesYonetici.I.Ortam("ortam_sokak");
         Oyuncu.KiyafetDegistir("orhan"); D.saat = 17.6f; GunDongusu.I.Uygula(true);
-        var m = Veri.Nokta("hala_park"); Araba.Isinla(m.P, m.Q); Oyuncu.Isinla(Zemin(m.P + m.Q * new Vector3(1.9f, 0, .7f)), m.Q * Quaternion.Euler(0, 35, 0)); Oyuncu.K.Oynat("hava_at"); Kam.MenuModu(m.P + Vector3.up * 1.1f);
+        var m = Veri.Nokta("hala_park"); Araba.Isinla(m.P, m.Q); Oyuncu.Isinla(Zemin(m.P + m.Q * new Vector3(-1.5f, 0, -.5f)), m.Q * Quaternion.Euler(0, -82, 0)); Oyuncu.K.Oynat("hava_at"); Kam.MenuModu(m.P + Vector3.up * 1.1f, m.Q.eulerAngles.y + 90);
     }
     public void YeniOyun(bool hikaye)
     {
@@ -131,7 +133,7 @@ public class Oyun : MonoBehaviour
     {
         if (IcMekan == "") { donusYeri = Oyuncu.transform.position; donusYonu = Oyuncu.transform.rotation; }
         foreach (Transform t in Mekanlar) t.gameObject.SetActive(t.name == ad);
-        SehirKok.gameObject.SetActive(false); IcMekan = ad; Oyuncu.Isinla(MekanP(ad, "giris"), MekanQ(ad, "giris"));
+        SehirKok.gameObject.SetActive(false); IcMekan = ad; Oyuncu.Isinla(MekanP(ad, "giris"), MekanQ(ad, "giris")); if (ad != "sahne_sinir") Oyuncu.IceriAdim(1.3f);
         Kam.IcModu(ad); GunDongusu.I.Uygula(true); Yayalar.I.Temizle(); Trafik.I.Durdur(true);
         SesYonetici.I.Ortam(ad is "ic_kahvehane" or "ic_dugun" ? "ortam_kahve" : ad == "sahne_sinir" ? "ortam_sokak" : "");
     }

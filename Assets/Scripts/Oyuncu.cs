@@ -16,6 +16,8 @@ public class Oyuncu : MonoBehaviour
         oturuyor = false; cc.enabled = false; transform.SetPositionAndRotation(p + Vector3.up * .05f, Quaternion.Euler(0, q.eulerAngles.y, 0)); cc.enabled = true; dusey = 0; hiz = 0; guvenli = p; Physics.SyncTransforms();
         if (K) { K.transform.localPosition = Vector3.zero; K.transform.localRotation = Quaternion.identity; }
     }
+    /// <summary>Kapıdan içeri birkaç adım: kamera sırtına yapışmasın. Önü doluysa olduğu yerde kalır.</summary>
+    public void IceriAdim(float m) { cc.Move(transform.forward * m); guvenli = transform.position; }
     public void Bin()
     {
         var a = Oyun.I.Araba; a.Iceride = true; Kosuyor = false; hiz = 0; cc.enabled = false; transform.SetParent(a.transform); transform.localPosition = a.KoltukYeri; transform.localRotation = Quaternion.identity; K.Oynat("direksiyon", 0);

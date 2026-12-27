@@ -7,10 +7,24 @@ public class Kamera : MonoBehaviour
     enum Mod { Takip, Araba, Ic, Cekim, Menu } Mod mod = Mod.Menu, donus = Mod.Takip;
     float yaw, pit = 14, uzak = 4.6f, mesafe = 4.6f, elleT, sarsinti; Vector3 menuP, cekP, cekBak, odak; Camera cam; string icAd = ""; float fov = 55, fovHedef = 55;
     void Awake() => cam = GetComponent<Camera>();
-    public void MenuModu(Vector3 p) { mod = Mod.Menu; menuP = p; Arka(false); }
+    float menuA; public void MenuModu(Vector3 p, float a) { mod = Mod.Menu; menuP = p; menuA = a; Arka(false); }
     public void TakipModu() { mod = donus = Mod.Takip; uzak = 4.4f; fovHedef = 56; Arka(false); Arkaya(); }
     public void ArabaModu() { mod = donus = Mod.Araba; uzak = 7.2f; fovHedef = 60; Arka(false); Arkaya(); }
-    public void IcModu(string ad) { mod = donus = Mod.Ic; icAd = ad; bool acik = ad == "sahne_sinir"; uzak = acik ? 4.6f : 3.4f; fovHedef = acik ? 56 : 62; Arka(!acik); Arkaya(); }
+    public void IcModu(string ad) { mod = donus = Mod.Ic; icAd = ad; bool acik = ad == "sahne_sinir"; uzak = acik ? 4.6f : 3.4f; fovHedef = acik ? 56 : 62; Arka(!acik); IcKur(ad, acik); Arkaya(); }
+    Renderer on, tavan; Bounds oda; bool odaVar;
+    /// <summary>Oda sınırını alır: gezinirken kamera duvarın dışına çıkmaz; ön duvar ve tavan yalnız kamera dışarıdaysa gizlenir.</summary>
+    void IcKur(string ad, bool acik)
+    {
+        on = tavan = null; odaVar = false; if (acik) return;
+        foreach (var r in Oyun.I.MekanObj(ad).GetComponentsInChildren<Renderer>(true)) { if (r.name.StartsWith("DuvarOn")) on = r; else if (r.name.StartsWith("Tavan")) tavan = r; else if (r.name.StartsWith("Govde")) { oda = r.bounds; odaVar = true; } }
+        if (odaVar) oda.Expand(-.28f);
+    }
+    void OdaGuncelle()
+    {
+        if (!odaVar || Oyun.I.IcMekan == "") return; var p = transform.position;
+        if (mod == Mod.Ic) { p.x = Mathf.Clamp(p.x, oda.min.x + .22f, oda.max.x - .22f); p.z = Mathf.Clamp(p.z, oda.min.z + .22f, oda.max.z - .22f); p.y = Mathf.Min(p.y, oda.max.y - .1f); transform.position = p; }
+        if (on) on.enabled = p.z < oda.max.z; if (tavan) tavan.enabled = p.y < oda.max.y;
+    }
     void Arka(bool ic) { cam.clearFlags = ic ? CameraClearFlags.SolidColor : CameraClearFlags.Skybox; cam.backgroundColor = new Color(.09f, .07f, .08f); }
     public void Arkaya() { yaw = Oyun.I.Oyuncu.transform.eulerAngles.y; pit = 14; odak = Hedef(); mesafe = uzak; }
     public void CekimBitir() { if (mod == Mod.Cekim) { mod = donus; odak = Hedef(); fovHedef = donus == Mod.Ic ? 62 : 56; } }
@@ -44,7 +58,7 @@ public class Kamera : MonoBehaviour
         float dt = Time.unscaledDeltaTime; if (Time.timeScale == 0) return; fov = Mathf.Lerp(fov, fovHedef, 1 - Mathf.Exp(-5 * dt));
         switch (mod)
         {
-            case Mod.Menu: { float a = Time.time * 5 + 200; var y = Quaternion.Euler(0, a, 0) * new Vector3(0, .9f, -6.2f); var p = menuP + y; if (Physics.SphereCast(menuP, .2f, y.normalized, out var h, y.magnitude, Oyun.MaskeEngel)) p = menuP + y.normalized * Mathf.Max(2.6f, h.distance); transform.position = p; transform.LookAt(menuP + Vector3.up * .3f + transform.right * -1.2f); fovHedef = 50; break; }
+            case Mod.Menu: { float a = menuA + Mathf.Sin(Time.time * .16f) * 24; var y = Quaternion.Euler(0, a, 0) * new Vector3(0, .9f, -6.2f); var p = menuP + y; if (Physics.SphereCast(menuP, .2f, y.normalized, out var h, y.magnitude, Oyun.MaskeEngel)) p = menuP + y.normalized * Mathf.Max(2.6f, h.distance); transform.position = p; transform.LookAt(menuP + Vector3.up * .3f + transform.right * -1.2f); fovHedef = 50; break; }
             case Mod.Cekim: { float k = 1 - Mathf.Exp(-4 * dt); odak = Vector3.Lerp(odak, cekBak, k); transform.position = Vector3.Lerp(transform.position, cekP, k) + transform.right * Mathf.Sin(Time.time * .6f) * .0015f; transform.LookAt(odak); break; }
             default:
                 {
@@ -67,6 +81,6 @@ public class Kamera : MonoBehaviour
                 }
         }
         if (sarsinti > 0) { sarsinti -= dt * 1.6f; transform.position += Random.insideUnitSphere * sarsinti * .12f; }
-        cam.fieldOfView = fov;
+        OdaGuncelle(); cam.fieldOfView = fov;
     }
 }

@@ -146,7 +146,7 @@ public static class Kurucu
 
     // ================= Derleme =================
     [MenuItem("Almancı/3 APK çıkar")] public static void Apk() { Derle(BuildTarget.Android, "Derleme/AlmanciSimulator.apk", BuildOptions.CompressWithLz4HC); }
-    public static void LinuxTest() { Derle(BuildTarget.StandaloneLinux64, "Derleme/linux/almanci.x86_64", BuildOptions.Development); }
+    public static void LinuxTest() { PlayerSettings.runInBackground = true; try { Derle(BuildTarget.StandaloneLinux64, "Derleme/linux/almanci.x86_64", BuildOptions.Development); } finally { PlayerSettings.runInBackground = false; AssetDatabase.SaveAssets(); } }
     static void Derle(BuildTarget t, string yol, BuildOptions o) { Directory.CreateDirectory(Path.GetDirectoryName(yol)); if (t == BuildTarget.Android) { EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC; EditorUserBuildSettings.buildAppBundle = false; } var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { SAHNE }, locationPathName = yol, target = t, options = o }); Debug.Log($"DERLEME {r.summary.result} {r.summary.totalSize / 1048576f:0.0} MB, {r.summary.totalErrors} hata"); if (Application.isBatchMode && r.summary.result != BuildResult.Succeeded) EditorApplication.Exit(2); }
 }
 

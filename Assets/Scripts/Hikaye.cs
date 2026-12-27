@@ -178,5 +178,3 @@ public class Hikaye : MonoBehaviour
         S.Efekt("su_dok"); yield return Bekle(.8f); O.Araba.Korna(); float t = 0; var a = O.Araba; while (t < 4.5f) { t += Time.deltaTime; a.SahneSur(h.Q * Vector3.forward, Mathf.Min(6, t * 2.4f)); yield return null; } yield return Karart(1); a.Dur(); O.Oyuncu.ArabadanIn();
     }
 }
-/// <summary>"Kal" sonunda açılan büfenin görünürlüğü.</summary>
-public class Dukkan : MonoBehaviour { public static Dukkan I; public GameObject Bufe; void Awake() => I = this; public void Uygula() { if (Bufe) Bufe.SetActive(Oyun.I.D.bufeSeviye > 0); } }

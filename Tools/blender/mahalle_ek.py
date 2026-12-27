@@ -30,12 +30,12 @@ def ufuk(M):
     import bpy
     M.bosalt(); A=M.ATLAS['ufuk']; m='seh_ufuk'; P=mp.yukle(); R=random.Random(8); rn=np.random.default_rng(8); gur=lambda n,s:np.convolve(np.r_[(r:=rn.standard_normal(n)),r[:s]],np.hanning(s)/s*2,'same')[:n]
     # karşı yaka: basamaklı yamaç, her basamak bir ev sırası şeridi (dik yüz + eğimli dam)
-    o=M.Orgu('ufuk_karsi'); n=64; az=np.radians(np.linspace(-38,128,n+1)); c=np.array([40.,40.]); ru=[470,500,545,600,665,740]; hu=[1.2,13,29,46,62,76]; g=[gur(n+1,9)*(2+4*k) for k in range(6)]; egri=.55+.45*np.sin(np.linspace(.35,2.75,n+1))
+    o=M.Orgu('ufuk_karsi'); n=64; az=np.radians(np.linspace(-38,128,n+1)); c=np.array([40.,40.]); ru=[470,500,545,600,665,740]; hu=[1.2,13,29,46,62,76]; g=[gur(n+1,9)*(2+4*k) for k in range(6)]; uc=np.clip(np.minimum(np.arange(n+1),np.arange(n+1)[::-1])/15,0,1); egri=(.55+.45*np.sin(np.linspace(.35,2.75,n+1)))*uc*uc*(3-2*uc)-.06*(1-uc)   # iki uçta suya iner
     v0,v1=A['evler'][1]+.004,A['evler'][3]-.004
     for k in range(5):
         for i in range(n):
             q=[]; 
-            for j,kk in((i,k),(i+1,k),(i+1,k+1),(i,k+1)): d=np.array([math.sin(az[j]),math.cos(az[j])]); p=c+d*(ru[kk]+(g[kk][j]*2 if kk else 0)); h=hu[kk]*egri[j]+(g[kk][j] if kk else 0); q.append((p[0],h,p[1]))
+            for j,kk in((i,k),(i+1,k),(i+1,k+1),(i,k+1)): d=np.array([math.sin(az[j]),math.cos(az[j])]); p=c+d*(ru[kk]+(g[kk][j]*2 if kk else 0)); h=hu[kk]*egri[j]+(g[kk][j]*uc[j] if kk else 0); q.append((p[0],h,p[1]))
             va,vb=v0+(v1-v0)*(4+2*k)/15,v0+(v1-v0)*(6+2*k)/15; d=c-np.array([q[0][0],q[0][2]]); o.yuz(q,[((i+k*7)/22.,va),((i+1+k*7)/22.,va),((i+1+k*7)/22.,vb),((i+k*7)/22.,vb)],np.array([.72,.79,.88])*(.94+.02*k),m,(d[0],300,d[1]))
     # kıyı duvarı
     T=A['tas']; K_=A['kursun']; D=A['duz']

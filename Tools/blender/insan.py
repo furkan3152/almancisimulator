@@ -447,7 +447,7 @@ class Insan:
                 q=-g+2*g*j/(na-1); d=V3(math.sin(q),-math.cos(q),0); c=V3(0,y0,z); h,_=s.isin(c+d*.42,-d,.42,A); R[r,j]=(h-c).length if h and abs(h.x)<.24 else .06; C.append((c,d))
         for _ in range(14): Q=np.pad(R,1,'edge'); K=(Q[:-2,1:-1]+Q[2:,1:-1]+Q[1:-1,:-2]+Q[1:-1,2:])/4; R=np.maximum(R,K)
         for r in range(1,nr): R[r]=np.maximum(R[r],R[r-1]*.965)
-        V=[c+d*(float(R.flat[i])+.007) for i,(c,d) in enumerate(C)]; F=[];UV=[]
+        V=[c+d*(float(R.flat[i])+.012+.02*float(yum(.68*H,.52*H,c.z))) for i,(c,d) in enumerate(C)]; F=[];UV=[]
         for r in range(nr-1):
             for j in range(na-1): F.append((r*na+j,(r+1)*na+j,(r+1)*na+j+1,r*na+j+1)); UV.append([((j+a)/(na-1),1-(r+b)/(nr-1)) for a,b in((0,0),(0,1),(1,1),(1,0))])
         a=np.ones((256,256,4),np.float32); y,x=np.mgrid[0:256,0:256]/256; a[...,:3]=hx(renk)*(.95+.08*np.random.RandomState(2).rand(256,256,1)); b=(np.abs(x-.5)<.27)&(y>.32)&(y<.58); ic=(np.abs(x-.5)<.26)&(y>.33)&(y<.57); a[b&~ic,:3]*=.62; a[(np.abs(x-.5)<.004)&b,:3]*=.7; a[(x<.02)|(x>.98)|(y>.985)|(y<.015),:3]*=.75

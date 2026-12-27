@@ -13,7 +13,7 @@ public class Kalite : MonoBehaviour
     {
         if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset u) { u.renderScale = Mathf.Clamp(satir[k] / Mathf.Min(Screen.width, Screen.height), .5f, 1) * ek; u.shadowDistance = k == 0 ? 16 : k == 1 ? 34 : 55; u.shadowCascadeCount = k == 2 ? 2 : 1; u.msaaSampleCount = k == 0 ? 1 : k == 1 ? 2 : 4; u.maxAdditionalLightsCount = k == 0 ? 3 : 5; }
         QualitySettings.globalTextureMipmapLimit = k == 0 ? 1 : 0; QualitySettings.lodBias = k == 0 ? .7f : k == 1 ? 1 : 1.5f;
-        var c = Camera.main; if (c) { c.farClipPlane = Mathf.Max(uzak[k], 600); var m = new float[32]; m[14] = k == 0 ? 110 : k == 1 ? 150 : 260; m[10] = k == 0 ? 45 : 70; m[11] = k == 0 ? 90 : 150; m[13] = k == 0 ? 38 : k == 1 ? 60 : 90; c.layerCullDistances = m; c.layerCullSpherical = true; if (c.TryGetComponent<UniversalAdditionalCameraData>(out var d)) d.renderPostProcessing = true; }
+        var c = Camera.main; if (c) { c.farClipPlane = Mathf.Max(uzak[k], 600); var m = new float[32]; m[14] = k == 0 ? 110 : k == 1 ? 150 : 260; m[10] = k == 0 ? 45 : 70; m[11] = k == 0 ? 90 : 150; m[13] = k == 0 ? 38 : k == 1 ? 60 : 90; c.layerCullDistances = m; if (c.TryGetComponent<UniversalAdditionalCameraData>(out var d)) d.renderPostProcessing = true; }
         var v = FindFirstObjectByType<Volume>(); if (v && v.profile.TryGet<Bloom>(out var bl)) bl.active = k > 0; // renk tonu her kademede aynı, yalnız parlama kapanır
         if (Yayalar.I) Yayalar.I.Sayi = k == 0 ? 6 : k == 1 ? 10 : 14; 
     }

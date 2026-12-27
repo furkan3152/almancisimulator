@@ -33,5 +33,6 @@ public class Etkilesim : MonoBehaviour
         if (en != secili) { secili = en; Arayuz.I.EtkilesimGoster(y); } else if (en != null) Arayuz.I.EtkilesimGoster(y); // aynı noktanın yazısı değişebilir
     }
     /// <summary>Otomatik deneme için: seçiliyi çalıştırır.</summary>
-    public bool Calistir() { if (secili == null) return false; Girdi.EtkilesimBas(); return true; }
+    public string Bilgi => secili == null ? "seçili yok" : "seçili " + secili.Ad;
+    public bool Calistir() { if (secili == null || secili.Onc < 5) return false; Girdi.EtkilesimBas(); return true; }
 }
